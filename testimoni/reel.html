@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Reel Testimoni · 21 Hari Challenge</title>
+<style>
+  /* ====== WARNA JENAMA COACH LYN ====== */
+  :root{
+    --hijau:#2E7D5B;      /* aksen */
+    --hijau-muda:#E3F1EA;
+    --pink:#E9849E;       /* kata kunci */
+    --pink-muda:#FCE8EE;
+    --putih:#FFFFFF;
+    --krim:#FBFAF7;
+    --teks:#1F2A25;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--krim)}
+  body{font-family:'Inter','DejaVu Sans',sans-serif;color:var(--teks)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(circle at 85% 10%,var(--pink-muda) 0,transparent 45%),
+               radial-gradient(circle at 10% 90%,var(--hijau-muda) 0,transparent 50%),var(--krim)}
+  .scene{position:absolute;inset:0;opacity:0}
+  .abs{position:absolute}
+  .center{left:0;right:0;text-align:center}
+  .tebal{font-weight:800;letter-spacing:-1.5px}
+  .kk{color:var(--pink);display:inline-block}
+  .hj{color:var(--hijau)}
+
+  /* tanda air */
+  #wm{position:absolute;top:70px;right:60px;font-weight:700;font-size:30px;color:var(--hijau);
+      background:rgba(255,255,255,.85);padding:10px 22px;border-radius:40px;z-index:50}
+
+  /* kad gambar */
+  .foto{position:absolute;border-radius:44px;overflow:hidden;background:var(--putih);
+        box-shadow:0 30px 60px rgba(46,125,91,.18);border:14px solid var(--putih)}
+  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:24px;color:var(--hijau);font-weight:700;font-size:40px;
+      background:repeating-linear-gradient(45deg,var(--hijau-muda) 0 30px,#EEF7F2 30px 60px)}
+  .ph svg{width:150px;height:150px}
+
+  .tag{display:inline-block;background:var(--hijau);color:#fff;font-weight:800;font-size:34px;
+       letter-spacing:3px;padding:14px 34px;border-radius:50px}
+  .quote{position:absolute;left:70px;right:70px;background:var(--putih);border-radius:36px;
+         padding:44px 50px;box-shadow:0 20px 50px rgba(0,0,0,.07);border-left:16px solid var(--hijau);
+         font-size:52px;line-height:1.28;font-weight:700}
+  .quote .w{display:inline-block;opacity:0;transform-origin:50% 80%;margin-right:2px}
+  .nama{font-size:40px;font-weight:600;color:#55635C}
+  .dots{position:absolute;top:1530px;left:0;right:0;display:flex;justify-content:center;gap:18px}
+  .dots i{width:22px;height:22px;border-radius:50%;background:#D4E6DC;display:block}
+  .dots i.on{background:var(--hijau);width:60px;border-radius:12px}
+  .nota{position:absolute;left:0;right:0;top:1640px;text-align:center;font-size:30px;color:#7B8A83;font-weight:500}
+  .btn{display:inline-block;background:var(--hijau);color:#fff;font-weight:800;font-size:76px;
+       padding:34px 80px;border-radius:80px;box-shadow:0 20px 40px rgba(46,125,91,.35)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="wm">Coach Lyn</div>
+
+  <!-- S1 HOOK -->
+  <div class="scene" id="s1">
+    <div class="abs center tebal" style="top:560px;font-size:84px" id="h1">Bulan lepas,</div>
+    <div class="abs center tebal" style="top:680px;font-size:84px" id="h2">mereka cabar diri</div>
+    <div class="abs center tebal" style="top:800px;font-size:150px" id="h3"><span class="kk">21 hari.</span></div>
+    <div class="abs center" style="top:1020px;font-size:52px;font-weight:600;color:#55635C" id="h4">Ini cerita mereka 💚</div>
+  </div>
+
+  <!-- S2 KAUNTER -->
+  <div class="scene" id="s2">
+    <svg class="abs" style="left:240px;top:420px" width="600" height="600" viewBox="0 0 600 600">
+      <circle cx="300" cy="300" r="260" fill="none" stroke="#DDEEE5" stroke-width="34"/>
+      <circle id="ring" cx="300" cy="300" r="260" fill="none" stroke="var(--hijau)" stroke-width="34"
+              stroke-linecap="round" transform="rotate(-90 300 300)" stroke-dasharray="1634" stroke-dashoffset="1634"/>
+    </svg>
+    <div class="abs center" style="top:560px;font-size:56px;font-weight:700;color:#55635C">HARI</div>
+    <div class="abs center tebal hj" style="top:620px;font-size:230px" id="num">1</div>
+    <div class="abs center tebal" style="top:1110px;font-size:72px">21 Hari Challenge</div>
+    <div class="abs center" style="top:1210px;font-size:48px;font-weight:600;color:var(--pink)" id="bulan">Batch November 2026</div>
+  </div>
+
+  <!-- S3-S5 TESTIMONI (dibina oleh JS) -->
+  <div id="testiWrap"></div>
+
+  <!-- S6 KOLAJ -->
+  <div class="scene" id="s6">
+    <div id="kolaj"></div>
+    <div class="abs center tebal" style="top:1210px;font-size:72px;line-height:1.2" id="k1">Semua bermula dengan</div>
+    <div class="abs center tebal" style="top:1300px;font-size:84px" id="k2"><span class="kk">satu langkah kecil.</span></div>
+  </div>
+
+  <!-- S7 CTA -->
+  <div class="scene" id="s7">
+    <div class="abs center tebal" style="top:520px;font-size:80px;line-height:1.2" id="c1">Nak jadi<br><span class="kk">cerita seterusnya?</span></div>
+    <div class="abs center" style="top:800px;font-size:48px;font-weight:600;color:#55635C" id="c2">Batch baru 21 Hari Challenge<br>akan bermula tak lama lagi 🌱</div>
+    <div class="abs center" style="top:1010px" id="c3"><span class="btn">DM saya 💬</span></div>
+    <div class="abs center" style="top:1220px;font-size:44px;font-weight:700;color:var(--hijau)" id="c4">TikTok @coach_lyn75 · IG lyn-amani</div>
+    <div class="nota" id="c5">*Hasil setiap orang berbeza.</div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA PESERTA — tukar di sini bila gambar & ayat sebenar sampai
+   gambar: letak fail dalam folder "gambar/" (cth "gambar/p1.jpg")
+   ============================================================ */
+const PESERTA = [
+  { gambar:["gambar/p1-sisi.jpg","gambar/p1-depan.jpg"], nama:"Peserta Batch November",
+    ayat:"21 hari konsisten. Tahniah, sis! 💚", kunci:["konsisten."] },
+  { gambar:["gambar/p2-sisi.jpg","gambar/p2-depan.jpg"], nama:"Peserta Batch November",
+    ayat:"Langkah kecil, setiap hari. Bangga dengan awak! 💚", kunci:["setiap","hari."] },
+];
+
+/* ---------- masa (saat) ---------- */
+const T = { s1:[0,3.6], s2:[3.6,6.6], testi:6.6, testiLen:7, };
+T.s6 = [T.testi + PESERTA.length*T.testiLen, 0]; T.s6[1] = T.s6[0]+3.6;
+T.s7 = [T.s6[1], T.s6[1]+4.6];
+const DURASI = T.s7[1];
+
+/* ---------- alat animasi ---------- */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function sceneVis(el,t,[a,b],fade=.3){ // fade in/out
+  const v = t<a||t>b ? 0 : Math.min(p(t,a,a+fade), 1-p(t,b-fade,b));
+  el.style.opacity=v; el.style.display=v>0?'block':'none'; return v;
+}
+function popIn(el,t,start,dur=.45,dy=40){
+  const k=p(t,start,start+dur);
+  el.style.opacity=cl(k*2); el.style.transform=`translateY(${(1-eo(k))*dy}px) scale(${.85+.15*back(k)})`;
+}
+
+const PH = n=>`<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-6 6"/></svg>Gambar peserta ${n}</div>`;
+function fotoHTML(src,n){return `<img src="${src}" onerror="this.outerHTML=PH(${n})">`;}
+
+/* ---------- bina babak testimoni ---------- */
+const wrap=$('testiWrap');
+PESERTA.forEach((ps,i)=>{
+  const d=document.createElement('div'); d.className='scene'; d.id='t'+i;
+  const words=ps.ayat.split(' ').map(w=>`<span class="w${ps.kunci.includes(w)?' kk':''}">${w}</span>`).join(' ');
+  d.innerHTML=`
+    <div class="abs center" style="top:180px"><span class="tag">PESERTA 0${i+1}</span></div>
+    <div class="foto" style="left:90px;top:270px;width:900px;height:900px">${fotoHTML(ps.gambar[0],i+1)}<div class="f2" style="position:absolute;inset:0;opacity:0">${fotoHTML(ps.gambar[1],i+1)}</div></div>
+    <div class="quote" style="top:1215px;text-align:center;font-size:46px;padding:36px 40px">${words}</div>
+    <div class="abs center nama" style="top:1430px">${ps.nama}</div>
+    <div class="dots">${PESERTA.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+    <div class="nota">*Hasil setiap orang berbeza.</div>`;
+  wrap.appendChild(d);
+});
+/* kolaj */
+$('kolaj').innerHTML = PESERTA.map((ps,i)=>
+  `<div class="foto kf" style="width:520px;height:520px;top:470px;left:280px">${fotoHTML(ps.gambar[1],i+1)}</div>`).join('');
+
+/* ---------- render satu bingkai pada masa t ---------- */
+function render(t){
+  // S1 hook
+  if(sceneVis($('s1'),t,T.s1)){
+    popIn($('h1'),t,.15); popIn($('h2'),t,.55); popIn($('h3'),t,1.0,.55,80); popIn($('h4'),t,1.8);
+  }
+  // S2 kaunter 1→21
+  if(sceneVis($('s2'),t,T.s2)){
+    const k=eo(p(t,T.s2[0]+.2,T.s2[1]-.6));
+    $('num').textContent=Math.max(1,Math.round(1+20*k));
+    $('ring').style.strokeDashoffset=1634*(1-k);
+    const z=p(t,T.s2[1]-.6,T.s2[1]-.3); $('num').style.transform=`scale(${1+.18*Math.sin(z*Math.PI)})`;
+    popIn($('bulan'),t,T.s2[0]+.6);
+  }
+  // testimoni
+  PESERTA.forEach((ps,i)=>{
+    const a=T.testi+i*T.testiLen, b=a+T.testiLen, el=$('t'+i);
+    if(!sceneVis(el,t,[a,b],.25)) return;
+    const foto=el.querySelector('.foto'); el.querySelector('.f2').style.opacity=p(t,a+3.2,a+3.7);
+    const k=p(t,a,a+.6), dir=i%2?1:-1;
+    const zoom=1.06-.06*eo(p(t,a,a+2.2)); // zum keluar perlahan
+    foto.style.transform=`translateY(${(1-eo(k))*220}px) rotate(${dir*(1.8-1.8*eo(k))+dir*.8}deg) scale(${zoom})`;
+    popIn(el.querySelector('.tag'),t,a+.1);
+    const q=el.querySelector('.quote'); popIn(q,t,a+.5,.45,60);
+    const ws=q.querySelectorAll('.w'), step=Math.min(.22,3.2/ws.length);
+    ws.forEach((w,j)=>{const s=a+.8+j*step,kk=p(t,s,s+.25);
+      w.style.opacity=kk;
+      const isK=w.classList.contains('kk');
+      const bump=isK?1+.12*Math.sin(p(t,s,s+.45)*Math.PI):1;
+      w.style.transform=`translateY(${(1-eo(kk))*14}px) scale(${bump})`;});
+    popIn(el.querySelector('.nama'),t,a+1.0);
+  });
+  // kolaj
+  if(sceneVis($('s6'),t,T.s6)){
+    const a=T.s6[0];
+    document.querySelectorAll('.kf').forEach((f,i)=>{
+      const n=PESERTA.length, off=i-(n-1)/2, k=back(p(t,a+.1+i*.15,a+.7+i*.15));
+      f.style.opacity=cl(p(t,a+.1+i*.15,a+.35+i*.15));
+      f.style.transform=`translate(${off*300*k}px,${Math.abs(off)*40*k + (1-k)*300}px) rotate(${off*9*k}deg)`;
+      f.style.zIndex= 10-Math.abs(Math.round(off));
+    });
+    popIn($('k1'),t,a+1.0); popIn($('k2'),t,a+1.4,.5,60);
+  }
+  // CTA
+  if(sceneVis($('s7'),t,T.s7)){
+    const a=T.s7[0];
+    popIn($('c1'),t,a+.1); popIn($('c2'),t,a+.7); popIn($('c3'),t,a+1.2,.5,60);
+    if(t>a+1.7){ $('c3').style.transform=`scale(${1+.05*Math.sin((t-a-1.7)*5)})`; }
+    popIn($('c4'),t,a+1.6); popIn($('c5'),t,a+2.0);
+  }
+}
+window.render=render; window.DURASI=DURASI;
+
+/* main sendiri dalam browser (bila buka fail terus) */
+if(!window.__RENDER__){ const t0=performance.now();
+  (function loop(){ render(((performance.now()-t0)/1000)%DURASI); requestAnimationFrame(loop); })(); }
+</script>
+</body>
+</html>

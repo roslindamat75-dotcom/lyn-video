@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Reel Top 3 Pemenang · November 2026</title>
+<style>
+  :root{--hijau:#2E7D5B;--hijau-muda:#E3F1EA;--pink:#E9849E;--pink-muda:#FCE8EE;--krim:#FBFAF7;--teks:#1F2A25;--emas:#E8A317}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:'Inter','DejaVu Sans',sans-serif;color:var(--teks)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(circle at 85% 10%,var(--pink-muda) 0,transparent 45%),
+               radial-gradient(circle at 10% 90%,var(--hijau-muda) 0,transparent 50%),var(--krim)}
+  .scene{position:absolute;inset:0;opacity:0;display:none}
+  .abs{position:absolute}.center{left:0;right:0;text-align:center}
+  .tebal{font-weight:800;letter-spacing:-1.5px}
+  .kk{color:var(--pink)}.hj{color:var(--hijau)}
+  #wm{position:absolute;top:70px;right:60px;font-weight:700;font-size:30px;color:var(--hijau);
+      background:rgba(255,255,255,.85);padding:10px 22px;border-radius:40px;z-index:50}
+  .crop{position:absolute;overflow:hidden;border-radius:36px;background:#fff;
+        box-shadow:0 30px 60px rgba(0,0,0,.18);border:12px solid #fff}
+  .crop img{position:absolute;display:block}
+  .big{font-weight:900;letter-spacing:-4px;line-height:1}
+  .tag{display:inline-block;background:var(--hijau);color:#fff;font-weight:800;font-size:34px;
+       letter-spacing:3px;padding:14px 34px;border-radius:50px}
+  .nota{position:absolute;left:0;right:0;top:1640px;text-align:center;font-size:30px;color:#7B8A83;font-weight:500}
+  .btn{display:inline-block;background:var(--hijau);color:#fff;font-weight:800;font-size:76px;
+       padding:34px 80px;border-radius:80px;box-shadow:0 20px 40px rgba(46,125,91,.35)}
+  #confetti{position:absolute;inset:0;pointer-events:none;z-index:40}
+  #confetti i{position:absolute;display:block;width:18px;height:28px;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="wm">Coach Lyn</div>
+  <div id="confetti"></div>
+
+  <!-- S1 HOOK -->
+  <div class="scene" id="s1">
+    <div class="abs center tebal" style="top:560px;font-size:84px" id="h1">Siapa juara</div>
+    <div class="abs center tebal" style="top:680px;font-size:84px" id="h2">challenge bulan lepas?</div>
+    <div class="abs center big" style="top:830px;font-size:200px" id="h3"><span class="kk">TOP 3</span> 🏆</div>
+    <div class="abs center" style="top:1090px;font-size:52px;font-weight:600;color:#55635C" id="h4">Jom tengok sampai habis 👀</div>
+  </div>
+
+  <!-- S2 TAJUK POSTER -->
+  <div class="scene" id="s2">
+    <div id="hdr"></div>
+    <div class="abs center tebal" style="top:1180px;font-size:64px" id="t1">Batch <span class="kk">November 2026</span></div>
+    <div class="abs center" style="top:1280px;font-size:46px;font-weight:600;color:#55635C" id="t2">3 pemenang. 3 cerita konsisten. 💚</div>
+  </div>
+
+  <!-- S3-S5 PEMENANG (dibina oleh JS) -->
+  <div id="winWrap"></div>
+
+  <!-- S6 POSTER PENUH -->
+  <div class="scene" id="s6">
+    <div id="full"></div>
+    <div class="abs center tebal" style="top:1560px;font-size:68px" id="f1">Tahniah <span class="kk">semua pemenang!</span> 🎉</div>
+  </div>
+
+  <!-- S7 CTA -->
+  <div class="scene" id="s7">
+    <div class="abs center tebal" style="top:520px;font-size:80px;line-height:1.2" id="c1">Nak jadi<br><span class="kk">juara seterusnya?</span></div>
+    <div class="abs center" style="top:800px;font-size:48px;font-weight:600;color:#55635C" id="c2">Batch baru 21 Hari Challenge<br>akan bermula tak lama lagi 🌱</div>
+    <div class="abs center" style="top:1010px" id="c3"><span class="btn">DM saya 💬</span></div>
+    <div class="abs center" style="top:1220px;font-size:44px;font-weight:700;color:var(--hijau)" id="c4">TikTok @coach_lyn75 · IG lyn-amani</div>
+    <div class="nota" id="c5">*Hasil setiap orang berbeza.</div>
+  </div>
+</div>
+
+<script>
+const POSTER = "gambar/top3-november.jpg"; // 720 x 1280
+/* kawasan potongan dalam poster (x, y, lebar, tinggi) */
+const KAWASAN = {
+  tajuk:[95,105,530,250],
+  1:[150,355,420,428],
+  2:[35,785,320,320],
+  3:[365,785,320,320],
+};
+const PEMENANG = [ // ikut susunan countdown
+  { no:3, warna:"#C47A3A", label:"Tempat ke-3" },
+  { no:2, warna:"#8C96A0", label:"Tempat ke-2" },
+  { no:1, warna:"#E8A317", label:"JUARA" },
+];
+
+const T={s1:[0,3.6],s2:[3.6,7.2],w0:7.2,wLen:[5,5,6.4]};
+let x=T.w0; T.w=T.wLen.map(l=>{const r=[x,x+l];x+=l;return r;});
+T.s6=[x,x+4]; T.s7=[T.s6[1],T.s6[1]+4.8];
+const DURASI=T.s7[1];
+
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function sceneVis(el,t,[a,b],fade=.3){
+  const v=t<a||t>b?0:Math.min(p(t,a,a+fade),1-p(t,b-fade,b));
+  el.style.opacity=v; el.style.display=v>0?'block':'none'; return v;
+}
+function popIn(el,t,s,dur=.45,dy=40){
+  const k=p(t,s,s+dur); el.style.opacity=cl(k*2);
+  el.style.transform=`translateY(${(1-eo(k))*dy}px) scale(${.85+.15*back(k)})`;
+}
+/* kad potongan poster, lebar paparan W, berpusat di (cx, top) */
+function crop(key,W,cx,top,extra=''){
+  const [x,y,w,h]=KAWASAN[key], s=W/w;
+  return `<div class="crop" style="width:${W+24}px;height:${h*s+24}px;left:${cx-(W+24)/2}px;top:${top}px;${extra}">
+    <img src="${POSTER}" style="width:${720*s}px;left:${-x*s}px;top:${-y*s}px"></div>`;
+}
+
+$('hdr').innerHTML=crop('tajuk',900,540,520);
+$('full').innerHTML=`<div class="crop" style="width:784px;height:1376px;left:148px;top:130px">
+  <img src="${POSTER}" style="width:760px;left:0;top:0"></div>`;
+
+PEMENANG.forEach((w,i)=>{
+  const d=document.createElement('div'); d.className='scene'; d.id='w'+i;
+  const W = w.no===1 ? 840 : 880;
+  d.innerHTML=`
+    <div class="abs center" style="top:170px"><span class="tag" style="background:${w.warna}">${w.label.toUpperCase()}</span></div>
+    <div class="abs center big nm" style="top:640px;font-size:420px;color:${w.warna}">#${w.no}</div>
+    <div class="kad">${crop(w.no,W,540,290,`border-color:${w.warna}`)}</div>
+    <div class="abs center tebal sub" style="top:1260px;font-size:60px">${w.no===1?'Tahniah, <span class="kk">juara kita!</span> 🏆':'Tahniah! <span class="kk">Konsisten</span> 21 hari 💚'}</div>
+    <div class="nota">*Hasil setiap orang berbeza.</div>`;
+  $('winWrap').appendChild(d);
+});
+
+/* konfeti (rawak tetap supaya setiap render sama) */
+let seed=7; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+const CF=[...Array(70)].map(()=>({x:rnd()*1080,d:rnd()*.8,sp:500+rnd()*500,r:rnd()*720,sw:rnd()*60,
+  c:['#E9849E','#2E7D5B','#E8A317','#F7C6D3','#9ED1B5'][Math.floor(rnd()*5)]}));
+$('confetti').innerHTML=CF.map(()=>'<i></i>').join('');
+const cfEls=[...$('confetti').children];
+function confetti(t,start){
+  cfEls.forEach((e,i)=>{const c=CF[i],tt=t-start-c.d;
+    if(tt<0||tt>3.2){e.style.opacity=0;return;}
+    e.style.opacity=1-p(tt,2.6,3.2); e.style.background=c.c;
+    e.style.transform=`translate(${c.x+Math.sin(tt*3+i)*c.sw}px,${-60+tt*c.sp}px) rotate(${c.r+tt*400}deg)`;});
+}
+
+function render(t){
+  if(sceneVis($('s1'),t,T.s1)){popIn($('h1'),t,.15);popIn($('h2'),t,.5);popIn($('h3'),t,.95,.55,80);popIn($('h4'),t,1.8);}
+  if(sceneVis($('s2'),t,T.s2)){
+    const a=T.s2[0], c=$('hdr').firstElementChild;
+    c.style.transform=`scale(${1.06-.06*eo(p(t,a,a+2.5))})`; popIn(c,t,a+.05,.5,80);
+    c.style.transform+=` scale(${1.06-.06*eo(p(t,a,a+2.5))})`;
+    popIn($('t1'),t,a+.7); popIn($('t2'),t,a+1.2);
+  }
+  PEMENANG.forEach((w,i)=>{
+    const [a,b]=T.w[i], el=$('w'+i);
+    if(!sceneVis(el,t,[a,b],.25)) return;
+    // nombor besar dulu, kemudian kad muncul
+    const nm=el.querySelector('.nm'), kN=p(t,a,a+.5), out=p(t,a+1.1,a+1.5);
+    nm.style.opacity=Math.min(kN*2,1-out); nm.style.transform=`scale(${(.6+.4*back(kN))*(1+out*.4)})`;
+    const kad=el.querySelector('.crop'), k=p(t,a+1.2,a+1.85);
+    kad.style.opacity=cl(k*2);
+    const zoom=1.06-.06*eo(p(t,a+1.2,a+3.5));
+    kad.style.transform=`translateY(${(1-eo(k))*260}px) rotate(${(i%2?1:-1)*1.5*(1-eo(k))}deg) scale(${(.9+.1*back(k))*zoom})`;
+    popIn(el.querySelector('.tag'),t,a+1.3);
+    popIn(el.querySelector('.sub'),t,a+2.0);
+    if(w.no===1) kad.style.boxShadow=`0 0 ${40+30*Math.sin(t*4)}px rgba(232,163,23,.7),0 30px 60px rgba(0,0,0,.18)`;
+  });
+  confetti(t,T.w[2][0]+1.5);
+  if(sceneVis($('s6'),t,T.s6)){
+    const a=T.s6[0], c=$('full').firstElementChild, k=p(t,a,a+.6);
+    c.style.opacity=k; c.style.transform=`scale(${(.92+.08*eo(k))*(1.05-.05*eo(p(t,a,a+3.5)))})`;
+    popIn($('f1'),t,a+.9);
+  }
+  if(sceneVis($('s7'),t,T.s7)){
+    const a=T.s7[0];
+    popIn($('c1'),t,a+.1);popIn($('c2'),t,a+.7);popIn($('c3'),t,a+1.2,.5,60);
+    if(t>a+1.7) $('c3').style.transform=`scale(${1+.05*Math.sin((t-a-1.7)*5)})`;
+    popIn($('c4'),t,a+1.6);popIn($('c5'),t,a+2.0);
+  }
+}
+window.render=render; window.DURASI=DURASI;
+if(!window.__RENDER__){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURASI);requestAnimationFrame(loop);})();}
+</script>
+</body>
+</html>
