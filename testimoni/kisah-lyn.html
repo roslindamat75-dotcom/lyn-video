@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Kisah K. Lyn · gaya scrapbook</title>
+<style>
+  @font-face{font-family:Caveat;src:url(fonts/Caveat-700.ttf);font-weight:700}
+  @font-face{font-family:Poppins;src:url(fonts/Poppins-500.ttf);font-weight:500}
+  @font-face{font-family:Poppins;src:url(fonts/Poppins-700.ttf);font-weight:700}
+  @font-face{font-family:Poppins;src:url(fonts/Poppins-800.ttf);font-weight:800}
+  :root{--kertas:#EFE9E1;--kad:#FBF8F2;--teks:#2B2522;--pink:#D9738E;--pinkm:#F6C9D5;--biru:#BFD9EE;--hijau:#2E7D5B;--kelabu:#8A7F78}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:Poppins,sans-serif;color:var(--teks)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:
+     radial-gradient(rgba(120,100,80,.06) 1px,transparent 1.5px) 0 0/7px 7px,
+     radial-gradient(circle at 50% 40%,#F4EFE8 0,var(--kertas) 75%)}
+  .abs{position:absolute}
+  .scene{position:absolute;inset:0;display:none}
+  .label{position:absolute;top:70px;left:0;right:0;text-align:center;font-weight:700;font-size:28px;letter-spacing:9px;color:var(--kelabu)}
+  .label b{color:#E8A5B5;font-size:22px;vertical-align:middle;margin:0 14px}
+  .pol{position:absolute;background:#fff;padding:16px;box-shadow:0 18px 40px rgba(60,40,30,.18),0 2px 6px rgba(0,0,0,.08)}
+  .pol img{display:block;width:100%;height:100%;object-fit:cover}
+  .pin{position:absolute;width:44px;height:44px;border-radius:50%;left:50%;top:-20px;margin-left:-22px;z-index:3;
+       background:radial-gradient(circle at 35% 30%,#fff 0,#F5B4C4 25%,#D9738E 75%);box-shadow:0 6px 8px rgba(0,0,0,.2)}
+  .pin.biru{background:radial-gradient(circle at 35% 30%,#fff 0,#BFDDF3 25%,#6FA6D3 75%)}
+  .note{position:absolute;left:90px;right:90px;background:var(--kad);padding:56px 60px 54px;
+        box-shadow:0 14px 30px rgba(60,40,30,.12);font-weight:700;font-size:48px;line-height:1.38}
+  .note .w{display:inline-block;opacity:0;padding:0 2px;margin-right:4px}
+  .note .w.hp{background:linear-gradient(transparent 58%,var(--pinkm) 58%,var(--pinkm) 92%,transparent 92%) no-repeat;background-size:0 100%}
+  .note .w.hb{background:linear-gradient(transparent 58%,var(--biru) 58%,var(--biru) 92%,transparent 92%) no-repeat;background-size:0 100%}
+  .note .kecil{font-weight:500;font-size:28px;color:var(--kelabu);margin-top:18px;line-height:1.4}
+  .tulis{position:absolute;font-family:Caveat,cursive;font-weight:700;color:var(--pink);font-size:96px;line-height:1;white-space:nowrap}
+  .pill{position:absolute;background:#D6E7F5;color:#2F4F6B;font-weight:700;font-size:40px;padding:22px 44px;border-radius:60px;
+        box-shadow:0 8px 18px rgba(47,79,107,.18)}
+  .mini{position:absolute;left:150px;right:150px;background:var(--kad);padding:30px 44px;font-weight:700;font-size:48px;
+        box-shadow:0 10px 24px rgba(60,40,30,.12);border-left:14px solid var(--pinkm)}
+  svg.deco{position:absolute;opacity:.55}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- hiasan bunga (lukisan garis) -->
+  <svg class="deco" style="left:-10px;top:1180px" width="200" height="520" viewBox="0 0 200 520" fill="none" stroke-linecap="round">
+    <path d="M90 520 C 95 400, 70 300, 92 180" stroke="#8FB59A" stroke-width="4"/>
+    <path d="M88 330 C 40 300, 20 250, 30 210 C 70 240, 85 280, 88 330Z" fill="#CFE3D3" stroke="#8FB59A" stroke-width="3"/>
+    <path d="M70 185 C 60 140, 80 110, 92 100 C 104 110, 124 140, 114 185 C 104 195, 80 195, 70 185Z" fill="#F7D3DD" stroke="#E3A0B2" stroke-width="3"/>
+  </svg>
+  <svg class="deco" style="right:-10px;top:300px" width="180" height="460" viewBox="0 0 180 460" fill="none" stroke-linecap="round">
+    <path d="M100 460 C 96 360, 120 260, 98 150" stroke="#8FB59A" stroke-width="4"/>
+    <path d="M102 300 C 150 280, 168 230, 160 190 C 120 220, 104 260, 102 300Z" fill="#CFE3D3" stroke="#8FB59A" stroke-width="3"/>
+    <path d="M78 150 C 70 110, 88 80, 98 72 C 108 80, 128 110, 120 150 C 110 160, 88 160, 78 150Z" fill="#D7E7F4" stroke="#9CBFDD" stroke-width="3"/>
+  </svg>
+  <svg class="deco" style="right:40px;top:1500px" width="140" height="300" viewBox="0 0 140 300" fill="none" stroke-linecap="round">
+    <path d="M70 300 C 72 220, 60 150, 70 70" stroke="#8FB59A" stroke-width="3"/>
+    <circle cx="70" cy="62" r="10" fill="#F7D3DD" stroke="#E3A0B2" stroke-width="3"/>
+    <circle cx="48" cy="96" r="8" fill="#F7D3DD" stroke="#E3A0B2" stroke-width="3"/>
+    <circle cx="92" cy="110" r="8" fill="#F7D3DD" stroke="#E3A0B2" stroke-width="3"/>
+  </svg>
+  <div id="scenes"></div>
+</div>
+
+<script>
+const G = n => `gambar/lyn/${n}.jpg`;
+const P = (src,x,y,w,h,rot,at,pin='') => ({src,x,y,w,h,rot,at,pin});
+/* =============== STORYBOARD (ubah ayat di sini) ===============
+   [p:...] = highlight pink, [b:...] = highlight biru            */
+const SCENES = [
+ { label:"KISAH SAYA", t:[0,5.5],
+   foto:[P(G('b1'),230,200,620,775,-2,0)],
+   tulis:{text:"Saya ♡",x:40,y:300,at:1.0,arrow:[150,400,250,520]},
+   note:{y:1130,at:1.4,text:"Ramai tanya, macam mana K. Lyn mula? Ni [p:cerita saya] 👇"} },
+ { label:"DULU", t:[5.5,11],
+   foto:[P(G('b2'),230,200,620,775,2,0,'biru')],
+   tulis:{text:"dulu...",x:700,y:1000,at:.9,size:84},
+   note:{y:1130,at:1.2,text:"Dulu saya selalu [p:skip sarapan]. Diet sendiri, [b:tanpa ilmu] 😅"} },
+ { label:"TITIK MULA", t:[11,16],
+   foto:[P(G('b3'),230,200,620,775,-1.5,0)],
+   note:{y:1130,at:1.0,text:"Satu hari, doktor nasihat saya [p:ubah gaya hidup]."} },
+ { label:"JUMPA COACH", t:[16,21.5],
+   foto:[P(G('b4'),230,200,620,775,1.5,0,'biru')],
+   tulis:{text:"mula belajar ♡",x:560,y:1010,at:1.0,size:78},
+   note:{y:1130,at:1.4,text:"Saya jumpa coach di IG & mula belajar [p:cara makan] yang betul."} },
+ { label:"PERUBAHAN", t:[21.5,27],
+   foto:[P(G('b5'),130,220,560,700,-5,0), P(G('a1'),400,300,560,700,4,2.0,'biru')],
+   tulis:{text:"before",x:110,y:120,at:.7,size:80}, tulis2:{text:"after ♡",x:720,y:1040,at:2.6,size:86},
+   note:{y:1200,at:3.0,text:"Perlahan-lahan, [p:sikit demi sikit], badan saya berubah ✨"} },
+ { label:"APA SAYA UBAH", t:[27,34],
+   foto:[P(G('a3'),330,230,420,525,-2,1.4)],
+   pill:{text:"Ni yang saya ubah →",at:0.2,out:1.3},
+   minis:[{text:"💧  Minum air cukup",y:910,at:2.0},{text:"🍳  Tak skip sarapan",y:1090,at:3.0},{text:"⏰  Makan ikut waktu",y:1270,at:4.0}] },
+ { label:"SEKARANG", t:[34,40],
+   foto:[P(G('a4'),110,230,470,590,-7,0), P(G('a5'),500,210,470,590,6,.45,'biru'), P(G('a6'),300,330,480,600,-1,.9)],
+   note:{y:1170,at:1.8,text:"Alhamdulillah, sekarang saya [p:lebih yakin] & [b:bertenaga] 😍"} },
+ { label:"GILIRAN AWAK", t:[40,46.5],
+   foto:[P(G('a6'),260,190,560,700,2,0)],
+   tulis:{text:"awak pun boleh ♡",x:150,y:930,at:1.0,size:82},
+   note:{y:1080,at:1.4,text:"Nak mula macam saya? [p:DM saya] 💬",
+         kecil:"Batch baru 21 Hari Challenge · TikTok @coach_lyn75 · IG lyn-amani<br>*Hasil setiap orang berbeza."} },
+];
+const DURASI = SCENES[SCENES.length-1].t[1];
+
+/* ---------- alat ---------- */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function words(txt){ // pecah ayat jadi perkataan + tanda highlight
+  const out=[]; txt.replace(/\[(p|b):([^\]]+)\](\S*)|(\S+)/g,(m,k,h,suf,w)=>{
+    if(h){ h.split(' ').forEach(x=>out.push({w:x,c:'h'+k})); if(suf) out[out.length-1].suf=suf; }
+    else out.push({w,c:''}); });
+  return out.map(o=>`<span class="w ${o.c}">${o.w}</span>${o.suf?`<span class="w" style="margin-left:-8px">${o.suf}</span>`:''}`).join(' ');
+}
+const root=document.getElementById('scenes');
+SCENES.forEach((s,i)=>{
+  const d=document.createElement('div'); d.className='scene'; d.id='sc'+i;
+  let h=`<div class="label"><b>●</b>${s.label}<b>●</b></div>`;
+  s.foto.forEach(f=>h+=`<div class="pol" style="left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px"><div class="pin ${f.pin}"></div><img src="${f.src}"></div>`);
+  [s.tulis,s.tulis2].forEach((t,k)=>{ if(!t) return;
+    h+=`<div class="tulis t${k}" style="left:${t.x}px;top:${t.y}px;font-size:${t.size||96}px">${t.text}</div>`;
+    if(t.arrow){const[a,b,c,e]=t.arrow; h+=`<svg class="abs arr" style="left:0;top:0;z-index:5" width="1080" height="1920"><path d="M${a} ${b} Q ${a+40} ${b+70} ${c} ${e} M${c-30} ${e-6} L${c} ${e} L${c-4} ${e-30}" stroke="#D9738E" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400"/></svg>`;}
+  });
+  if(s.note) h+=`<div class="note" style="top:${s.note.y}px"><div class="pin biru" style="left:50%"></div>${words(s.note.text)}${s.note.kecil?`<div class="kecil">${s.note.kecil}</div>`:''}</div>`;
+  if(s.pill) h+=`<div class="pill" style="left:0;right:0;margin:auto;width:max-content;top:860px">${s.pill.text}</div>`;
+  (s.minis||[]).forEach(m=>h+=`<div class="mini" style="top:${m.y}px">${m.text}</div>`);
+  d.innerHTML=h; root.appendChild(d);
+});
+
+function render(t){
+  SCENES.forEach((s,i)=>{
+    const el=document.getElementById('sc'+i), [a,b]=s.t;
+    if(t<a||t>=b){el.style.display='none';return;}
+    el.style.display='block'; const lt=t-a;
+    el.style.opacity=Math.min(p(lt,0,.25),1-p(t,b-.25,b));
+    el.querySelector('.label').style.opacity=p(lt,0,.4);
+    el.querySelectorAll('.pol').forEach((pe,k)=>{const f=s.foto[k],kk=p(lt,f.at,f.at+.55);
+      pe.style.opacity=cl(kk*3);
+      pe.style.transform=`translateY(${(1-eo(kk))*-120}px) rotate(${f.rot+(1-eo(kk))*6}deg) scale(${1.04-.04*back(kk)})`;});
+    [s.tulis,s.tulis2].forEach((tw,k)=>{if(!tw)return; const e=el.querySelector('.t'+k),kk=p(lt,tw.at,tw.at+.6);
+      e.style.opacity=kk; e.style.clipPath=`inset(0 ${100-kk*100}% 0 0)`;});
+    const ar=el.querySelector('.arr path'); if(ar) ar.style.strokeDashoffset=400*(1-p(lt,s.tulis.at+.4,s.tulis.at+1));
+    if(s.note){const n=el.querySelector('.note'),kk=p(lt,s.note.at,s.note.at+.45);
+      n.style.opacity=cl(kk*2); n.style.transform=`translateY(${(1-eo(kk))*50}px)`;
+      const ws=n.querySelectorAll('.w');
+      ws.forEach((w,j)=>{const st=s.note.at+.4+j*.16; w.style.opacity=p(lt,st,st+.12);
+        if(w.className.includes('h')) w.style.backgroundSize=`${p(lt,st+.15,st+.45)*100}% 100%`;});
+      const kc=n.querySelector('.kecil'); if(kc) kc.style.opacity=p(lt,s.note.at+.6+ws.length*.16,s.note.at+1+ws.length*.16);
+    }
+    if(s.pill){const e=el.querySelector('.pill'),kk=p(lt,s.pill.at,s.pill.at+.4),o=p(lt,s.pill.out,s.pill.out+.3);
+      e.style.opacity=Math.min(kk,1-o); e.style.transform=`scale(${.8+.2*back(kk)-o*.1})`;}
+    el.querySelectorAll('.mini').forEach((m,k)=>{const at=s.minis[k].at,kk=p(lt,at,at+.45);
+      m.style.opacity=kk; m.style.transform=`translateX(${(1-eo(kk))*-80}px) rotate(${k%2?.8:-.8}deg)`;});
+  });
+}
+window.render=render; window.DURASI=DURASI;
+if(!window.__RENDER__){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURASI);requestAnimationFrame(loop);})();}
+</script>
+</body>
+</html>
