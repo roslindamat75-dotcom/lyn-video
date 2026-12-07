@@ -11,3 +11,8 @@ Tukar gambar dalam folder `gambar/`, kemudian render semula:
 ## Versi dengan voice over + muzik
 - `top3-november-vo.mp4` — Top 3 + suara K. Lyn + muzik latar (36.5 saat)
 - Muzik dijana sendiri oleh `muzik.py` (bebas hak cipta): `python3 muzik.py 36.5 8.5,14.5,18.2 18.2`
+
+## Kisah K. Lyn (gaya scrapbook)
+- `kisah-lyn.mp4` — 46.5 saat, teks + muzik
+- Storyboard: `storyboard-kisah-lyn.png` · ubah ayat dalam `kisah-lyn.html` (senarai SCENES)
+- Render: `HTML=kisah-lyn.html OUT=kisah-senyap.mp4 node render.js` kemudian gabung `muzik.py 46.5 23.5,40.2`
