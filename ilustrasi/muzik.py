@@ -1,0 +1,167 @@
+"""Original background music + SFX for Coach Lyn illustrated videos.
+Pure numpy synthesis (no samples) -> royalty-free, own music.
+Usage: python3 muzik.py out.wav
+"""
+import sys, wave
+import numpy as np
+
+SR = 44100
+DUR = 45.0
+BPM = 96
+BEAT = 60 / BPM
+BAR = BEAT * 4
+N = int(SR * DUR)
+rng = np.random.default_rng(7)
+
+def buf(): return np.zeros(N)
+def midi(m): return 440 * 2 ** ((m - 69) / 12)
+def env_adsr(n, a=.01, d=.1, s=.6, r=.2, sus_len=None):
+    a, d, r = int(a*SR), int(d*SR), int(r*SR)
+    sus = max(0, n - a - d - r)
+    return np.concatenate([np.linspace(0, 1, a, False), np.linspace(1, s, d, False), np.full(sus, s), np.linspace(s, 0, r)])[:n]
+def onepole_lp(x, fc):
+    a = np.exp(-2*np.pi*fc/SR); y = np.empty_like(x); z = 0.0
+    for i, v in enumerate(x): z = (1-a)*v + a*z; y[i] = z
+    return y
+def add(dst, sig, t, gain=1.0, pan=0.0):
+    i = int(t*SR); j = min(N, i+len(sig))
+    if i >= N: return
+    dst[0][i:j] += sig[:j-i]*gain*np.sqrt((1-pan)/2)*1.4
+    dst[1][i:j] += sig[:j-i]*gain*np.sqrt((1+pan)/2)*1.4
+
+def pluck(f, dur=1.2, bright=.5):
+    n = int(SR*dur); p = max(2, int(SR/f))
+    buf_ = rng.uniform(-1, 1, p) * 0.8
+    buf_ = onepole_lp(np.tile(buf_, 2), 3000+5000*bright)[-p:]
+    out = np.empty(n); idx = 0
+    for i in range(n):
+        v = buf_[idx]; nxt = buf_[(idx+1) % p]
+        buf_[idx] = 0.996*0.5*(v+nxt); out[i] = v; idx = (idx+1) % p
+    return out * np.linspace(1, 0, n)**1.5
+
+def bell(f, dur=1.4):
+    t = np.arange(int(SR*dur))/SR
+    s = np.sin(2*np.pi*f*t) + .35*np.sin(2*np.pi*f*2*t)*np.exp(-t*6) + .2*np.sin(2*np.pi*f*3.01*t)*np.exp(-t*9)
+    return s*np.exp(-t*3.2)*np.minimum(1, t*400)
+
+def pad(freqs, dur):
+    t = np.arange(int(SR*dur))/SR; s = np.zeros_like(t)
+    for f in freqs:
+        for det in (-0.12, 0.0, 0.12):
+            ff = f*2**(det/12)
+            s += np.sin(2*np.pi*ff*t) + .3*np.sin(2*np.pi*2*ff*t) + .12*np.sin(2*np.pi*3*ff*t)
+    s /= len(freqs)*3
+    return s*env_adsr(len(t), a=.6, d=.3, s=.85, r=.8)*(1+.08*np.sin(2*np.pi*.3*t))
+
+def bass(f, dur):
+    t = np.arange(int(SR*dur))/SR
+    return (np.sin(2*np.pi*f*t) + .25*np.sin(2*np.pi*2*f*t))*env_adsr(len(t), .005, .15, .5, .1)
+
+def kick():
+    t = np.arange(int(SR*.35))/SR
+    f = 50 + 90*np.exp(-t*30)
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*11)
+
+def noise_hit(dur, fc, decay, hp=True):
+    n = rng.uniform(-1, 1, int(SR*dur))
+    if hp: n = n - onepole_lp(n, fc)
+    else: n = onepole_lp(n, fc)
+    t = np.arange(len(n))/SR
+    return n*np.exp(-t*decay)
+
+def clap():
+    s = np.zeros(int(SR*.25))
+    for k, g in ((0, .7), (.012, .6), (.024, 1)):
+        h = noise_hit(.25, 1200, 28); i = int(k*SR); s[i:] += h[:len(s)-i]*g
+    return s*.5
+
+# ---------- harmony: F  Dm  Bb  C  (warm, happy, gentle) ----------
+CH = [[53, 57, 60, 65], [50, 57, 62, 65], [46, 58, 62, 65], [48, 55, 60, 64]]
+ROOT = [41, 38, 46, 36]
+ARP = [0, 2, 1, 3, 2, 1, 3, 2]
+
+music = [buf(), buf()]
+nbars = int(DUR/BAR)+1
+for b in range(nbars):
+    t0 = b*BAR
+    if t0 >= DUR: break
+    c = CH[b % 4]
+    end_section = t0 >= 42.5
+    # pad
+    add(music, pad([midi(m) for m in c[1:]], BAR+.8), t0, .16)
+    # pluck arpeggio (8ths), octave up
+    for k in range(8):
+        tt = t0 + k*BEAT/2
+        if tt >= DUR-1.0: break
+        m = c[ARP[k]] + 12
+        add(music, pluck(midi(m), 1.0, .4 + .3*(k % 2 == 0)), tt, .22 if k % 2 == 0 else .16, pan=(-.35 if k % 2 else .35))
+    # bass
+    if t0 >= BAR*1 and not (33 <= t0 < 37.5):
+        for k in (0, 2.5):
+            add(music, bass(midi(ROOT[b % 4]), BEAT*1.3), t0 + k*BEAT, .27)
+    # drums: in from bar 1, breakdown during "tabiat" 33-37.5
+    breakdown = 33 <= t0 < 37.4
+    if t0 >= BAR*1 - .01 and not breakdown and not end_section:
+        for k in range(4):
+            tt = t0 + k*BEAT
+            if k in (0, 2): add(music, kick(), tt, .4)
+            if k in (1, 3) and t0 >= 15: add(music, clap(), tt, .22)
+            add(music, noise_hit(.06, 6000, 70), tt + BEAT/2, .09, pan=.3)
+            add(music, noise_hit(.04, 7000, 90), tt + BEAT*.75, .05, pan=-.3)
+
+# bell melody (hook motif) on the "3 cara" section and CTA
+MEL = [(0, 72), (.5, 74), (1, 77), (2, 76), (2.5, 74), (3, 72)]
+for start in (15, 25, 37.5):
+    for bt, m in MEL:
+        add(music, bell(midi(m)), start + bt*BEAT, .14, pan=.15)
+# final chord ring-out
+add(music, pad([midi(m) for m in (57, 60, 65, 69)], 3.0), 42.3, .2)
+for i, m in enumerate((65, 69, 72, 77)):
+    add(music, bell(midi(m), 2.2), 42.5 + i*.09, .12)
+
+# ---------- SFX synced to animation (see air/index.html timings) ----------
+sfx = [buf(), buf()]
+def pop_s(f=900):
+    t = np.arange(int(SR*.12))/SR
+    fr = f*(1+1.2*np.exp(-t*60)); return np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t*35)
+def whoosh(dur=.45):
+    n = rng.uniform(-1, 1, int(SR*dur)); t = np.arange(len(n))/SR
+    sweep = np.empty_like(n); z = 0.0
+    for i, v in enumerate(n):
+        fc = 300 + 3500*np.sin(np.pi*t[i]/dur); a = np.exp(-2*np.pi*fc/SR); z = (1-a)*v + a*z; sweep[i] = z
+    return sweep*np.sin(np.pi*t/dur)**2*2.2
+def ding(f): return bell(f, .8)
+def click(): return noise_hit(.025, 3000, 220)
+def bubble():
+    s = np.zeros(int(SR*.12)); t = np.arange(len(s))/SR
+    f = 500 + 1600*t/.12; return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*30)
+
+for t in (3.2, 5.5, 10, 15, 33, 37.5): add(sfx, pop_s(760), t, .25)          # titles
+for t in (5.45, 9.95, 14.95, 32.95, 37.45): add(sfx, whoosh(), t-.15, .22)     # scene changes
+for i in range(8): add(sfx, pop_s(700+i*60), 3.3+i*.07, .09, pan=-.4+i*.1)     # 8 glasses
+add(sfx, ding(midi(84)), 4.2, .12)                                               # 2/8 ?
+for i in range(3): add(sfx, pop_s(620+i*90), 5.6+i*.35, .16)                     # busy cards
+add(sfx, pop_s(500), 6.9, .14)
+add(sfx, noise_hit(.18, 800, 18, hp=False), 12.3, .35); add(sfx, noise_hit(.18, 800, 18, hp=False), 12.5, .35)  # X stamp
+add(sfx, ding(midi(88)), 13.0, .14)                                              # HAUS ✓
+for i in range(3): add(sfx, pop_s(720+i*80), 15.35+i*.3, .16)                    # preview tiles
+for t in (17.6, 22.6, 27.6): add(sfx, whoosh(.35), t-.1, .16); add(sfx, pop_s(980), t, .2)  # step numbers
+for k in range(14): add(sfx, bubble(), 19.2+k*.16+rng.uniform(0, .05), .05, pan=rng.uniform(-.5, .5))  # glass fills
+for i in range(4): add(sfx, ding(midi(79+[0, 2, 4, 7][i])), 29.6+i*.85, .1)      # time marks ✓
+for i in range(7): add(sfx, ding(midi([72, 74, 76, 77, 79, 81, 84][i])), 33.9+i*.28, .09)  # 7-day streak
+for t in (34.6, 35.2, 35.9): add(sfx, pop_s(1100), t, .1)                        # leaves
+for i in range(5): add(sfx, click(), 40.6+i*.18, .25)                            # typing SIHAT
+add(sfx, whoosh(.3), 41.6, .2); add(sfx, pop_s(1200), 42.3, .2)                  # send + heart
+add(sfx, pop_s(880), 43.7, .18)                                                  # follow chip
+
+# ---------- mix ----------
+mix = np.stack(music)*.85 + np.stack(sfx)
+fade = np.ones(N); fl = int(SR*1.8); fade[-fl:] = np.linspace(1, 0, fl)**1.5
+mix *= fade
+fi = int(SR*.3); mix[:, :fi] *= np.linspace(0, 1, fi)
+mix = np.tanh(mix*1.1)/np.tanh(1.1)
+mix /= np.max(np.abs(mix))/0.89
+out = (mix.T*32767).astype(np.int16)
+with wave.open(sys.argv[1], 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(out.tobytes())
+print('ok', sys.argv[1])
