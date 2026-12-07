@@ -1,12 +1,22 @@
 """Original background music + SFX for Coach Lyn illustrated videos.
 Pure numpy synthesis (no samples) -> royalty-free, own music.
-Usage: python3 muzik.py out.wav
+Usage: python3 muzik.py out.wav [warp.json]   (warp: sync SFX to voice-over timing)
 """
 import sys, wave
 import numpy as np
 
 SR = 44100
-DUR = 45.0
+import json
+WARP = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None
+DUR = WARP['out_dur'] if WARP else 45.0
+def W(a):
+    """animation time -> output time"""
+    if not WARP: return a
+    A = WARP['anchors']
+    if a <= A[0][0]: return A[0][1] - WARP['vo_start']
+    for (a0, v0), (a1, v1) in zip(A, A[1:]):
+        if a <= a1: return v0 + (v1 - v0) * (a - a0) / (a1 - a0) - WARP['vo_start']
+    return A[-1][1] - WARP['vo_start']
 BPM = 96
 BEAT = 60 / BPM
 BAR = BEAT * 4
@@ -23,7 +33,8 @@ def onepole_lp(x, fc):
     a = np.exp(-2*np.pi*fc/SR); y = np.empty_like(x); z = 0.0
     for i, v in enumerate(x): z = (1-a)*v + a*z; y[i] = z
     return y
-def add(dst, sig, t, gain=1.0, pan=0.0):
+def add(dst, sig, t, gain=1.0, pan=0.0, warp=False):
+    if warp: t = W(t)
     i = int(t*SR); j = min(N, i+len(sig))
     if i >= N: return
     dst[0][i:j] += sig[:j-i]*gain*np.sqrt((1-pan)/2)*1.4
@@ -86,7 +97,7 @@ for b in range(nbars):
     t0 = b*BAR
     if t0 >= DUR: break
     c = CH[b % 4]
-    end_section = t0 >= 42.5
+    end_section = t0 >= DUR - 2.6
     # pad
     add(music, pad([midi(m) for m in c[1:]], BAR+.8), t0, .16)
     # pluck arpeggio (8ths), octave up
@@ -96,11 +107,11 @@ for b in range(nbars):
         m = c[ARP[k]] + 12
         add(music, pluck(midi(m), 1.0, .4 + .3*(k % 2 == 0)), tt, .22 if k % 2 == 0 else .16, pan=(-.35 if k % 2 else .35))
     # bass
-    if t0 >= BAR*1 and not (33 <= t0 < 37.5):
+    if t0 >= BAR*1 and not (W(33) <= t0 < W(37.5)):
         for k in (0, 2.5):
             add(music, bass(midi(ROOT[b % 4]), BEAT*1.3), t0 + k*BEAT, .27)
     # drums: in from bar 1, breakdown during "tabiat" 33-37.5
-    breakdown = 33 <= t0 < 37.4
+    breakdown = W(33) <= t0 < W(37.4)
     if t0 >= BAR*1 - .01 and not breakdown and not end_section:
         for k in range(4):
             tt = t0 + k*BEAT
@@ -113,14 +124,16 @@ for b in range(nbars):
 MEL = [(0, 72), (.5, 74), (1, 77), (2, 76), (2.5, 74), (3, 72)]
 for start in (15, 25, 37.5):
     for bt, m in MEL:
-        add(music, bell(midi(m)), start + bt*BEAT, .14, pan=.15)
+        add(music, bell(midi(m)), W(start) + bt*BEAT, .14, pan=.15)
 # final chord ring-out
-add(music, pad([midi(m) for m in (57, 60, 65, 69)], 3.0), 42.3, .2)
+add(music, pad([midi(m) for m in (57, 60, 65, 69)], 3.0), DUR - 2.7, .2)
 for i, m in enumerate((65, 69, 72, 77)):
-    add(music, bell(midi(m), 2.2), 42.5 + i*.09, .12)
+    add(music, bell(midi(m), 2.2), DUR - 2.5 + i*.09, .12)
 
 # ---------- SFX synced to animation (see air/index.html timings) ----------
 sfx = [buf(), buf()]
+_add = add
+def add(dst, sig, t, gain=1.0, pan=0.0, warp=True): _add(dst, sig, t, gain, pan, warp=(warp and dst is sfx))
 def pop_s(f=900):
     t = np.arange(int(SR*.12))/SR
     fr = f*(1+1.2*np.exp(-t*60)); return np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t*35)
