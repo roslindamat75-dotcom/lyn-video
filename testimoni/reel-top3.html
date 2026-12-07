@@ -84,9 +84,10 @@ const PEMENANG = [ // ikut susunan countdown
   { no:1, warna:"#E8A317", label:"JUARA" },
 ];
 
-const T={s1:[0,3.6],s2:[3.6,7.2],w0:7.2,wLen:[5,5,6.4]};
+/* masa diselaraskan dengan voice over K. Lyn */
+const T={s1:[0,4.1],s2:[4.1,7.3],w0:7.3,wLen:[6.0,3.7,5.5]};
 let x=T.w0; T.w=T.wLen.map(l=>{const r=[x,x+l];x+=l;return r;});
-T.s6=[x,x+4]; T.s7=[T.s6[1],T.s6[1]+4.8];
+T.s6=[x,27.8]; T.s7=[27.8,36.5];
 const DURASI=T.s7[1];
 
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
