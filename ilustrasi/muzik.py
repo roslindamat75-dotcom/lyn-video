@@ -1,13 +1,16 @@
 """Original background music + SFX for Coach Lyn illustrated videos.
 Pure numpy synthesis (no samples) -> royalty-free, own music.
-Usage: python3 muzik.py out.wav [warp.json]   (warp: sync SFX to voice-over timing)
+Usage: python3 muzik.py out.wav [warp.json|-] [air|sarapan]   (warp: sync SFX to voice-over timing)
 """
 import sys, wave
 import numpy as np
 
 SR = 44100
 import json
-WARP = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None
+WARP = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
+VIDEO = sys.argv[3] if len(sys.argv) > 3 else 'air'
+BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9)}[VIDEO]   # drums drop out (animation time)
+BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5)}[VIDEO]
 DUR = WARP['out_dur'] if WARP else 45.0
 def W(a):
     """animation time -> output time"""
@@ -107,11 +110,11 @@ for b in range(nbars):
         m = c[ARP[k]] + 12
         add(music, pluck(midi(m), 1.0, .4 + .3*(k % 2 == 0)), tt, .22 if k % 2 == 0 else .16, pan=(-.35 if k % 2 else .35))
     # bass
-    if t0 >= BAR*1 and not (W(33) <= t0 < W(37.5)):
+    if t0 >= BAR*1 and not (W(BREAK[0]) <= t0 < W(BREAK[1])):
         for k in (0, 2.5):
             add(music, bass(midi(ROOT[b % 4]), BEAT*1.3), t0 + k*BEAT, .27)
     # drums: in from bar 1, breakdown during "tabiat" 33-37.5
-    breakdown = W(33) <= t0 < W(37.4)
+    breakdown = W(BREAK[0]) <= t0 < W(BREAK[1])
     if t0 >= BAR*1 - .01 and not breakdown and not end_section:
         for k in range(4):
             tt = t0 + k*BEAT
@@ -122,7 +125,7 @@ for b in range(nbars):
 
 # bell melody (hook motif) on the "3 cara" section and CTA
 MEL = [(0, 72), (.5, 74), (1, 77), (2, 76), (2.5, 74), (3, 72)]
-for start in (15, 25, 37.5):
+for start in BELLS:
     for bt, m in MEL:
         add(music, bell(midi(m)), W(start) + bt*BEAT, .14, pan=.15)
 # final chord ring-out
@@ -149,23 +152,45 @@ def bubble():
     s = np.zeros(int(SR*.12)); t = np.arange(len(s))/SR
     f = 500 + 1600*t/.12; return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*30)
 
-for t in (3.2, 5.5, 10, 15, 33, 37.5): add(sfx, pop_s(760), t, .25)          # titles
-for t in (5.45, 9.95, 14.95, 32.95, 37.45): add(sfx, whoosh(), t-.15, .22)     # scene changes
-for i in range(8): add(sfx, pop_s(700+i*60), 3.3+i*.07, .09, pan=-.4+i*.1)     # 8 glasses
-add(sfx, ding(midi(84)), 4.2, .12)                                               # 2/8 ?
-for i in range(3): add(sfx, pop_s(620+i*90), 5.6+i*.35, .16)                     # busy cards
-add(sfx, pop_s(500), 6.9, .14)
-add(sfx, noise_hit(.18, 800, 18, hp=False), 12.3, .35); add(sfx, noise_hit(.18, 800, 18, hp=False), 12.5, .35)  # X stamp
-add(sfx, ding(midi(88)), 13.0, .14)                                              # HAUS ✓
-for i in range(3): add(sfx, pop_s(720+i*80), 15.35+i*.3, .16)                    # preview tiles
-for t in (17.6, 22.6, 27.6): add(sfx, whoosh(.35), t-.1, .16); add(sfx, pop_s(980), t, .2)  # step numbers
-for k in range(14): add(sfx, bubble(), 19.2+k*.16+rng.uniform(0, .05), .05, pan=rng.uniform(-.5, .5))  # glass fills
-for i in range(4): add(sfx, ding(midi(79+[0, 2, 4, 7][i])), 29.6+i*.85, .1)      # time marks ✓
-for i in range(7): add(sfx, ding(midi([72, 74, 76, 77, 79, 81, 84][i])), 33.9+i*.28, .09)  # 7-day streak
-for t in (34.6, 35.2, 35.9): add(sfx, pop_s(1100), t, .1)                        # leaves
-for i in range(5): add(sfx, click(), 40.6+i*.18, .25)                            # typing SIHAT
-add(sfx, whoosh(.3), 41.6, .2); add(sfx, pop_s(1200), 42.3, .2)                  # send + heart
-add(sfx, pop_s(880), 43.7, .18)                                                  # follow chip
+if VIDEO == 'air':
+    for t in (3.2, 5.5, 10, 15, 33, 37.5): add(sfx, pop_s(760), t, .25)          # titles
+    for t in (5.45, 9.95, 14.95, 32.95, 37.45): add(sfx, whoosh(), t-.15, .22)     # scene changes
+    for i in range(8): add(sfx, pop_s(700+i*60), 3.3+i*.07, .09, pan=-.4+i*.1)     # 8 glasses
+    add(sfx, ding(midi(84)), 4.2, .12)                                               # 2/8 ?
+    for i in range(3): add(sfx, pop_s(620+i*90), 5.6+i*.35, .16)                     # busy cards
+    add(sfx, pop_s(500), 6.9, .14)
+    add(sfx, noise_hit(.18, 800, 18, hp=False), 12.3, .35); add(sfx, noise_hit(.18, 800, 18, hp=False), 12.5, .35)  # X stamp
+    add(sfx, ding(midi(88)), 13.0, .14)                                              # HAUS ✓
+    for i in range(3): add(sfx, pop_s(720+i*80), 15.35+i*.3, .16)                    # preview tiles
+    for t in (17.6, 22.6, 27.6): add(sfx, whoosh(.35), t-.1, .16); add(sfx, pop_s(980), t, .2)  # step numbers
+    for k in range(14): add(sfx, bubble(), 19.2+k*.16+rng.uniform(0, .05), .05, pan=rng.uniform(-.5, .5))  # glass fills
+    for i in range(4): add(sfx, ding(midi(79+[0, 2, 4, 7][i])), 29.6+i*.85, .1)      # time marks ✓
+    for i in range(7): add(sfx, ding(midi([72, 74, 76, 77, 79, 81, 84][i])), 33.9+i*.28, .09)  # 7-day streak
+    for t in (34.6, 35.2, 35.9): add(sfx, pop_s(1100), t, .1)                        # leaves
+    for i in range(5): add(sfx, click(), 40.6+i*.18, .25)                            # typing SIHAT
+    add(sfx, whoosh(.3), 41.6, .2); add(sfx, pop_s(1200), 42.3, .2)                  # send + heart
+    add(sfx, pop_s(880), 43.7, .18)                                                  # follow chip
+elif VIDEO == 'sarapan':
+    for t in (3, 6, 16, 34, 38.5): add(sfx, pop_s(760), t, .25)               # titles
+    for t in (5.95, 15.95, 33.95, 38.45): add(sfx, whoosh(), t-.15, .22)      # scene changes
+    for k in range(10): add(sfx, click(), 0.4+k*.12, .12)                       # alarm ring
+    add(sfx, ding(midi(91)), 0.4, .12); add(sfx, pop_s(520), 0.5, .14)
+    add(sfx, pop_s(900), 3.3, .2)                                               # speech bubble
+    for i, t in enumerate((6.15, 7.5, 8.9, 10.4)): add(sfx, pop_s(640+i*70), t, .18)  # cycle cards
+    add(sfx, noise_hit(.3, 300, 9, hp=False), 7.6, .3)                          # GRRR
+    add(sfx, pop_s(420), 12.4, .16)                                             # tired
+    add(sfx, whoosh(.7), 15.3, .3); add(sfx, ding(midi(84)), 15.7, .14)         # colour returns
+    for i in range(3): add(sfx, pop_s(720+i*80), 16.3+i*.3, .16)                # preview tiles
+    for t in (19, 24, 29): add(sfx, whoosh(.35), t-.1, .16); add(sfx, pop_s(980), t, .2)  # step numbers
+    add(sfx, ding(midi(86)), 21.6, .12); add(sfx, pop_s(820), 22.2, .16)         # plate + chip
+    add(sfx, whoosh(.4), 24.2, .14)                                             # plate flip
+    for t in (25.0, 26.4, 26.8, 27.3): add(sfx, pop_s(700), t+.3, .18)          # food drops
+    add(sfx, noise_hit(.08, 900, 40, hp=False), 30.8, .4)                       # lid click
+    add(sfx, whoosh(.6), 31.6, .18); add(sfx, ding(midi(88)), 32.3, .14)        # night -> day
+    for t in (34.8, 35.2): add(sfx, pop_s(880), t, .16)                         # result chips
+    for i in range(5): add(sfx, click(), 41.6+i*.18, .25)                       # typing SIHAT
+    add(sfx, whoosh(.3), 42.6, .2); add(sfx, pop_s(1200), 43.3, .2)             # send + heart
+    add(sfx, pop_s(880), 44.3, .18)                                             # follow chip
 
 # ---------- mix ----------
 mix = np.stack(music)*.85 + np.stack(sfx)

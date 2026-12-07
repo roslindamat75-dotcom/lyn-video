@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Coach Lyn · Diet Tips #2 · Sarapan</title>
+<style>
+@font-face{font-family:Baloo;src:url(../fonts/baloo-2-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-latin-900-normal.woff2) format('woff2');font-weight:900}
+:root{
+  --green:#3BAA5C; --green-d:#1F5E3A; --ink:#1E3A2A; --mint:#E4F5EA; --mint2:#C9EBD4;
+  --pink:#F49AC1; --pink-d:#E0679E; --pink-l:#FDE6F0; --cream:#FBFAF6; --water:#8FD9C9; --water-d:#4FB9A3;
+  --line:#1E3A2A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+body{font-family:Nunito,sans-serif;color:var(--ink);position:relative}
+.abs{position:absolute}
+#bg{inset:0}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+#dots{inset:0;background-image:radial-gradient(rgba(30,58,42,.07) 2.2px,transparent 2.4px);background-size:44px 44px}
+/* header */
+#pill{left:50%;top:228px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;
+  background:#fff;border:3px solid var(--mint2);border-radius:999px;padding:12px 26px 12px 16px;font-weight:900;font-size:30px;letter-spacing:.5px;white-space:nowrap}
+#pill .dotp{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:24px}
+#pill .ep{color:var(--pink-d)}
+#wm{right:56px;top:176px;font-weight:800;font-size:26px;color:rgba(30,58,42,.45)}
+#prog{left:90px;right:90px;top:322px;height:10px;border-radius:9px;background:rgba(59,170,92,.15);overflow:hidden}
+#prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#6CCB86);border-radius:9px;width:0}
+.title{left:70px;right:70px;top:366px;text-align:center;font-family:Baloo;font-weight:800;font-size:92px;line-height:1.0;color:var(--ink);letter-spacing:-.5px}
+.title .k{color:var(--pink-d);position:relative;display:inline-block}
+.title .k::after{content:"";position:absolute;left:-6px;right:-6px;bottom:6px;height:22px;background:var(--pink-l);z-index:-1;border-radius:8px;transform:scaleX(var(--sw,1));transform-origin:left}
+.sub{display:block;font-family:Nunito;font-weight:800;font-size:34px;color:rgba(30,58,42,.55);margin-top:14px;letter-spacing:0}
+/* stage */
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.card{position:absolute;background:#fff;border:4px solid #E3EEE6;border-radius:44px;box-shadow:0 18px 40px -18px rgba(30,58,42,.25)}
+.lbl{position:absolute;font-weight:900;font-size:36px;color:var(--ink);text-align:center;white-space:nowrap}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--mint2);border-radius:999px;padding:10px 24px;font-weight:900;font-size:32px;white-space:nowrap}
+.chip.g{background:var(--green);border-color:var(--green);color:#fff}
+.chip.p{background:var(--pink-l);border-color:var(--pink);color:var(--pink-d)}
+.big{font-family:Baloo;font-weight:800}
+svg{overflow:visible}
+/* captions */
+#cap{left:60px;right:60px;top:1418px;height:150px;display:flex;align-items:center;justify-content:center}
+#capin{background:rgba(30,58,42,.92);border-radius:34px;padding:20px 30px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;max-width:920px}
+#capin span{font-weight:900;font-size:54px;color:#fff;line-height:1.15;padding:0 8px;border-radius:14px;display:inline-block}
+#capin span.on{background:var(--green)}
+#capin span.kw{color:var(--pink);font-size:66px}
+#capin span.kw.on{color:#fff;background:var(--pink-d)}
+</style>
+</head>
+<body>
+<div id="bg" class="abs">
+  <div class="blob" id="b1" style="width:620px;height:620px;background:#E7F6EC;left:-220px;top:520px"></div>
+  <div class="blob" id="b2" style="width:520px;height:520px;background:#FDEBF3;right:-200px;top:980px"></div>
+  <div class="blob" id="b3" style="width:300px;height:300px;background:#EEF8F1;right:60px;top:300px"></div>
+  <div id="dots" class="abs"></div>
+</div>
+
+<div id="pill" class="abs"><span class="dotp">✓</span><span>SIRI DIET TIPS</span><span class="ep">#2 · SARAPAN</span></div>
+<div id="wm" class="abs">@coach_lyn75</div>
+<div id="prog" class="abs"><i></i></div>
+<div id="titles"></div>
+
+<!-- ============ SCENE 1 : HOOK ============ -->
+<div class="scene" id="sc1">
+  <div class="card" id="s1card" style="left:120px;top:640px;width:840px;height:700px"></div>
+  <div class="abs" id="s1clock" style="left:640px;top:690px;width:230px;height:230px"></div>
+  <div class="abs" id="s1ava" style="left:170px;top:760px;width:380px;height:430px"></div>
+  <div class="abs" id="s1plate" style="left:560px;top:960px;width:330px;height:260px"></div>
+  <div class="abs" id="s1bub" style="left:170px;top:700px;background:#fff;border:4px solid #E3EEE6;border-radius:30px 30px 30px 8px;padding:16px 24px;font-weight:900;font-size:36px;white-space:nowrap">"Nanti je la makan…" 🙈</div>
+  <div class="chip p" id="s1chip" style="left:50%;top:1240px">⏰ 7:30 pagi</div>
+</div>
+
+<!-- ============ SCENE 2 : KITARAN ============ -->
+<div class="scene" id="sc2">
+  <div class="abs" id="s2wrap" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="abs" id="s2loop" style="left:140px;top:630px;width:800px;height:720px"></div>
+    <div class="card" id="s2c0" style="left:150px;top:650px;width:360px;height:310px"></div>
+    <div class="card" id="s2c1" style="left:570px;top:650px;width:360px;height:310px"></div>
+    <div class="card" id="s2c2" style="left:570px;top:1020px;width:360px;height:310px"></div>
+    <div class="card" id="s2c3" style="left:150px;top:1020px;width:360px;height:310px"></div>
+    <div class="abs big" id="s2tired" style="left:0;right:0;top:920px;text-align:center;font-size:84px;color:var(--pink-d)">😮‍💨</div>
+  </div>
+  <div class="abs" id="s2sweep" style="left:-600px;top:0;width:500px;height:1920px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,247,220,.95),rgba(255,255,255,0))"></div>
+</div>
+
+<!-- ============ SCENE 3 : 3 CARA ============ -->
+<div class="scene" id="sc3">
+  <div class="card" id="s3card" style="left:90px;top:640px;width:900px;height:640px;overflow:hidden"></div>
+  <div class="abs" id="s30" style="left:90px;top:640px;width:900px;height:640px"></div>
+  <div class="abs" id="s31" style="left:90px;top:640px;width:900px;height:640px"></div>
+  <div class="abs" id="s32" style="left:90px;top:640px;width:900px;height:640px"></div>
+  <div class="abs" id="s33" style="left:90px;top:640px;width:900px;height:640px"></div>
+  <div class="abs big" id="s3num" style="z-index:5;left:110px;top:560px;font-size:300px;line-height:1;color:var(--pink);opacity:.9">1</div>
+  <div class="abs" id="s3steps" style="left:0;right:0;top:1300px;display:flex;justify-content:center;gap:22px"></div>
+</div>
+
+<!-- ============ SCENE 4 : HASIL ============ -->
+<div class="scene" id="sc4">
+  <div class="card" id="s4card" style="left:90px;top:640px;width:900px;height:680px"></div>
+  <div class="abs" id="s4meter" style="left:150px;top:700px;width:780px;height:330px"></div>
+  <div class="chip g" id="s4a" style="left:150px;top:1080px;font-size:38px">☀️ Pagi kenyang</div>
+  <div class="chip p" id="s4b" style="left:560px;top:1080px;font-size:38px">🌤️ Petang tenang</div>
+  <div class="abs" id="s4note" style="left:0;right:0;top:1200px;text-align:center;font-weight:800;font-size:28px;color:rgba(30,58,42,.5)">*pengalaman saya · setiap orang berbeza</div>
+</div>
+
+<!-- ============ SCENE 5 : CTA ============ -->
+<div class="scene" id="sc5">
+  <div class="abs" id="s6phone" style="left:250px;top:620px;width:580px;height:760px"></div>
+  <div class="abs" id="s6ava" style="left:40px;top:1030px;width:260px;height:300px"></div>
+  <div class="chip g" id="s6next" style="left:50%;top:1450px;font-size:38px;padding:16px 34px">➜ Follow · Tips #3: Snek Malam</div>
+</div>
+
+<div id="cap" class="abs"><div id="capin"></div></div>
+
+<script>
+/* ---------- utilities ---------- */
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const pop=(t,s,d=.45)=>eBack(P(t,s,s+d));
+const lerp=(a,b,x)=>a+(b-a)*x;
+function tf(el,{x=0,y=0,s=1,r=0,o=1,ox}={}){
+  if(typeof el==='string')el=$(el);
+  el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`+(ox?` translateX(${ox})`:'');
+  el.style.opacity=o;
+}
+const T=window.TOTAL=45;
+
+/* ---------- SVG builders ---------- */
+const INK='#1E3A2A';
+function face(cx,cy,mood,sc=1,id=''){
+  const e=8*sc, gap=26*sc;
+  let mouth;
+  if(mood==='sad') mouth=`<path d="M${cx-12*sc} ${cy+22*sc} Q${cx} ${cy+12*sc} ${cx+12*sc} ${cy+22*sc}" fill="none" stroke="${INK}" stroke-width="${5*sc}" stroke-linecap="round"/>`;
+  else if(mood==='happy') mouth=`<path d="M${cx-14*sc} ${cy+12*sc} Q${cx} ${cy+30*sc} ${cx+14*sc} ${cy+12*sc}" fill="${'#E0679E'}" stroke="${INK}" stroke-width="${4.5*sc}" stroke-linejoin="round"/>`;
+  else mouth=`<path d="M${cx-10*sc} ${cy+16*sc} Q${cx} ${cy+24*sc} ${cx+10*sc} ${cy+16*sc}" fill="none" stroke="${INK}" stroke-width="${5*sc}" stroke-linecap="round"/>`;
+  const eyes = mood==='sleepy'
+    ? `<path d="M${cx-gap-e} ${cy} q${e} ${e*.9} ${e*2} 0 M${cx+gap-e} ${cy} q${e} ${e*.9} ${e*2} 0" fill="none" stroke="${INK}" stroke-width="${5*sc}" stroke-linecap="round"/>`
+    : `<g id="${id}eyes"><circle cx="${cx-gap}" cy="${cy}" r="${e}" fill="${INK}"/><circle cx="${cx+gap}" cy="${cy}" r="${e}" fill="${INK}"/><circle cx="${cx-gap+3*sc}" cy="${cy-3*sc}" r="${2.6*sc}" fill="#fff"/><circle cx="${cx+gap+3*sc}" cy="${cy-3*sc}" r="${2.6*sc}" fill="#fff"/></g>`;
+  const blush=`<ellipse cx="${cx-gap-14*sc}" cy="${cy+16*sc}" rx="${10*sc}" ry="${6*sc}" fill="#F49AC1" opacity=".55"/><ellipse cx="${cx+gap+14*sc}" cy="${cy+16*sc}" rx="${10*sc}" ry="${6*sc}" fill="#F49AC1" opacity=".55"/>`;
+  return eyes+blush+mouth;
+}
+function glass(id,mood='smile'){
+  return `<svg viewBox="0 0 120 160" width="100%" height="100%">
+   <defs><clipPath id="${id}c"><path d="M17 12 L103 12 L94 148 Q93 152 88 152 L32 152 Q27 152 26 148 Z"/></clipPath></defs>
+   <g clip-path="url(#${id}c)"><rect x="0" y="0" width="120" height="160" fill="#F3FBF8"/>
+     <path id="${id}w" fill="#8FD9C9"/><path id="${id}w2" fill="#4FB9A3" opacity=".35"/></g>
+   <path d="M17 12 L103 12 L94 148 Q93 152 88 152 L32 152 Q27 152 26 148 Z" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M30 26 L27 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+   <g id="${id}f">${face(60,92,mood,.85,id)}</g></svg>`;
+}
+function setWater(id,lvl,t,top=12,bot=152,w=120){
+  const y=bot-(bot-top)*lvl; let d=`M0 ${y}`, d2=`M0 ${y+6}`;
+  for(let x=0;x<=w;x+=6){d+=` L${x} ${y+Math.sin(x/14+t*5)*3.2*(lvl>0&&lvl<1?1:.3)}`;d2+=` L${x} ${y+8+Math.sin(x/11-t*4)*3}`}
+  d+=` L${w} 400 L0 400 Z`; d2+=` L${w} 400 L0 400 Z`;
+  const a=document.getElementById(id+'w'), b=document.getElementById(id+'w2');
+  if(a){a.setAttribute('d',d);b.setAttribute('d',d2)}
+}
+function avatar(mood){ // Coach Lyn illustrated mascot
+  return `<svg viewBox="0 0 200 230" width="100%" height="100%">
+   <path d="M30 230 Q30 160 100 156 Q170 160 170 230 Z" fill="#3BAA5C" stroke="${INK}" stroke-width="5"/>
+   <path d="M100 18 C48 18 30 62 32 104 C34 150 60 172 100 174 C140 172 166 150 168 104 C170 62 152 18 100 18 Z" fill="#F49AC1" stroke="${INK}" stroke-width="5"/>
+   <path d="M56 176 Q100 196 144 176 L150 196 Q100 214 50 196 Z" fill="#F49AC1" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+   <ellipse cx="100" cy="104" rx="52" ry="56" fill="#F7D6BE" stroke="${INK}" stroke-width="5"/>
+   <path d="M50 78 Q100 44 150 78" fill="none" stroke="#E0679E" stroke-width="7" stroke-linecap="round"/>
+   ${face(100,104,mood,1)}</svg>`;
+}
+function sun(){return `<svg viewBox="0 0 100 100" width="100%" height="100%"><g id="sunrays" stroke="#F6B73C" stroke-width="6" stroke-linecap="round">${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<line x1="${50+Math.cos(a)*34}" y1="${50+Math.sin(a)*34}" x2="${50+Math.cos(a)*46}" y2="${50+Math.sin(a)*46}"/>`}).join('')}</g><circle cx="50" cy="50" r="24" fill="#FFD36B" stroke="${INK}" stroke-width="4"/></svg>`}
+const ICON={
+ pot:`<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M30 34 q6-10 0-20 M60 34 q6-10 0-20 M90 34 q6-10 0-20" stroke="#B9C9BE" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="18" y="48" width="84" height="52" rx="16" fill="#F49AC1" stroke="${INK}" stroke-width="5"/><rect x="10" y="40" width="100" height="14" rx="7" fill="#fff" stroke="${INK}" stroke-width="5"/><line x1="4" y1="64" x2="18" y2="64" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><line x1="102" y1="64" x2="116" y2="64" stroke="${INK}" stroke-width="6" stroke-linecap="round"/></svg>`,
+ car:`<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M14 80 L14 62 Q16 54 26 52 L36 34 Q40 28 48 28 L76 28 Q84 28 88 34 L98 52 Q108 54 108 62 L108 80 Z" fill="#3BAA5C" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M42 50 L48 38 L74 38 L82 50 Z" fill="#E4F5EA" stroke="${INK}" stroke-width="4"/><circle cx="36" cy="82" r="12" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="86" cy="82" r="12" fill="#fff" stroke="${INK}" stroke-width="5"/></svg>`,
+ laptop:`<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="22" y="24" width="76" height="52" rx="8" fill="#E4F5EA" stroke="${INK}" stroke-width="5"/><rect x="32" y="36" width="34" height="6" rx="3" fill="#3BAA5C"/><rect x="32" y="48" width="50" height="6" rx="3" fill="#F49AC1"/><rect x="32" y="60" width="24" height="6" rx="3" fill="#C9EBD4"/><path d="M8 84 L112 84 L104 96 L16 96 Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></svg>`,
+ jar:`<svg viewBox="0 0 140 150" width="100%" height="100%"><rect x="36" y="10" width="68" height="20" rx="8" fill="#F49AC1" stroke="${INK}" stroke-width="5"/><path d="M30 34 Q20 40 20 56 L20 124 Q20 140 36 140 L104 140 Q120 140 120 124 L120 56 Q120 40 110 34 Z" fill="#FFF7EE" stroke="${INK}" stroke-width="5"/>${[[48,96],[86,104],[66,124],[96,74],[50,64]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#E9B97A" stroke="${INK}" stroke-width="4"/><circle cx="${x-5}" cy="${y-4}" r="2.6" fill="${INK}"/><circle cx="${x+5}" cy="${y+3}" r="2.6" fill="${INK}"/>`).join('')}</svg>`,
+ x:`<svg viewBox="0 0 100 100" width="100%" height="100%"><path id="xa" d="M18 18 L82 82" stroke="#E0679E" stroke-width="13" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="xb" d="M82 18 L18 82" stroke="#E0679E" stroke-width="13" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`,
+ ok:`<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" fill="#3BAA5C" stroke="${INK}" stroke-width="5"/><path d="M30 52 L45 66 L72 36" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ web:`<svg viewBox="0 0 100 100" width="100%" height="100%" stroke="#B9C9BE" stroke-width="3" fill="none"><path d="M0 0 L100 100 M0 0 L100 40 M0 0 L40 100"/><path d="M30 12 Q24 24 12 30 M60 24 Q46 46 24 60 M90 36 Q68 68 36 90"/></svg>`,
+};
+function bottle(id){
+  return `<svg viewBox="0 0 140 300" width="100%" height="100%">
+  <defs><clipPath id="${id}c"><rect x="14" y="56" width="112" height="232" rx="34"/></clipPath></defs>
+  <rect x="44" y="8" width="52" height="34" rx="10" fill="#3BAA5C" stroke="${INK}" stroke-width="5"/>
+  <rect x="38" y="38" width="64" height="22" rx="8" fill="#C9EBD4" stroke="${INK}" stroke-width="5"/>
+  <g clip-path="url(#${id}c)"><rect x="0" y="0" width="140" height="300" fill="#F3FBF8"/><path id="${id}w" fill="#8FD9C9"/><path id="${id}w2" fill="#4FB9A3" opacity=".35"/></g>
+  <rect x="14" y="56" width="112" height="232" rx="34" fill="none" stroke="${INK}" stroke-width="6"/>
+  <path d="M30 80 L30 150" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <g id="${id}f">${face(70,200,'happy',.8)}</g></svg>`;
+}
+function bag(){return `<svg viewBox="0 0 220 220" width="100%" height="100%"><path d="M70 70 Q70 20 110 20 Q150 20 150 70" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M30 70 L190 70 L176 206 Q175 212 168 212 L52 212 Q45 212 44 206 Z" fill="#F49AC1" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M76 120 Q110 140 144 120" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>`}
+
+/* ---------- extra SVG ---------- */
+function plate(id,mood){return `<svg viewBox="0 0 300 220" width="100%" height="100%">
+  <ellipse cx="150" cy="150" rx="140" ry="62" fill="#fff" stroke="${INK}" stroke-width="6"/>
+  <ellipse cx="150" cy="144" rx="96" ry="38" fill="#F6FBF8" stroke="#C9EBD4" stroke-width="5"/>
+  <g id="${id}food"></g>
+  <g id="${id}f">${mood?face(150,140,mood,.75):''}</g></svg>`}
+function clock(id){return `<svg viewBox="0 0 200 200" width="100%" height="100%">
+  <circle cx="58" cy="30" r="22" fill="#F49AC1" stroke="${INK}" stroke-width="5"/><circle cx="142" cy="30" r="22" fill="#F49AC1" stroke="${INK}" stroke-width="5"/>
+  <circle cx="100" cy="108" r="80" fill="#fff" stroke="${INK}" stroke-width="7"/>
+  ${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<circle cx="${100+Math.sin(a)*62}" cy="${108-Math.cos(a)*62}" r="${i%3?3:5}" fill="${INK}"/>`}).join('')}
+  <line id="${id}h" x1="100" y1="108" x2="100" y2="70" stroke="${INK}" stroke-width="9" stroke-linecap="round" style="transform-origin:100px 108px"/>
+  <line id="${id}m" x1="100" y1="108" x2="100" y2="52" stroke="#3BAA5C" stroke-width="6" stroke-linecap="round" style="transform-origin:100px 108px"/>
+  <circle cx="100" cy="108" r="8" fill="#E0679E"/></svg>`}
+function setClock(id,hours){const h=$(id+'h'),m=$(id+'m');if(!h)return;h.style.transform=`rotate(${(hours%12)*30}deg)`;m.style.transform=`rotate(${(hours%1)*360}deg)`}
+const FOOD={
+ egg:`<g><path d="M-46 0 C-50 -30 -20 -44 0 -38 C24 -46 52 -26 46 2 C42 30 10 34 -6 30 C-30 34 -44 22 -46 0Z" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="2" cy="-4" r="17" fill="#FFC94A" stroke="${INK}" stroke-width="4"/><circle cx="-4" cy="-9" r="4" fill="#fff"/></g>`,
+ apple:`<g><circle cx="0" cy="4" r="26" fill="#F27C8E" stroke="${INK}" stroke-width="5"/><path d="M0 -22 Q4 -34 12 -38" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 -26 Q20 -36 28 -24 Q14 -18 4 -26Z" fill="#6CCB86" stroke="${INK}" stroke-width="3"/></g>`,
+ leaf:`<g><path d="M-28 16 C-30 -14 -6 -30 26 -26 C28 4 6 24 -28 16Z" fill="#6CCB86" stroke="${INK}" stroke-width="5"/><path d="M-22 10 L16 -18" stroke="${INK}" stroke-width="3"/></g>`,
+ toast:`<g><path d="M-30 30 L-30 -10 C-44 -14 -42 -40 -14 -40 L14 -40 C42 -40 44 -14 30 -10 L30 30 Z" fill="#E9B97A" stroke="${INK}" stroke-width="5"/><path d="M-20 22 L-20 -6 C-30 -10 -28 -30 -10 -30 L10 -30 C28 -30 30 -10 20 -6 L20 22Z" fill="#FBE3B8"/></g>`,
+ kuih:`<g><rect x="-30" y="-18" width="60" height="36" rx="8" fill="#6CCB86" stroke="${INK}" stroke-width="5"/><rect x="-30" y="-2" width="60" height="10" fill="#fff"/><circle cx="-12" cy="-26" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="10" cy="-26" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/></g>`,
+ rice:`<g><path d="M-60 0 C-60 -40 60 -40 60 0 Z" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M-60 0 C-50 -70 50 -70 60 0" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="-20" cy="-26" r="3" fill="#C9EBD4"/><circle cx="14" cy="-34" r="3" fill="#C9EBD4"/></g>`,
+};
+function bekas(){return `<svg viewBox="0 0 260 200" width="100%" height="100%">
+  <g id="bkLid" style="transform-origin:30px 70px"><rect x="18" y="48" width="224" height="30" rx="12" fill="#3BAA5C" stroke="${INK}" stroke-width="6"/><rect x="104" y="36" width="52" height="16" rx="6" fill="#C9EBD4" stroke="${INK}" stroke-width="5"/></g>
+  <path d="M28 80 L232 80 L220 182 Q218 190 210 190 L50 190 Q42 190 40 182 Z" fill="#F3FBF8" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+  <g transform="translate(90 140) scale(.8)">${FOOD.egg}</g><g transform="translate(170 140) scale(.9)">${FOOD.apple}</g></svg>`}
+function moon(){return `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M66 12 A40 40 0 1 0 88 70 A32 32 0 1 1 66 12Z" fill="#FFE08A" stroke="${INK}" stroke-width="4"/></svg>`}
+
+/* ---------- build DOM ---------- */
+$('s1clock').innerHTML=clock('ck1');
+$('s1ava').innerHTML=avatar('smile');
+$('s1plate').innerHTML=plate('p1','sad');
+$('s2loop').innerHTML=`<svg viewBox="0 0 800 720" width="800" height="720"><path id="s2lp" d="M400 20 C760 20 790 360 780 360 C790 700 400 700 400 700 C40 700 10 360 20 360 C10 20 400 20 400 20Z" fill="none" stroke="#F49AC1" stroke-width="12" stroke-dasharray="26 22" stroke-linecap="round"/></svg>`;
+[['Pagi','skip ✗',plate('p2a','sad')],['Tengah hari','LAPAR!',''],['Petang','cari kuih',''],['Malam','makan banyak','']].forEach(([w,s,svg],i)=>{
+  const ill=[`<div style="width:190px;height:140px">${svg}</div>`,
+   `<div class="big" style="font-size:72px;color:#E0679E;line-height:1">GRRR!</div>`,
+   `<svg viewBox="-80 -50 160 100" width="190" height="120"><g transform="translate(-34 0)">${FOOD.kuih}</g><g transform="translate(36 8)">${FOOD.kuih}</g></svg>`,
+   `<svg viewBox="-80 -60 160 110" width="210" height="140"><g transform="translate(0 20)">${FOOD.rice}</g><g transform="translate(-40 6) scale(.6)">${FOOD.egg}</g><g transform="translate(42 4) scale(.6)">${FOOD.kuih}</g></svg>`][i];
+  $('s2c'+i).innerHTML=`<div style="position:absolute;left:0;right:0;top:22px;text-align:center"><span class="chip" style="position:relative;font-size:28px;padding:6px 18px">${w}</span></div>
+   <div style="position:absolute;left:0;right:0;top:84px;height:150px;display:flex;align-items:center;justify-content:center">${ill}</div>
+   <div style="position:absolute;left:0;right:0;bottom:22px;text-align:center;font-weight:900;font-size:34px;color:${i==1?'#E0679E':'#1E3A2A'}">${s}</div>`});
+// scene 3 intro tiles
+$('s30').innerHTML=[[clock('ck30'),'Sebelum 9'],[plate('p30',''),'Pinggan'],[moon(),'Malam']].map(([svg,l],i)=>`<div class="abs" id="s30t${i}" style="left:${40+i*285}px;top:90px;width:250px;height:440px;border-radius:34px;background:${['#E4F5EA','#FDE6F0','#E4F5EA'][i]};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px"><div class="big" style="font-size:80px;line-height:1;color:${['#3BAA5C','#E0679E','#3BAA5C'][i]}">${i+1}</div><div style="width:150px;height:150px">${svg}</div><div style="font-weight:900;font-size:32px">${l}</div></div>`).join('');
+// step 1 : clock to 8
+$('s31').innerHTML=`<div class="abs" style="inset:0;border-radius:40px;overflow:hidden"><div class="abs" style="inset:0;background:linear-gradient(#FFF3E3,#fff)"></div></div>
+ <div class="abs" id="s31sun" style="left:690px;top:40px;width:150px;height:150px">${sun()}</div>
+ <div class="abs" id="s31ck" style="left:180px;top:110px;width:330px;height:330px">${clock('ck31')}</div>
+ <div class="abs" id="s31pl" style="left:520px;top:250px;width:330px;height:240px">${plate('p31','happy')}</div>
+ <div class="chip g" id="s31c" style="left:200px;top:520px">⏰ Sarapan sebelum 9 pagi</div>`;
+// step 2 : plate builder
+$('s32').innerHTML=`<div class="abs" id="s32pl" style="left:150px;top:120px;width:600px;height:440px">
+  <svg viewBox="0 0 300 220" width="100%" height="100%"><ellipse cx="150" cy="130" rx="140" ry="80" fill="#fff" stroke="${INK}" stroke-width="5"/><ellipse cx="150" cy="124" rx="104" ry="54" fill="#F6FBF8" stroke="#C9EBD4" stroke-width="4"/>
+  <g id="f2a" transform="translate(110 118)"><g id="f2ai">${FOOD.egg}</g></g>
+  <g id="f2b" transform="translate(186 104)"><g id="f2bi">${FOOD.apple}</g></g>
+  <g id="f2c" transform="translate(196 146)"><g id="f2ci">${FOOD.leaf}</g></g>
+  <g id="f2d" transform="translate(150 150)"><g id="f2di" transform="scale(.6)">${FOOD.toast}</g></g></svg></div>
+ <div class="chip g" id="s32c1" style="left:70px;top:70px">🥚 Protein</div>
+ <div class="chip p" id="s32c2" style="left:600px;top:70px">🍎 Buah / sayur</div>`;
+// step 3 : night prep
+$('s33').innerHTML=`<div class="abs" style="inset:0;border-radius:40px;overflow:hidden"><div class="abs" id="s33sky" style="inset:0;background:linear-gradient(#24364A,#3C5570)"></div>
+  ${[...Array(14)].map((_,i)=>`<div class="abs s33star" style="left:${(i*137)%880}px;top:${(i*71)%260+20}px;width:8px;height:8px;border-radius:50%;background:#FFF6CF"></div>`).join('')}</div>
+ <div class="abs" id="s33moon" style="left:680px;top:40px;width:150px;height:150px">${moon()}</div>
+ <div class="abs" id="s33sun" style="left:680px;top:40px;width:150px;height:150px">${sun()}</div>
+ <div class="abs" id="s33bk" style="left:250px;top:200px;width:400px;height:310px">${bekas()}</div>
+ <div class="chip" id="s33c1" style="left:90px;top:530px">🌙 Malam: sedia</div>
+ <div class="chip g" id="s33c2" style="left:520px;top:530px">☀️ Pagi: tenang ✓</div>`;
+$('s3steps').innerHTML=[1,2,3].map(i=>`<div class="chip" id="s3st${i}" style="position:relative">${i} <span id="s3ck${i}" style="color:var(--green)"></span></div>`).join('');
+// scene 4 meter: calm line through day
+$('s4meter').innerHTML=`<svg viewBox="0 0 780 330" width="780" height="330">
+  <text x="0" y="28" font-family="Nunito" font-weight="900" font-size="28" fill="#1E3A2A">Rasa lapar sepanjang hari</text>
+  <line x1="20" y1="290" x2="760" y2="290" stroke="#C9EBD4" stroke-width="6" stroke-linecap="round"/>
+  ${['Pagi','Tgh hari','Petang','Malam'].map((s,i)=>`<text x="${60+i*220}" y="326" font-family="Nunito" font-weight="800" font-size="24" fill="#7a8a80">${s}</text>`).join('')}
+  <path id="s4old" d="M40 270 C150 260 200 80 300 70 C380 60 420 200 500 150 C580 100 640 60 740 60" fill="none" stroke="#B9A9B1" stroke-width="8" stroke-dasharray="14 14" stroke-linecap="round"/>
+  <path id="s4new" d="M40 200 C160 170 240 190 320 175 C420 160 500 185 600 170 C660 162 700 170 740 168" fill="none" stroke="#3BAA5C" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <text id="s4lo" x="560" y="46" font-family="Nunito" font-weight="900" font-size="26" fill="#B9A9B1">dulu</text>
+  <text id="s4ln" x="610" y="214" font-family="Nunito" font-weight="900" font-size="30" fill="#3BAA5C">sekarang</text></svg>`;
+// CTA phone
+$('s6phone').innerHTML=`<div class="abs" style="inset:0;border-radius:70px;background:${INK};padding:18px"><div style="width:100%;height:100%;border-radius:54px;background:#fff;position:relative;overflow:hidden">
+  <div style="height:150px;background:#F6FBF8;border-bottom:3px solid #E3EEE6;display:flex;align-items:center;gap:20px;padding:40px 30px 0">
+    <div style="width:86px;height:86px;border-radius:50%;background:#FDE6F0;border:3px solid #F49AC1;overflow:hidden">${avatar('happy')}</div>
+    <div><div style="font-weight:900;font-size:34px">Coach Lyn</div><div style="font-weight:800;font-size:24px;color:#3BAA5C">● online</div></div></div>
+  <div class="abs" id="s6b1" style="left:30px;top:190px;max-width:440px;background:#E4F5EA;border-radius:30px 30px 30px 8px;padding:20px 26px;font-weight:800;font-size:31px;line-height:1.25">Nak idea sarapan saya? 🍳</div>
+  <div class="abs" id="s6b2" style="right:30px;top:360px;background:#3BAA5C;color:#fff;border-radius:30px 30px 8px 30px;padding:20px 30px;font-weight:900;font-size:44px;letter-spacing:2px">SIHAT</div>
+  <div class="abs" id="s6heart" style="right:44px;top:440px;font-size:46px">💗</div>
+  <div class="abs" id="s6b3" style="left:30px;top:540px;max-width:440px;background:#E4F5EA;border-radius:30px 30px 30px 8px;padding:20px 26px;font-weight:800;font-size:31px;line-height:1.25">Jom! Saya kongsi menu saya 🌿</div>
+  <div class="abs" style="left:24px;right:24px;bottom:24px;height:96px;border-radius:48px;border:3px solid #C9EBD4;display:flex;align-items:center;padding:0 30px;font-weight:900;font-size:40px;letter-spacing:2px"><span id="s6type"></span><span id="s6car" style="color:#3BAA5C">|</span>
+  <div style="margin-left:auto;width:66px;height:66px;border-radius:50%;background:#3BAA5C;color:#fff;display:grid;place-items:center;font-size:34px" id="s6send">➤</div></div>
+</div></div>`;
+$('s6ava').innerHTML=avatar('happy');
+
+/* ---------- titles ---------- */
+const TITLES=[
+ [0,'Skip <span class="k">Sarapan?</span>','Sebab nak kurus?'],
+ [3,'Saya Dulu Pun <span class="k">Sama</span>','Cerita saya'],
+ [6,'Kitaran Yang <span class="k">Penat</span>','Pagi kosong, malam banyak'],
+ [16,'Saya Ubah <span class="k">3 Benda</span>','Simple, boleh mula esok'],
+ [34,'Pagi Kenyang, Petang <span class="k">Tenang</span>','Tak lagi kejar snek'],
+ [38.5,'Nak Idea <span class="k">Sarapan</span> Saya?','DM saya, saya kongsi'],
+];
+$('titles').innerHTML=TITLES.map((x,i)=>`<div class="abs title" id="ti${i}">${x[1]}<span class="sub">${x[2]}</span></div>`).join('');
+
+/* ---------- captions (draft VO; re-timed to real VO later) ---------- */
+const CAPS=[
+ [0.2,2.9,'Siapa sini selalu|skip sarapan',['skip','sarapan']],
+ [3.1,5.8,'sebab nak kurus?|Saya dulu pun macam tu',['kurus?','dulu']],
+ [6.0,8.6,'Pagi tak makan|tengah hari lapar sangat',['Pagi','lapar']],
+ [8.7,11.9,'petang cari kuih|malam makan banyak',['kuih','banyak']],
+ [12.1,15.7,'Penat|dan tak jadi pun',['Penat','jadi']],
+ [16.0,18.8,'Bila saya belajar cara betul|saya ubah 3 benda',['betul','3']],
+ [19.0,23.8,'Satu sarapan|sebelum pukul 9',['Satu','9']],
+ [24.0,28.8,'Dua pinggan saya ada protein|ada buah atau sayur',['Dua','protein','sayur']],
+ [29.0,31.4,'Tiga sediakan|malam sebelumnya',['Tiga','malam']],
+ [31.4,33.8,'jadi pagi|tak kelam-kabut',['kelam-kabut']],
+ [34.0,36.2,'Sekarang saya tak lagi|kejar snek petang',['snek']],
+ [36.2,38.3,'Pengalaman setiap orang|berbeza ya',['berbeza']],
+ [38.6,41.4,'Nak idea sarapan saya?',['sarapan']],
+ [41.5,44.4,'DM saya SIHAT ya',['SIHAT']],
+];
+
+let capIdx=-1;
+function renderCaps(t){
+  const i=CAPS.findIndex(c=>t>=c[0]&&t<c[1]);
+  const box=$('capin');
+  if(i!==capIdx){capIdx=i;box.innerHTML='';if(i>=0){
+    const words=CAPS[i][2].split(/[ |]/);
+    box.innerHTML=words.map(w=>`<span class="${CAPS[i][3].includes(w)?'kw':''}">${w}</span>`).join('');}}
+  $('cap').style.opacity=i>=0?1:0;
+  if(i<0)return;
+  const [a,b,txt]=CAPS[i]; const words=txt.split(/[ |]/);
+  const lens=words.map(w=>w.length+3), tot=lens.reduce((x,y)=>x+y,0);
+  let acc=a; const spans=box.children;
+  const k=pop(t,a,a+.3);
+  box.style.transform=`translateY(${(1-k)*30}px) scale(${.92+.08*k})`;
+  words.forEach((w,j)=>{const d=(b-a)*lens[j]/tot;const on=t>=acc&&t<acc+d;spans[j].classList.toggle('on',on);
+    const kwb=spans[j].classList.contains('kw')?pop(t,acc,acc+.22):1;
+    spans[j].style.transform=`scale(${spans[j].classList.contains('kw')?(.7+.3*kwb):1})`;
+    spans[j].style.opacity=t>=acc-0.02?1:.45; acc+=d});
+}
+
+/* ---------- scene timing ---------- */
+const SC=[['sc1',0,6],['sc2',6,16],['sc3',16,34],['sc4',34,38.5],['sc5',38.5,T]];
+
+function sceneEnv(t,a,b){ // returns local time & visibility transform
+  const lt=t-a; const inK=eOut(P(t,a,a+.45)); const outK=b>=T?0:eIO(P(t,b-.3,b));
+  return {lt,inK,outK,vis:t>=a-0.01&&t<b+0.01};
+}
+
+function render(t){
+  /* background drift */
+  tf('b1',{x:Math.sin(t*.4)*40,y:Math.cos(t*.3)*30});
+  tf('b2',{x:Math.cos(t*.35)*40,y:Math.sin(t*.5)*30});
+  tf('b3',{x:Math.sin(t*.6)*20,y:Math.cos(t*.45)*25,s:1+Math.sin(t*.8)*.05});
+  /* header */
+  const hk=pop(t,0,.5); $('pill').style.transform=`translateX(-50%) scale(${hk})`;
+  document.querySelector('#prog i').style.width=(100*t/T)+'%';
+  /* titles */
+  TITLES.forEach((x,i)=>{
+    const a=x[0], b=i<TITLES.length-1?TITLES[i+1][0]:T+1;
+    const el=$('ti'+i);
+    if(t<a-.01||t>b+.35){el.style.opacity=0;return}
+    const k=pop(t,a,a+.5), o=1-eIO(P(t,b-.05,b+.3));
+    el.style.opacity=Math.min(P(t,a,a+.2),o);
+    el.style.transform=`translateY(${(1-k)*50-(1-o)*40}px) scale(${.85+.15*k})`;
+    el.querySelectorAll('.k').forEach(s=>s.style.setProperty('--sw',eOut(P(t,a+.25,a+.6))));
+  });
+  /* scenes */
+  SC.forEach(([id,a,b])=>{
+    const el=$(id); const e=sceneEnv(t,a,b);
+    if(!e.vis){el.style.opacity=0;return}
+    el.style.opacity=Math.min(e.inK,1-e.outK);
+    el.style.transform=`translateY(${(1-e.inK)*60-e.outK*60}px)`;
+    window['u_'+id](e.lt,t);
+  });
+  renderCaps(t);
+}
+
+/* ---- scene updaters ---- */
+window.u_sc1=(lt,t)=>{
+  const ka=pop(lt,0,.5); tf('s1card',{s:.8+.2*ka,o:ka});
+  const ring=lt<2.6?Math.sin(t*40)*6*(lt>0.3?1:0):0;
+  tf('s1clock',{s:pop(lt,.15),r:ring}); setClock('ck1',7.5+P(lt,0,6)*.25);
+  tf('s1plate',{s:pop(lt,.5),y:Math.sin(t*2)*5});
+  const b=lt>=3;
+  tf('s1ava',{y:(1-pop(lt,.3))*80+Math.sin(t*2)*6,r:b?Math.sin(t*1.5)*3:0,s:pop(lt,.3)});
+  tf('s1bub',{s:pop(lt,3.3),o:P(lt,3.3,3.5),y:Math.sin(t*2.4)*5});
+  const ck=pop(lt,.9); $('s1chip').style.transform=`translateX(-50%) scale(${ck})`; $('s1chip').style.opacity=ck;
+};
+window.u_sc2=(lt,t)=>{
+  for(let i=0;i<4;i++){const s=.15+i*[0,1.1,2.9,4.4][i]/(i||1)*(i?1:0);
+    const st=[0.15,1.5,2.9,4.4][i]; const k=pop(lt,st,.45);
+    tf('s2c'+i,{s:.6+.4*k,o:P(lt,st,st+.2),r:(1-k)*8*(i%2?1:-1),y:(i==1?Math.sin(t*30)*3*P(lt,1.5,2)*(1-P(lt,2.4,2.6)):0)});}
+  const lp=eOut(P(lt,5.6,6.6)); tf('s2loop',{o:lp,r:lt>5.6?(lt-5.6)*14:0,s:.9+.1*lp});
+  tf('s2tired',{s:pop(lt,6.4),o:P(lt,6.4,6.6),y:Math.sin(t*2)*8});
+  // HERO: world goes grey, then a light sweep brings colour back (at 'Bila saya belajar')
+  const grey=eIO(P(lt,6.2,8.6))*(1-P(lt,9.65,9.95));
+  $('s2wrap').style.filter=`grayscale(${grey}) brightness(${1-.08*grey})`;
+  const sw=P(lt,9.3,10); tf('s2sweep',{x:sw*2200,o:sw>0&&sw<1?1:0});
+};
+window.u_sc3=(lt,t)=>{
+  const ck=pop(lt,0,.5); tf('s3card',{s:.85+.15*ck,o:ck});
+  const step=lt<8?1:lt<13?2:3; const st=[0,3,8,13][step];
+  const n=$('s3num'); n.textContent=step; const nk=pop(lt,st,.5); tf(n,{s:nk,r:(1-nk)*-20,o:lt<3?0:1});
+  for(let i=1;i<=3;i++){const c=$('s3st'+i);const act=step===i&&lt>=3;c.className='chip'+(act?' g':(lt>[0,7.8,12.8,17.8][i]?' p':''));
+    $('s3ck'+i).textContent=lt>=[0,7.8,12.8,17.8][i]?'✓':''; tf(c,{s:pop(lt,.3+i*.1)*(act?1.08:1)})}
+  // intro tiles
+  for(let i=0;i<3;i++){const k=pop(lt,.3+i*.3);tf('s30t'+i,{s:k,y:(1-k)*60+Math.sin(t*2.5+i)*6,o:Math.min(P(lt,.3+i*.3,.5+i*.3),1-P(lt,2.7,2.95))})}
+  setClock('ck30',8+Math.sin(t)*.05);
+  // step 1
+  tf('s31',{o:lt>=3&&lt<8.1?P(lt,3,3.3):0,x:(1-eOut(P(lt,3,3.4)))*120});
+  tf('s31ck',{s:pop(lt,3.2)}); setClock('ck31',6.5+eIO(P(lt,3.6,5.6))*1.5);
+  tf('s31sun',{y:(1-eOut(P(lt,3.4,5.4)))*120,s:pop(lt,3.4)});
+  tf('s31pl',{s:pop(lt,5.6),y:Math.sin(t*2.5)*5});
+  tf('s31c',{s:pop(lt,6.2),o:P(lt,6.2,6.4)});
+  // step 2
+  tf('s32',{o:lt>=8&&lt<13.1?P(lt,8,8.3):0,x:(1-eOut(P(lt,8,8.4)))*120});
+  tf('s32pl',{s:pop(lt,8.2),r:(1-eOut(P(lt,8.2,8.9)))*-180});
+  [['f2ai',9.0],['f2bi',10.4],['f2ci',10.8],['f2di',11.3]].forEach(([id,s0])=>{const k=pop(lt,s0,.45);const el=$(id);
+    el.setAttribute('transform',`translate(0 ${(1-eOut(P(lt,s0,s0+.35)))*-160}) scale(${(id==='f2di'?.6:1)*Math.max(0.001,k)})`);el.style.opacity=lt>=s0?1:0});
+  tf('s32c1',{s:pop(lt,9.2),o:P(lt,9.2,9.4)}); tf('s32c2',{s:pop(lt,10.6),o:P(lt,10.6,10.8)});
+  // step 3
+  tf('s33',{o:lt>=13?P(lt,13,13.3):0,x:(1-eOut(P(lt,13,13.4)))*120});
+  const day=eIO(P(lt,15.6,16.6));
+  $('s33sky').style.background=`linear-gradient(${day>.5?'#FFF3E3':'#24364A'},${day>.5?'#ffffff':'#3C5570'})`;
+  $('s33sky').style.opacity=1; document.querySelectorAll('.s33star').forEach((s,i)=>s.style.opacity=(1-day)*(.5+.5*Math.sin(t*3+i)));
+  tf('s33moon',{y:day*200,o:1-day}); tf('s33sun',{y:(1-day)*200,o:day});
+  tf('s33bk',{s:pop(lt,13.3),y:Math.sin(t*2)*5});
+  const lid=eOut(P(lt,14.3,14.8)); const L=$('bkLid'); if(L)L.style.transform=`translateY(${(1-lid)*-60}px) rotate(${(1-lid)*-25}deg)`;
+  tf('s33c1',{s:pop(lt,14.0),o:P(lt,14,14.2)}); tf('s33c2',{s:pop(lt,16.3),o:P(lt,16.3,16.5)});
+};
+window.u_sc4=(lt,t)=>{
+  const ck=pop(lt,0); tf('s4card',{s:.85+.15*ck,o:ck});
+  tf('s4meter',{o:P(lt,.2,.5)});
+  $('s4new').style.strokeDashoffset=1-eOut(P(lt,.5,2.0));
+  $('s4old').style.opacity=.9-.4*P(lt,1.6,2.2); $('s4lo').style.opacity=P(lt,.3,.6); $('s4ln').style.opacity=P(lt,1.8,2.1);
+  tf('s4a',{s:pop(lt,.8)}); tf('s4b',{s:pop(lt,1.2)});
+  tf('s4note',{o:P(lt,2.2,2.6)});
+};
+window.u_sc5=(lt,t)=>{
+  const pk=pop(lt,0,.55); tf('s6phone',{y:(1-pk)*200,s:.85+.15*pk,r:(1-pk)*6});
+  tf('s6b1',{s:pop(lt,.4),o:P(lt,.4,.6)});
+  const word='SIHAT'; const tk=Math.floor(clamp((lt-3.1)/0.18,0,5)); const sent=lt>4.2;
+  $('s6type').textContent=sent?'':word.slice(0,tk); $('s6car').style.opacity=sent?0:(Math.floor(t*3)%2);
+  tf('s6send',{s:sent?1-0.2*Math.sin(P(lt,4.1,4.4)*Math.PI):1});
+  tf('s6b2',{s:pop(lt,4.2),o:sent?1:0,y:(1-eOut(P(lt,4.2,4.5)))*80});
+  tf('s6heart',{s:pop(lt,4.8),o:P(lt,4.8,4.9)});
+  tf('s6b3',{s:pop(lt,5.3),o:P(lt,5.3,5.5)});
+  const ak=pop(lt,.7); tf('s6ava',{x:(1-ak)*-200,r:Math.sin(t*5)*6*(lt<3?1:.4)});
+  const nk=pop(lt,5.8); $('s6next').style.transform=`translateX(-50%) scale(${nk*(1+.04*Math.sin(t*5))})`; $('s6next').style.opacity=P(lt,5.8,6.0);
+};
+
+window.render=render;
+const q=new URLSearchParams(location.search);
+if(q.has('t'))render(parseFloat(q.get('t')));
+else if(!q.has('cap')){let s=performance.now();(function loop(){const t=((performance.now()-s)/1000)%T;render(t);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
