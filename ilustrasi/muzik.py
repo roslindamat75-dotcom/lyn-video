@@ -1,6 +1,6 @@
 """Original background music + SFX for Coach Lyn illustrated videos.
 Pure numpy synthesis (no samples) -> royalty-free, own music.
-Usage: python3 muzik.py out.wav [warp.json|-] [air|sarapan]   (warp: sync SFX to voice-over timing)
+Usage: python3 muzik.py out.wav [warp.json|-] [air|sarapan|snek]   (warp: sync SFX to voice-over timing)
 """
 import sys, wave
 import numpy as np
@@ -9,8 +9,8 @@ SR = 44100
 import json
 WARP = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
 VIDEO = sys.argv[3] if len(sys.argv) > 3 else 'air'
-BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9)}[VIDEO]   # drums drop out (animation time)
-BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5)}[VIDEO]
+BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9), 'snek': (6.0, 10.3)}[VIDEO]   # drums drop out (animation time)
+BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5), 'snek': (14, 24, 38.5)}[VIDEO]
 DUR = WARP['out_dur'] if WARP else 45.0
 def W(a):
     """animation time -> output time"""
@@ -192,6 +192,23 @@ elif VIDEO == 'sarapan':
     add(sfx, whoosh(.3), 42.6, .2); add(sfx, pop_s(1200), 43.3, .2)             # send + heart
     add(sfx, pop_s(880), 44.3, .18)                                             # follow chip
 
+elif VIDEO == 'snek':
+    for t in (6, 10.3, 14, 32.5, 38.5): add(sfx, pop_s(760), t, .25)          # titles
+    for t in (5.95, 13.95, 32.45, 38.45): add(sfx, whoosh(), t-.15, .22)      # scene changes
+    add(sfx, whoosh(.5), 1.1, .2); add(sfx, ding(midi(96)), 1.5, .07)          # fridge door + light
+    for i, t in enumerate((4.85, 5.1, 5.35)): add(sfx, pop_s(820+i*90), t, .18)  # comments
+    add(sfx, whoosh(.3), 8.7, .14)                                             # strike line
+    add(sfx, noise_hit(.2, 700, 16, hp=False), 8.95, .4)                       # BUKAN stamp
+    add(sfx, pop_s(600), 10.6, .16)                                            # balance appears
+    add(sfx, whoosh(.5), 12.2, .18); add(sfx, ding(midi(84)), 12.7, .13)      # balance tips
+    for i in range(3): add(sfx, pop_s(700+i*80), 14.3+i*.3, .16)              # old snacks
+    for t in (16.5, 21.5, 26.5): add(sfx, whoosh(.35), t-.1, .16); add(sfx, pop_s(980), t, .2)  # step numbers
+    for t in (18.6, 23.6, 28.6): add(sfx, whoosh(.45), t, .2); add(sfx, ding(midi(88)), t+.7, .13); add(sfx, pop_s(1100), t+.85, .14)  # flip + check
+    add(sfx, pop_s(820), 32.7, .18); add(sfx, ding(midi(86)), 33.6, .12)      # small plate
+    add(sfx, pop_s(560), 35.4, .16); add(sfx, noise_hit(.18, 800, 18, hp=False), 36.1, .3); add(sfx, noise_hit(.18, 800, 18, hp=False), 36.3, .3)  # bag + X
+    for i in range(5): add(sfx, click(), 41.6+i*.18, .25)                      # typing SIHAT
+    add(sfx, whoosh(.3), 42.6, .2); add(sfx, pop_s(1200), 43.3, .2)            # send + heart
+    add(sfx, pop_s(880), 44.3, .18)                                            # follow chip
 # ---------- mix ----------
 mix = np.stack(music)*.85 + np.stack(sfx)
 fade = np.ones(N); fl = int(SR*1.8); fade[-fl:] = np.linspace(1, 0, fl)**1.5
