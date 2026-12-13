@@ -1,6 +1,6 @@
 """Original background music + SFX for Coach Lyn illustrated videos.
 Pure numpy synthesis (no samples) -> royalty-free, own music.
-Usage: python3 muzik.py out.wav [warp.json|-] [air|sarapan|snek]   (warp: sync SFX to voice-over timing)
+Usage: python3 muzik.py out.wav [warp.json|-] [air|sarapan|snek|promo]   (warp: sync SFX to voice-over timing)
 """
 import sys, wave
 import numpy as np
@@ -9,8 +9,8 @@ SR = 44100
 import json
 WARP = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
 VIDEO = sys.argv[3] if len(sys.argv) > 3 else 'air'
-BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9), 'snek': (6.0, 10.3)}[VIDEO]   # drums drop out (animation time)
-BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5), 'snek': (14, 24, 38.5)}[VIDEO]
+BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9), 'snek': (6.0, 10.3), 'promo': (6.0, 8.45)}[VIDEO]   # drums drop out (animation time)
+BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5), 'snek': (14, 24, 38.5), 'promo': (8.5, 27, 38.5)}[VIDEO]
 DUR = WARP['out_dur'] if WARP else 45.0
 def W(a):
     """animation time -> output time"""
@@ -209,6 +209,23 @@ elif VIDEO == 'snek':
     for i in range(5): add(sfx, click(), 41.6+i*.18, .25)                      # typing SIHAT
     add(sfx, whoosh(.3), 42.6, .2); add(sfx, pop_s(1200), 43.3, .2)            # send + heart
     add(sfx, pop_s(880), 44.3, .18)                                            # follow chip
+elif VIDEO == 'promo':
+    for t in (3, 6, 11, 27, 38.5): add(sfx, pop_s(760), t, .25)               # titles
+    for t in (5.95, 10.95, 26.95, 38.45): add(sfx, whoosh(), t-.15, .22)      # scene changes
+    for i in range(3): add(sfx, pop_s(640+i*90), 0.4+i*.15, .14)              # orbit icons
+    add(sfx, whoosh(.4), 3.1, .18); add(sfx, noise_hit(.2, 700, 16, hp=False), 4.45, .38)  # diet card + stamp
+    add(sfx, pop_s(1000), 6.5, .16)                                            # heart
+    add(sfx, whoosh(.8), 8.2, .3); add(sfx, pop_s(520), 8.6, .3)               # HERO badge spins in
+    for i, m in enumerate((79, 84, 88, 91)): add(sfx, ding(midi(m)), 8.75+i*.09, .12)  # sparkle
+    add(sfx, pop_s(900), 9.05, .2)                                             # ribbon
+    for r, w in enumerate((13.6, 18.1, 22.6)):
+        add(sfx, pop_s(760), w, .16)
+        for d in range(7): add(sfx, ding(midi([72, 74, 76, 77, 79, 81, 84][d] + (0 if r != 2 else 5))), w + (1.4 + d*.32 if r == 2 else 1.6 + d*.25) - 2.6 + 2.6 - (0), .07)
+    for t in (27.5, 28.6, 29.6, 31.0): add(sfx, pop_s(1050), t, .16)          # chat bubbles
+    for t in (27.4, 29.8, 32.5): add(sfx, ding(midi(86)), t, .1)               # chips
+    for i in range(5): add(sfx, click(), 41.6+i*.18, .25)                      # typing SIHAT
+    add(sfx, whoosh(.3), 42.6, .2); add(sfx, pop_s(1200), 43.3, .2)            # send + heart
+    add(sfx, pop_s(880), 44.3, .18)                                            # final chip
 # ---------- mix ----------
 mix = np.stack(music)*.85 + np.stack(sfx)
 fade = np.ones(N); fl = int(SR*1.8); fade[-fl:] = np.linspace(1, 0, fl)**1.5

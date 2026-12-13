@@ -1,0 +1,188 @@
+<!--SCENES-->
+<!-- ============ SCENE 1 : HOOK ============ -->
+<div class="scene" id="sc1">
+  <div class="card" id="s1card" style="left:110px;top:640px;width:860px;height:700px"></div>
+  <div class="abs" id="s1orb" style="left:110px;top:640px;width:860px;height:700px"></div>
+  <div class="abs" id="s1ava" style="left:350px;top:770px;width:380px;height:430px"></div>
+  <div class="abs" id="s1diet" style="left:200px;top:720px;width:680px;height:540px"></div>
+</div>
+
+<!-- ============ SCENE 2 : FAHAM + BADGE (HERO) ============ -->
+<div class="scene" id="sc2">
+  <div class="abs" id="s2rays" style="left:140px;top:600px;width:800px;height:800px"></div>
+  <div class="abs" id="s2ava" style="left:330px;top:740px;width:420px;height:470px"></div>
+  <div class="abs big" id="s2heart" style="left:690px;top:720px;font-size:110px">💗</div>
+  <div class="abs" id="s2badge" style="left:215px;top:640px;width:650px;height:650px"></div>
+  <div class="abs" id="s2spark" style="left:140px;top:600px;width:800px;height:800px"></div>
+</div>
+
+<!-- ============ SCENE 3 : 21 HARI ============ -->
+<div class="scene" id="sc3">
+  <div class="card" id="s3card" style="left:90px;top:640px;width:900px;height:640px"></div>
+  <div class="abs" id="s3grid" style="left:90px;top:640px;width:900px;height:640px"></div>
+  <div class="chip g" id="s3count" style="left:50%;top:1300px;font-size:40px;padding:12px 34px">Hari <span id="s3n">0</span> / 21</div>
+</div>
+
+<!-- ============ SCENE 4 : SOKONGAN ============ -->
+<div class="scene" id="sc4">
+  <div class="abs" id="s4phone" style="left:80px;top:630px;width:520px;height:720px"></div>
+  <div class="chip g" id="s4c1" style="left:620px;top:760px;font-size:30px">✓ Bimbingan harian</div>
+  <div class="chip g" id="s4c2" style="left:620px;top:880px;font-size:30px">✓ Group sokongan</div>
+  <div class="chip p" id="s4c3" style="left:620px;top:1000px;font-size:30px">✓ Sikit-sikit</div>
+  <div class="abs" id="s4note" style="left:600px;top:1130px;width:380px;font-weight:800;font-size:26px;color:rgba(30,58,42,.5);line-height:1.3">*pengalaman setiap orang berbeza</div>
+</div>
+
+<!-- ============ SCENE 5 : CTA ============ -->
+<div class="scene" id="sc5">
+  <div class="abs" id="s6phone" style="left:250px;top:620px;width:580px;height:760px"></div>
+  <div class="abs" id="s6ava" style="left:40px;top:1030px;width:260px;height:300px"></div>
+  <div class="chip g" id="s6next" style="left:50%;top:1450px;font-size:38px;padding:16px 34px">🌿 Sihat Tanpa Seksa · 21 Hari</div>
+</div>
+<!--/SCENES-->
+
+<!--JS-->
+/* ---------- build DOM ---------- */
+$('s1orb').innerHTML=['pot','car','laptop'].map((k,i)=>`<div class="abs" id="orb${i}" style="left:0;top:0;width:150px;height:150px;background:#fff;border:4px solid #E3EEE6;border-radius:36px;padding:14px">${ICON[k]}</div>`).join('');
+$('s1ava').innerHTML=avatar('sad');
+$('s2ava').innerHTML=avatar('happy');
+$('s1diet').innerHTML=`<div class="abs" style="inset:0;border-radius:44px;background:#F3F1F2;border:5px solid #D9D2D6"></div>
+  <div class="abs" style="left:170px;top:60px;width:340px;height:250px"><svg viewBox="0 0 300 220" width="100%" height="100%"><ellipse cx="150" cy="150" rx="140" ry="62" fill="#fff" stroke="${INK}" stroke-width="6"/><ellipse cx="150" cy="144" rx="96" ry="38" fill="#FAFAFA" stroke="#DDD" stroke-width="5"/>
+   <path d="M140 140 C138 124 150 114 166 116 C166 132 156 142 140 140Z" fill="#9FD4AE" stroke="${INK}" stroke-width="4"/>${face(150,168,'sad',.7)}</svg></div>
+  <div class="lbl big" style="left:0;right:0;top:320px;font-size:84px;color:#9c8a93">DIET KETAT</div>
+  <div class="abs big" id="s1stamp" style="left:380px;top:420px;font-size:72px;color:#E0679E;border:8px solid #E0679E;border-radius:22px;padding:0 24px">SEKSA?</div>`;
+// rays & badge
+$('s2rays').innerHTML=`<svg viewBox="-400 -400 800 800" width="800" height="800"><g id="rayG">${[...Array(16)].map((_,i)=>`<path d="M0 0 L${Math.cos(i*Math.PI/8-.09)*420} ${Math.sin(i*Math.PI/8-.09)*420} L${Math.cos(i*Math.PI/8+.09)*420} ${Math.sin(i*Math.PI/8+.09)*420}Z" fill="${i%2?'#E4F5EA':'#FDE6F0'}"/>`).join('')}</g></svg>`;
+$('s2badge').innerHTML=`<svg viewBox="0 0 650 650" width="650" height="650">
+  <circle cx="325" cy="325" r="300" fill="#3BAA5C" stroke="${INK}" stroke-width="8"/>
+  <circle cx="325" cy="325" r="262" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <path d="M160 250 Q325 170 490 250" fill="none" stroke="none" id="arcT"/>
+  <text font-family="Baloo" font-weight="800" font-size="40" fill="#E4F5EA" letter-spacing="6"><textPath href="#arcT" startOffset="50%" text-anchor="middle">COACH LYN</textPath></text>
+  <text x="325" y="318" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="98" fill="#fff">SIHAT</text>
+  <text x="325" y="404" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="70" fill="#fff">TANPA SEKSA</text>
+  <g id="ribbon"><path d="M90 450 L560 450 L540 492 L560 534 L90 534 L110 492 Z" fill="#F49AC1" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+  <text x="325" y="512" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="56" fill="#1E3A2A">21 HARI</text></g>
+  <path d="M250 150 C250 122 276 110 300 118 C300 146 276 158 250 150Z" fill="#C9EBD4" stroke="${INK}" stroke-width="4"/><path d="M400 150 C400 122 374 110 350 118 C350 146 374 158 400 150Z" fill="#F7C6DB" stroke="${INK}" stroke-width="4"/></svg>`;
+$('s2spark').innerHTML=[...Array(12)].map((_,i)=>`<div class="abs sp" style="left:390px;top:390px;font-size:${34+(i%3)*10}px;color:${i%2?'#F49AC1':'#3BAA5C'}">✦</div>`).join('');
+// 21-day grid
+const WEEKS=[['Minggu 1','💧 Air + 🍳 Sarapan'],['Minggu 2','🍎 Snek + ⏰ Waktu makan'],['Minggu 3','🌱 Jadi tabiat']];
+$('s3grid').innerHTML=WEEKS.map(([w,tp],r)=>`
+  <div class="chip" id="wk${r}" style="left:36px;top:${66+r*192}px;font-size:28px;padding:8px 18px">${w}</div>
+  ${[...Array(7)].map((_,d)=>`<div class="abs dot" id="d${r*7+d}" style="left:${236+d*88}px;top:${56+r*192}px;width:70px;height:70px;border-radius:50%;border:4px solid #E3EEE6;background:#fff;display:grid;place-items:center;font-weight:900;font-size:26px;color:#B9C9BE">${r*7+d+1}</div>`).join('')}
+  <div class="chip ${r==1?'p':'g'}" id="tp${r}" style="left:236px;top:${138+r*192}px;font-size:28px;padding:6px 18px">${tp}</div>`).join('');
+// group chat phone
+const MSG=[['A','#FFD36B','Hari 3! Air cukup hari ni 💧',0],['S','#9FD4AE','Sarapan pagi ni 🍳',0],['L','','Semangat semua! Sikit-sikit ya 💚',1],['N','#F7C6DB','Terima kasih coach 🥰',0]];
+$('s4phone').innerHTML=`<div class="abs" style="inset:0;border-radius:64px;background:${INK};padding:16px"><div style="width:100%;height:100%;border-radius:50px;background:#fff;position:relative;overflow:hidden">
+  <div style="height:130px;background:#3BAA5C;display:flex;align-items:center;gap:16px;padding:30px 24px 0;color:#fff">
+    <div style="width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:38px">🌿</div>
+    <div><div style="font-weight:900;font-size:28px">Group Sihat Tanpa Seksa</div><div style="font-weight:800;font-size:20px;opacity:.85">ahli program · aktif</div></div></div>
+  ${MSG.map(([n,c,txt,me],i)=>`<div class="abs gm" id="gm${i}" style="${me?'right:20px':'left:20px'};top:${160+i*130}px;display:flex;gap:12px;align-items:flex-end;${me?'flex-direction:row-reverse':''}">
+    <div style="width:56px;height:56px;border-radius:50%;flex:none;${me?'background:#FDE6F0;border:3px solid #F49AC1;overflow:hidden':`background:${c};border:3px solid ${INK};display:grid;place-items:center;font-weight:900;font-size:26px`}">${me?avatar('happy'):n}</div>
+    <div style="max-width:330px;background:${me?'#3BAA5C':'#F1F5F2'};color:${me?'#fff':'#1E3A2A'};border-radius:24px;padding:14px 18px;font-weight:800;font-size:24px;line-height:1.25">${txt}</div></div>`).join('')}
+</div></div>`;
+// CTA phone
+$('s6phone').innerHTML=`<div class="abs" style="inset:0;border-radius:70px;background:${INK};padding:18px"><div style="width:100%;height:100%;border-radius:54px;background:#fff;position:relative;overflow:hidden">
+  <div style="height:150px;background:#F6FBF8;border-bottom:3px solid #E3EEE6;display:flex;align-items:center;gap:20px;padding:40px 30px 0">
+    <div style="width:86px;height:86px;border-radius:50%;background:#FDE6F0;border:3px solid #F49AC1;overflow:hidden">${avatar('happy')}</div>
+    <div><div style="font-weight:900;font-size:34px">Coach Lyn</div><div style="font-weight:800;font-size:24px;color:#3BAA5C">● online</div></div></div>
+  <div class="abs" id="s6b1" style="left:30px;top:190px;max-width:440px;background:#E4F5EA;border-radius:30px 30px 30px 8px;padding:20px 26px;font-weight:800;font-size:31px;line-height:1.25">Nak join Sihat Tanpa Seksa? 🌿</div>
+  <div class="abs" id="s6b2" style="right:30px;top:360px;background:#3BAA5C;color:#fff;border-radius:30px 30px 8px 30px;padding:20px 30px;font-weight:900;font-size:44px;letter-spacing:2px">SIHAT</div>
+  <div class="abs" id="s6heart" style="right:44px;top:440px;font-size:46px">💗</div>
+  <div class="abs" id="s6b3" style="left:30px;top:540px;max-width:440px;background:#E4F5EA;border-radius:30px 30px 30px 8px;padding:20px 26px;font-weight:800;font-size:31px;line-height:1.25">Jom! Saya hantar info program 💚</div>
+  <div class="abs" style="left:24px;right:24px;bottom:24px;height:96px;border-radius:48px;border:3px solid #C9EBD4;display:flex;align-items:center;padding:0 30px;font-weight:900;font-size:40px;letter-spacing:2px"><span id="s6type"></span><span id="s6car" style="color:#3BAA5C">|</span>
+  <div style="margin-left:auto;width:66px;height:66px;border-radius:50%;background:#3BAA5C;color:#fff;display:grid;place-items:center;font-size:34px" id="s6send">➤</div></div>
+</div></div>`;
+$('s6ava').innerHTML=avatar('happy');
+
+/* ---------- titles ---------- */
+const TITLES=[
+ [0,'Nak <span class="k">Sihat</span>, Tapi Sibuk?','Untuk mak-mak yang padat jadual'],
+ [3,'Takut Diet <span class="k">Menyeksa?</span>','Berlapar, pantang semua…'],
+ [6,'Saya Pun Pernah <span class="k">Rasa</span>','Saya faham'],
+ [8.5,'Sebab Tu Saya <span class="k">Buat Ini</span>','Program bimbingan 21 hari'],
+ [11,'21 Hari, <span class="k">Sikit-sikit</span>','Satu tabiat pada satu masa'],
+ [27,'Awak Tak Berjalan <span class="k">Seorang</span>','Bimbingan + group sokongan'],
+ [38.5,'Jom <span class="k">Join!</span>','DM saya untuk info'],
+];
+$('titles').innerHTML=TITLES.map((x,i)=>`<div class="abs title" id="ti${i}">${x[1]}<span class="sub">${x[2]}</span></div>`).join('');
+
+/* ---------- captions (draft VO; re-timed to real VO later) ---------- */
+const CAPS=[
+ [0.2,3.0,'Mak-mak sibuk|nak sihat',['sibuk','sihat']],
+ [3.1,5.8,'tapi takut kena diet|yang menyeksa?',['menyeksa?']],
+ [6.1,8.3,'Saya faham|saya pun pernah rasa',['faham','pernah']],
+ [8.5,10.9,'Sebab tu saya buat|Sihat Tanpa Seksa',['Seksa']],
+ [11.1,13.4,'21 hari kita ubah|rutin sikit-sikit',['21','sikit-sikit']],
+ [13.6,17.9,'Minggu satu|air dan sarapan',['satu','sarapan']],
+ [18.1,22.4,'Minggu dua|snek dan waktu makan',['dua','makan']],
+ [22.6,26.8,'Minggu tiga|kita kuatkan jadi tabiat',['tiga','tabiat']],
+ [27.1,29.6,'Setiap hari ada|bimbingan saya',['bimbingan']],
+ [29.6,32.2,'dan kawan-kawan dalam group|yang sama-sama berjuang',['group','berjuang']],
+ [32.4,34.6,'Tak perlu ubah|semua sekali gus',['semua']],
+ [34.8,38.3,'Pengalaman setiap orang berbeza|tapi awak tak berjalan seorang',['berbeza','seorang']],
+ [38.6,41.4,'Nak join?',['join?']],
+ [41.5,44.4,'DM saya SIHAT ya',['SIHAT']],
+];
+<!--/JS-->
+
+<!--UPD-->
+const SC=[['sc1',0,6],['sc2',6,11],['sc3',11,27],['sc4',27,38.5],['sc5',38.5,T]];
+<!--/UPD-->
+
+<!--UPDATERS-->
+window.u_sc1=(lt,t)=>{
+  const ka=pop(lt,0,.5); const out=eIO(P(lt,2.9,3.3));
+  tf('s1card',{s:.85+.15*ka,o:ka});
+  tf('s1ava',{s:pop(lt,.2)*(1-.3*out),y:Math.sin(t*2)*6,o:1-out,r:Math.sin(t*3)*3});
+  for(let i=0;i<3;i++){const a=t*1.6+i*2*Math.PI/3; const k=pop(lt,.4+i*.15);
+    const x=430-75+Math.cos(a)*330, y=330-75+Math.sin(a)*150; const z=(Math.sin(a)+1)/2;
+    const el=$('orb'+i); el.style.zIndex=z>.5?3:0;
+    el.style.transform=`translate(${x}px,${y}px) scale(${k*(.75+.35*z)}) rotate(${Math.sin(a)*8}deg)`; el.style.opacity=(1-out)*k;}
+  $('s1ava').style.zIndex=2;
+  const dk=pop(lt,3.1,.5); const shake=lt>3.6&&lt<5.6?Math.sin(t*28)*3:0;
+  tf('s1diet',{s:.7+.3*dk,o:P(lt,3.1,3.3),x:shake});
+  const st=pop(lt,4.4,.4); tf('s1stamp',{s:st?(2-st):0,r:-10,o:P(lt,4.4,4.5)});
+};
+window.u_sc2=(lt,t)=>{
+  const hero=lt>=2.5;
+  tf('s2ava',{s:pop(lt,0)*(1-.55*eIO(P(lt,2.4,3.0))),x:-eIO(P(lt,2.4,3.0))*300,y:eIO(P(lt,2.4,3.0))*330+Math.sin(t*2)*6});
+  tf('s2heart',{s:pop(lt,.5),y:-((t*30)%40),o:(1-P(lt,2.3,2.6))*P(lt,.5,.7)});
+  const bk=pop(lt,2.5,.7); tf('s2badge',{s:bk,r:(1-bk)*-200+Math.sin(t*1.5)*2,o:P(lt,2.5,2.7)});
+  const rib=$('ribbon'); if(rib) rib.style.transform=`translateY(${(1-eBack(P(lt,3.0,3.5)))*60}px)`, rib.style.opacity=P(lt,3.0,3.2);
+  tf('s2rays',{s:eOut(P(lt,2.6,3.4)),r:t*12,o:hero?.9:0});
+  document.querySelectorAll('#s2spark .sp').forEach((s,i)=>{const a=i*Math.PI/6; const k=eOut(P(lt,2.7,3.6)); const d=k*380;
+    s.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(${1-.5*k}) rotate(${k*180}deg)`; s.style.opacity=hero?(1-P(lt,3.3,3.9)):0});
+};
+window.u_sc3=(lt,t)=>{
+  const ck=pop(lt,0,.5); tf('s3card',{s:.85+.15*ck,o:ck});
+  const W0=[2.6,7.1,11.6]; let lit=0;
+  for(let r=0;r<3;r++){
+    tf('wk'+r,{s:pop(lt,.3+r*.15)*(lt>=W0[r]&&(r==2||lt<W0[r+1])?1.08:1)});
+    $('wk'+r).className='chip'+(lt>=W0[r]&&(r==2||lt<W0[r+1])?' g':'');
+    tf('tp'+r,{s:pop(lt,W0[r]+.9),o:P(lt,W0[r]+.9,W0[r]+1.1)});
+    for(let d=0;d<7;d++){const i=r*7+d; const s0=r==2?W0[r]+1.4+d*.32:W0[r]+1.6+d*.25; const on=lt>=s0; if(on)lit++;
+      const el=$('d'+i); tf(el,{s:pop(lt,.4+i*.03,.35)*(on?1+.15*Math.sin(P(lt,s0,s0+.3)*Math.PI):1)});
+      el.style.background=on?(r==1?'#F49AC1':'#3BAA5C'):'#fff'; el.style.borderColor=on?(r==1?'#E0679E':'#2E8F4B'):'#E3EEE6';
+      el.style.color=on?'#fff':'#B9C9BE'; el.textContent=on?'✓':(i+1);}
+  }
+  $('s3n').textContent=lit; const c=$('s3count'); c.style.transform=`translateX(-50%) scale(${pop(lt,.6)*(1+.05*Math.sin(t*6)*(lit>0&&lit<21?1:0))})`;
+  if(lit===21){$('s3count').className='chip p'}else $('s3count').className='chip g';
+};
+window.u_sc4=(lt,t)=>{
+  const pk=pop(lt,0,.55); tf('s4phone',{y:(1-pk)*160,s:.9+.1*pk});
+  [0.5,1.6,2.6,4.0].forEach((s0,i)=>tf('gm'+i,{s:pop(lt,s0,.4),o:P(lt,s0,s0+.15),y:(1-eOut(P(lt,s0,s0+.35)))*40}));
+  [['s4c1',.4],['s4c2',2.8],['s4c3',5.5]].forEach(([id,s0])=>tf(id,{s:pop(lt,s0),o:P(lt,s0,s0+.15),y:Math.sin(t*2.4+s0)*4}));
+  tf('s4note',{o:P(lt,8.0,8.4)});
+};
+window.u_sc5=(lt,t)=>{
+  const pk=pop(lt,0,.55); tf('s6phone',{y:(1-pk)*200,s:.85+.15*pk,r:(1-pk)*6});
+  tf('s6b1',{s:pop(lt,.4),o:P(lt,.4,.6)});
+  const word='SIHAT'; const tk=Math.floor(clamp((lt-3.1)/0.18,0,5)); const sent=lt>4.2;
+  $('s6type').textContent=sent?'':word.slice(0,tk); $('s6car').style.opacity=sent?0:(Math.floor(t*3)%2);
+  tf('s6send',{s:sent?1-0.2*Math.sin(P(lt,4.1,4.4)*Math.PI):1});
+  tf('s6b2',{s:pop(lt,4.2),o:sent?1:0,y:(1-eOut(P(lt,4.2,4.5)))*80});
+  tf('s6heart',{s:pop(lt,4.8),o:P(lt,4.8,4.9)});
+  tf('s6b3',{s:pop(lt,5.3),o:P(lt,5.3,5.5)});
+  const ak=pop(lt,.7); tf('s6ava',{x:(1-ak)*-200,r:Math.sin(t*5)*6*(lt<3?1:.4)});
+  const nk=pop(lt,5.8); $('s6next').style.transform=`translateX(-50%) scale(${nk*(1+.04*Math.sin(t*5))})`; $('s6next').style.opacity=P(lt,5.8,6.0);
+};
+<!--/UPDATERS-->
