@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Coach Lyn · Coach Lyn · AI Meal Rating</title>
+<style>
+@font-face{font-family:Baloo;src:url(../fonts/baloo-2-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-latin-900-normal.woff2) format('woff2');font-weight:900}
+:root{
+  --green:#3BAA5C; --green-d:#1F5E3A; --ink:#1E3A2A; --mint:#E4F5EA; --mint2:#C9EBD4;
+  --pink:#F49AC1; --pink-d:#E0679E; --pink-l:#FDE6F0; --cream:#FBFAF6; --water:#8FD9C9; --water-d:#4FB9A3;
+  --line:#1E3A2A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+body{font-family:Nunito,sans-serif;color:var(--ink);position:relative}
+.abs{position:absolute}
+#bg{inset:0}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+#dots{inset:0;background-image:radial-gradient(rgba(30,58,42,.07) 2.2px,transparent 2.4px);background-size:44px 44px}
+/* header */
+#pill{left:50%;top:228px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;
+  background:#fff;border:3px solid var(--mint2);border-radius:999px;padding:12px 26px 12px 16px;font-weight:900;font-size:30px;letter-spacing:.5px;white-space:nowrap}
+#pill .dotp{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:24px}
+#pill .ep{color:var(--pink-d)}
+#wm{right:56px;top:176px;font-weight:800;font-size:26px;color:rgba(30,58,42,.45)}
+#prog{left:90px;right:90px;top:322px;height:10px;border-radius:9px;background:rgba(59,170,92,.15);overflow:hidden}
+#prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#6CCB86);border-radius:9px;width:0}
+.title{left:70px;right:70px;top:366px;text-align:center;font-family:Baloo;font-weight:800;font-size:92px;line-height:1.0;color:var(--ink);letter-spacing:-.5px}
+.title .k{color:var(--pink-d);position:relative;display:inline-block}
+.title .k::after{content:"";position:absolute;left:-6px;right:-6px;bottom:6px;height:22px;background:var(--pink-l);z-index:-1;border-radius:8px;transform:scaleX(var(--sw,1));transform-origin:left}
+.sub{display:block;font-family:Nunito;font-weight:800;font-size:34px;color:rgba(30,58,42,.55);margin-top:14px;letter-spacing:0}
+/* stage */
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.card{position:absolute;background:#fff;border:4px solid #E3EEE6;border-radius:44px;box-shadow:0 18px 40px -18px rgba(30,58,42,.25)}
+.lbl{position:absolute;font-weight:900;font-size:36px;color:var(--ink);text-align:center;white-space:nowrap}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--mint2);border-radius:999px;padding:10px 24px;font-weight:900;font-size:32px;white-space:nowrap}
+.chip.g{background:var(--green);border-color:var(--green);color:#fff}
+.chip.p{background:var(--pink-l);border-color:var(--pink);color:var(--pink-d)}
+.big{font-family:Baloo;font-weight:800}
+svg{overflow:visible}
+/* captions */
+#cap{left:60px;right:60px;top:1418px;height:150px;display:flex;align-items:center;justify-content:center}
+#capin{background:rgba(30,58,42,.92);border-radius:34px;padding:20px 30px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;max-width:920px}
+#capin span{font-weight:900;font-size:54px;color:#fff;line-height:1.15;padding:0 8px;border-radius:14px;display:inline-block}
+#capin span.on{background:var(--green)}
+#capin span.kw{color:var(--pink);font-size:66px}
+#capin span.kw.on{color:#fff;background:var(--pink-d)}
+</style>
+</head>
+<body>
+<div id="bg" class="abs">
+  <div class="blob" id="b1" style="width:620px;height:620px;background:#E7F6EC;left:-220px;top:520px"></div>
+  <div class="blob" id="b2" style="width:520px;height:520px;background:#FDEBF3;right:-200px;top:980px"></div>
+  <div class="blob" id="b3" style="width:300px;height:300px;background:#EEF8F1;right:60px;top:300px"></div>
+  <div id="dots" class="abs"></div>
+</div>
+
+<div id="pill" class="abs"><span class="dotp">✓</span><span>COACH LYN</span><span class="ep">AI MEAL RATING</span></div>
+<div id="wm" class="abs">@coach_lyn75</div>
+<div id="prog" class="abs"><i></i></div>
+<div id="titles"></div>
+
+<style>
+.kad{position:absolute;border-radius:28px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);display:block}
+.stat{position:absolute;width:420px;height:330px;border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stat .l{font-weight:900;font-size:40px;letter-spacing:3px}
+.stat .n{font-family:Baloo;font-size:170px;line-height:.95}
+.stat .n small{font-size:60px}
+.ring{position:absolute;border:9px solid #E0679E;border-radius:50%;box-shadow:0 0 0 6px rgba(224,103,158,.2)}
+.rbox{position:absolute;border:9px solid #E0679E;border-radius:30px}
+.pol{position:absolute;background:#fff;padding:14px 14px 18px;border-radius:22px;box-shadow:0 22px 44px -18px rgba(0,0,0,.45)}
+.pol img{display:block;width:100%;border-radius:14px}
+.tile{position:absolute;width:290px;height:420px;border-radius:40px;background:#fff;border:4px solid #F3D9A6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tile .e{font-size:96px;line-height:1}
+.tile .c{font-family:Baloo;font-size:120px;line-height:1;color:#1E3A2A}
+.tile .t{font-weight:900;font-size:32px;text-align:center;line-height:1.15}
+.conf{position:absolute;left:540px;top:900px;width:18px;height:30px;border-radius:5px}
+</style>
+<!-- 1 HOOK -->
+<div class="scene" id="sc1">
+  <img class="kad" id="k1a" src="assets/kad1.jpg" style="left:55px;top:720px;width:470px">
+  <img class="kad" id="k1b" src="assets/kad2.jpg" style="left:555px;top:720px;width:470px">
+  <div class="abs big" id="k1vs" style="left:460px;top:830px;width:160px;height:160px;border-radius:50%;background:#E0679E;color:#fff;font-size:72px;display:grid;place-items:center;border:8px solid #fff">VS</div>
+  <div class="chip p" id="k1c1" style="left:170px;top:1150px;font-size:40px">1 ★</div>
+  <div class="chip g" id="k1c2" style="left:690px;top:1150px;font-size:40px">4 ★</div>
+</div>
+<!-- 2 APP -->
+<div class="scene" id="sc2">
+  <div class="abs" id="k2ph" style="left:300px;top:620px;width:480px;height:740px;border-radius:70px;background:#1E3A2A;padding:18px">
+    <div style="position:relative;width:100%;height:100%;border-radius:54px;overflow:hidden;background:#111">
+      <div class="abs" id="k2cam" style="inset:0;background:url(assets/kad3.jpg) 52% 50%/260% auto no-repeat"></div>
+      <div class="abs" id="k2vf" style="left:40px;top:120px;right:40px;bottom:200px;border:5px dashed rgba(255,255,255,.85);border-radius:30px"></div>
+      <div class="abs" id="k2btn" style="left:50%;bottom:50px;width:110px;height:110px;margin-left:-55px;border-radius:50%;border:8px solid #fff;background:rgba(255,255,255,.3)"></div>
+      <img class="abs" id="k2card" src="assets/kad3.jpg" style="left:0;top:200px;width:100%">
+      <div class="abs" id="k2flash" style="inset:0;background:#fff;opacity:0"></div>
+    </div></div>
+  <div class="chip g" id="k2c1" style="left:70px;top:820px;font-size:36px">📸 Snap</div>
+  <div class="chip p" id="k2c2" style="left:750px;top:1100px;font-size:36px">🤖 AI rate</div>
+</div>
+<!-- 3 STATS -->
+<div class="scene" id="sc3">
+  <div class="stat" id="st0" style="left:110px;top:640px;background:#FFC93C;color:#1E1E1E"><div class="l">KCAL</div><div class="n" id="sn0">0</div></div>
+  <div class="stat" id="st1" style="left:550px;top:640px;background:#7AC943;color:#1E1E1E"><div class="l">PROTEIN</div><div class="n"><span id="sn1">0</span><small>g</small></div></div>
+  <div class="stat" id="st2" style="left:110px;top:990px;background:#2B2B30;color:#fff"><div class="l">KARBO</div><div class="n"><span id="sn2">0</span><small>g</small></div></div>
+  <div class="stat" id="st3" style="left:550px;top:990px;background:#2B2B30;color:#fff"><div class="l">LEMAK</div><div class="n"><span id="sn3">0</span><small>g</small></div></div>
+  <div class="abs" id="st4" style="left:0;right:0;top:1338px;text-align:center;font-weight:800;font-size:28px;color:rgba(30,58,42,.5)">*anggaran AI</div>
+</div>
+<!-- 4 STARS -->
+<div class="scene" id="sc4">
+  <div class="abs" id="k4stars" style="left:90px;top:660px;width:900px;height:180px;display:flex;justify-content:space-between"></div>
+  <div class="card" id="k4bub" style="left:110px;top:900px;width:860px;height:400px;padding:40px 46px">
+    <div style="display:flex;align-items:center;gap:18px;margin-bottom:22px"><div style="width:76px;height:76px;border-radius:50%;background:#FF7A1A;display:grid;place-items:center;font-size:42px">🤖</div><div style="font-weight:900;font-size:36px">AI Meal Rating</div></div>
+    <div id="k4txt" style="font-weight:800;font-size:46px;line-height:1.3"></div>
+  </div>
+</div>
+<!-- 5 WHY 1 STAR -->
+<div class="scene" id="sc5">
+  <img class="kad" id="k5" src="assets/kad1.jpg" style="left:130px;top:640px;width:820px">
+  <div class="ring" id="k5r" style="left:300px;top:780px;width:400px;height:290px"></div>
+  <div class="rbox" id="k5b1" style="left:152px;top:746px;width:172px;height:262px"></div>
+  <div class="rbox" id="k5b2" style="left:756px;top:1015px;width:171px;height:262px"></div>
+  <div class="chip p" id="k5c1" style="left:150px;top:1250px;font-size:38px">🍳 Goreng</div>
+  <div class="chip p" id="k5c2" style="left:540px;top:1250px;font-size:38px">🍛 Kuah pekat</div>
+</div>
+<!-- 6 FLIP -->
+<div class="scene" id="sc6">
+  <div class="abs" style="left:190px;top:610px;width:700px;height:595px;perspective:1800px">
+    <div class="abs" id="k6f" style="inset:0;transform-style:preserve-3d">
+      <img class="kad" src="assets/kad1.jpg" style="left:0;top:0;width:700px;backface-visibility:hidden">
+      <img class="kad" src="assets/kad2.jpg" style="left:0;top:0;width:700px;backface-visibility:hidden;transform:rotateY(180deg)">
+    </div></div>
+  <div class="chip g" id="k6c1" style="left:170px;top:1130px;font-size:34px">🔥 Grill</div>
+  <div class="chip g" id="k6c2" style="left:400px;top:1130px;font-size:34px">🌶️ Sambal rebus</div>
+  <div class="chip g" id="k6c3" style="left:770px;top:1130px;font-size:34px">🥒 Timun</div>
+  <div class="card" id="k6o1" style="left:110px;top:1228px;width:420px;height:150px;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:900;font-size:40px">Lemak <span class="big" id="k6n1" style="font-size:76px;color:#E0679E">28</span>g</div>
+  <div class="card" id="k6o2" style="left:550px;top:1228px;width:420px;height:150px;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:900;font-size:40px">Protein <span class="big" id="k6n2" style="font-size:76px;color:#3BAA5C">34</span>g</div>
+</div>
+<!-- 7 KARBO -->
+<div class="scene" id="sc7">
+  <img class="kad" id="k7" src="assets/kad4.jpg" style="left:130px;top:650px;width:820px">
+  <div class="ring" id="k7r1" style="left:495px;top:785px;width:190px;height:195px"></div>
+  <div class="ring" id="k7r2" style="left:360px;top:800px;width:135px;height:140px"></div>
+  <div class="abs big" id="k7plus" style="left:468px;top:800px;font-size:90px;color:#E0679E">+</div>
+  <div class="chip p" id="k7c1" style="left:180px;top:1295px;font-size:36px">🍝 Spaghetti</div>
+  <div class="chip p" id="k7c2" style="left:560px;top:1295px;font-size:36px">🥔 Kentang putar</div>
+</div>
+<!-- 8 HERO 5 STAR -->
+<div class="scene" id="sc8">
+  <div class="abs" id="k8conf" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <img class="kad" id="k8a" src="assets/kad3.jpg" style="left:50px;top:660px;width:480px">
+  <img class="kad" id="k8b" src="assets/kad8.jpg" style="left:550px;top:660px;width:480px">
+  <div class="chip g" id="k8c1" style="left:50%;top:1070px;font-size:40px">💪 Protein cukup</div>
+  <div class="chip g" id="k8c2" style="left:50%;top:1170px;font-size:40px">🥦 Sayur warna-warni</div>
+  <div class="chip g" id="k8c3" style="left:50%;top:1270px;font-size:40px">✨ Cara masak bersih</div>
+</div>
+<!-- 9 MONTAJ -->
+<div class="scene" id="sc9">
+  <div class="pol" id="k9a" style="left:60px;top:640px;width:440px"><img src="assets/kad5.jpg"></div>
+  <div class="pol" id="k9b" style="left:580px;top:660px;width:440px"><img src="assets/kad6.jpg"></div>
+  <div class="pol" id="k9c" style="left:300px;top:960px;width:480px"><img src="assets/kad7.jpg"></div>
+</div>
+<!-- 10 LENCANA -->
+<div class="scene" id="sc10">
+  <img class="kad" id="k10img" src="assets/lencana.jpg" style="left:70px;top:650px;width:940px;border-radius:22px">
+  <div class="tile" id="k10t0" style="left:70px;top:820px"><div class="e">⭐</div><div class="c"><span id="k10n0">0</span>×</div><div class="t">Plate<br>5 bintang</div></div>
+  <div class="tile" id="k10t1" style="left:395px;top:820px"><div class="e">🏆</div><div class="c"><span id="k10n1">0</span>×</div><div class="t">Top 10<br>harian</div></div>
+  <div class="tile" id="k10t2" style="left:720px;top:820px;border-color:#F7B58A"><div class="e" id="k10fire">🔥</div><div class="c"><span id="k10n2">0</span>×</div><div class="t">Streak<br>7 hari</div></div>
+</div>
+<!-- 11 PELAJARAN -->
+<div class="scene" id="sc11">
+  <div class="abs big" id="k11a" style="left:0;right:0;top:640px;text-align:center;font-size:118px;line-height:1.02;color:#1E3A2A">Setiap Pinggan</div>
+  <div class="abs big" id="k11b" style="left:0;right:0;top:770px;text-align:center;font-size:118px;line-height:1.02;color:#E0679E">Satu Pelajaran</div>
+  <div class="abs" id="k11c" style="left:0;right:0;top:930px;text-align:center;font-weight:900;font-size:60px;color:#3BAA5C">Esok cuba lagi 🌱</div>
+  <div class="abs" id="k11p" style="left:420px;top:1040px;width:240px;height:330px"></div>
+</div>
+<!-- 12 CTA -->
+<div class="scene" id="sc12">
+  <div class="abs" id="s6phone" style="left:250px;top:610px;width:580px;height:700px"></div>
+  <div class="abs" id="s6ava" style="left:40px;top:1000px;width:260px;height:300px"></div>
+  <div class="chip g" id="s6next" style="left:50%;top:1330px;font-size:34px;padding:12px 30px">🌿 Sihat Tanpa Seksa · 21 Hari</div>
+</div>
+
+<div id="cap" class="abs"><div id="capin"></div></div>
+
+<script>
+/* ---------- utilities ---------- */
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const pop=(t,s,d=.45)=>eBack(P(t,s,s+d));
+const lerp=(a,b,x)=>a+(b-a)*x;
+function tf(el,{x=0,y=0,s=1,r=0,o=1,ox}={}){
+  if(typeof el==='string')el=$(el);
+  el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`+(ox?` translateX(${ox})`:'');
+  el.style.opacity=o;
+}
+const T=window.TOTAL=60;
+
+/* ---------- SVG builders ---------- */
+const INK='#1E3A2A';
+function face(cx,cy,mood,sc=1,id=''){
+  const e=8*sc, gap=26*sc;
+  let mouth;
+  if(mood==='sad') mouth=`<path d="M${cx-12*sc} ${cy+22*sc} Q${cx} ${cy+12*sc} ${cx+12*sc} ${cy+22*sc}" fill="none" stroke="${INK}" stroke-width="${5*sc}" stroke-linecap="round"/>`;
+  else if(mood==='happy') mouth=`<path d="M${cx-14*sc} ${cy+12*sc} Q${cx} ${cy+30*sc} ${cx+14*sc} ${cy+12*sc}" fill="${'#E0679E'}" stroke="${INK}" stroke-width="${4.5*sc}" stroke-linejoin="round"/>`;
+  else mouth=`<path d="M${cx-10*sc} ${cy+16*sc} Q${cx} ${cy+24*sc} ${cx+10*sc} ${cy+16*sc}" fill="none" stroke="${INK}" stroke-width="${5*sc}" stroke-linecap="round"/>`;
+  const eyes = mood==='sleepy'
+    ? `<path d="M${cx-gap-e} ${cy} q${e} ${e*.9} ${e*2} 0 M${cx+gap-e} ${cy} q${e} ${e*.9} ${e*2} 0" fill="none" stroke="${INK}" stroke-width="${5*sc}" stroke-linecap="round"/>`
+    : `<g id="${id}eyes"><circle cx="${cx-gap}" cy="${cy}" r="${e}" fill="${INK}"/><circle cx="${cx+gap}" cy="${cy}" r="${e}" fill="${INK}"/><circle cx="${cx-gap+3*sc}" cy="${cy-3*sc}" r="${2.6*sc}" fill="#fff"/><circle cx="${cx+gap+3*sc}" cy="${cy-3*sc}" r="${2.6*sc}" fill="#fff"/></g>`;
+  const blush=`<ellipse cx="${cx-gap-14*sc}" cy="${cy+16*sc}" rx="${10*sc}" ry="${6*sc}" fill="#F49AC1" opacity=".55"/><ellipse cx="${cx+gap+14*sc}" cy="${cy+16*sc}" rx="${10*sc}" ry="${6*sc}" fill="#F49AC1" opacity=".55"/>`;
+  return eyes+blush+mouth;
+}
+function glass(id,mood='smile'){
+  return `<svg viewBox="0 0 120 160" width="100%" height="100%">
+   <defs><clipPath id="${id}c"><path d="M17 12 L103 12 L94 148 Q93 152 88 152 L32 152 Q27 152 26 148 Z"/></clipPath></defs>
+   <g clip-path="url(#${id}c)"><rect x="0" y="0" width="120" height="160" fill="#F3FBF8"/>
+     <path id="${id}w" fill="#8FD9C9"/><path id="${id}w2" fill="#4FB9A3" opacity=".35"/></g>
+   <path d="M17 12 L103 12 L94 148 Q93 152 88 152 L32 152 Q27 152 26 148 Z" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M30 26 L27 80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+   <g id="${id}f">${face(60,92,mood,.85,id)}</g></svg>`;
+}
+function setWater(id,lvl,t,top=12,bot=152,w=120){
+  const y=bot-(bot-top)*lvl; let d=`M0 ${y}`, d2=`M0 ${y+6}`;
+  for(let x=0;x<=w;x+=6){d+=` L${x} ${y+Math.sin(x/14+t*5)*3.2*(lvl>0&&lvl<1?1:.3)}`;d2+=` L${x} ${y+8+Math.sin(x/11-t*4)*3}`}
+  d+=` L${w} 400 L0 400 Z`; d2+=` L${w} 400 L0 400 Z`;
+  const a=document.getElementById(id+'w'), b=document.getElementById(id+'w2');
+  if(a){a.setAttribute('d',d);b.setAttribute('d',d2)}
+}
+function avatar(mood){ // Coach Lyn illustrated mascot
+  return `<svg viewBox="0 0 200 230" width="100%" height="100%">
+   <path d="M30 230 Q30 160 100 156 Q170 160 170 230 Z" fill="#3BAA5C" stroke="${INK}" stroke-width="5"/>
+   <path d="M100 18 C48 18 30 62 32 104 C34 150 60 172 100 174 C140 172 166 150 168 104 C170 62 152 18 100 18 Z" fill="#F49AC1" stroke="${INK}" stroke-width="5"/>
+   <path d="M56 176 Q100 196 144 176 L150 196 Q100 214 50 196 Z" fill="#F49AC1" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+   <ellipse cx="100" cy="104" rx="52" ry="56" fill="#F7D6BE" stroke="${INK}" stroke-width="5"/>
+   <path d="M50 78 Q100 44 150 78" fill="none" stroke="#E0679E" stroke-width="7" stroke-linecap="round"/>
+   ${face(100,104,mood,1)}</svg>`;
+}
+function sun(){return `<svg viewBox="0 0 100 100" width="100%" height="100%"><g id="sunrays" stroke="#F6B73C" stroke-width="6" stroke-linecap="round">${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<line x1="${50+Math.cos(a)*34}" y1="${50+Math.sin(a)*34}" x2="${50+Math.cos(a)*46}" y2="${50+Math.sin(a)*46}"/>`}).join('')}</g><circle cx="50" cy="50" r="24" fill="#FFD36B" stroke="${INK}" stroke-width="4"/></svg>`}
+const ICON={
+ pot:`<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M30 34 q6-10 0-20 M60 34 q6-10 0-20 M90 34 q6-10 0-20" stroke="#B9C9BE" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="18" y="48" width="84" height="52" rx="16" fill="#F49AC1" stroke="${INK}" stroke-width="5"/><rect x="10" y="40" width="100" height="14" rx="7" fill="#fff" stroke="${INK}" stroke-width="5"/><line x1="4" y1="64" x2="18" y2="64" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><line x1="102" y1="64" x2="116" y2="64" stroke="${INK}" stroke-width="6" stroke-linecap="round"/></svg>`,
+ car:`<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M14 80 L14 62 Q16 54 26 52 L36 34 Q40 28 48 28 L76 28 Q84 28 88 34 L98 52 Q108 54 108 62 L108 80 Z" fill="#3BAA5C" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M42 50 L48 38 L74 38 L82 50 Z" fill="#E4F5EA" stroke="${INK}" stroke-width="4"/><circle cx="36" cy="82" r="12" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="86" cy="82" r="12" fill="#fff" stroke="${INK}" stroke-width="5"/></svg>`,
+ laptop:`<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="22" y="24" width="76" height="52" rx="8" fill="#E4F5EA" stroke="${INK}" stroke-width="5"/><rect x="32" y="36" width="34" height="6" rx="3" fill="#3BAA5C"/><rect x="32" y="48" width="50" height="6" rx="3" fill="#F49AC1"/><rect x="32" y="60" width="24" height="6" rx="3" fill="#C9EBD4"/><path d="M8 84 L112 84 L104 96 L16 96 Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></svg>`,
+ jar:`<svg viewBox="0 0 140 150" width="100%" height="100%"><rect x="36" y="10" width="68" height="20" rx="8" fill="#F49AC1" stroke="${INK}" stroke-width="5"/><path d="M30 34 Q20 40 20 56 L20 124 Q20 140 36 140 L104 140 Q120 140 120 124 L120 56 Q120 40 110 34 Z" fill="#FFF7EE" stroke="${INK}" stroke-width="5"/>${[[48,96],[86,104],[66,124],[96,74],[50,64]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#E9B97A" stroke="${INK}" stroke-width="4"/><circle cx="${x-5}" cy="${y-4}" r="2.6" fill="${INK}"/><circle cx="${x+5}" cy="${y+3}" r="2.6" fill="${INK}"/>`).join('')}</svg>`,
+ x:`<svg viewBox="0 0 100 100" width="100%" height="100%"><path id="xa" d="M18 18 L82 82" stroke="#E0679E" stroke-width="13" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="xb" d="M82 18 L18 82" stroke="#E0679E" stroke-width="13" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`,
+ ok:`<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" fill="#3BAA5C" stroke="${INK}" stroke-width="5"/><path d="M30 52 L45 66 L72 36" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ web:`<svg viewBox="0 0 100 100" width="100%" height="100%" stroke="#B9C9BE" stroke-width="3" fill="none"><path d="M0 0 L100 100 M0 0 L100 40 M0 0 L40 100"/><path d="M30 12 Q24 24 12 30 M60 24 Q46 46 24 60 M90 36 Q68 68 36 90"/></svg>`,
+};
+function bottle(id){
+  return `<svg viewBox="0 0 140 300" width="100%" height="100%">
+  <defs><clipPath id="${id}c"><rect x="14" y="56" width="112" height="232" rx="34"/></clipPath></defs>
+  <rect x="44" y="8" width="52" height="34" rx="10" fill="#3BAA5C" stroke="${INK}" stroke-width="5"/>
+  <rect x="38" y="38" width="64" height="22" rx="8" fill="#C9EBD4" stroke="${INK}" stroke-width="5"/>
+  <g clip-path="url(#${id}c)"><rect x="0" y="0" width="140" height="300" fill="#F3FBF8"/><path id="${id}w" fill="#8FD9C9"/><path id="${id}w2" fill="#4FB9A3" opacity=".35"/></g>
+  <rect x="14" y="56" width="112" height="232" rx="34" fill="none" stroke="${INK}" stroke-width="6"/>
+  <path d="M30 80 L30 150" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <g id="${id}f">${face(70,200,'happy',.8)}</g></svg>`;
+}
+function bag(){return `<svg viewBox="0 0 220 220" width="100%" height="100%"><path d="M70 70 Q70 20 110 20 Q150 20 150 70" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M30 70 L190 70 L176 206 Q175 212 168 212 L52 212 Q45 212 44 206 Z" fill="#F49AC1" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M76 120 Q110 140 144 120" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>`}
+
+/* ---------- build DOM ---------- */
+const STAR=c=>`<svg viewBox="0 0 100 96" width="160" height="154"><path d="M50 4 L62 36 L96 37 L69 58 L79 91 L50 72 L21 91 L31 58 L4 37 L38 36 Z" fill="${c}" stroke="#1E3A2A" stroke-width="5" stroke-linejoin="round"/></svg>`;
+$('k4stars').innerHTML=[0,1,2,3,4].map(i=>`<div id="k4s${i}" style="width:160px;height:160px">${STAR('#FFC83D')}</div>`).join('');
+$('k8conf').innerHTML=[...Array(36)].map((_,i)=>`<div class="conf" id="cf${i}" style="background:${['#3BAA5C','#F49AC1','#FFC83D','#6CCB86','#E0679E'][i%5]}"></div>`).join('');
+$('k11p').innerHTML=`<svg viewBox="0 0 300 380" width="100%" height="100%">
+ <path d="M70 290 L230 290 L212 372 L88 372 Z" fill="#F49AC1" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><rect x="58" y="270" width="184" height="30" rx="10" fill="#fff" stroke="${INK}" stroke-width="6"/>
+ <path id="k11stem" d="M150 272 C150 210 152 160 150 70" fill="none" stroke="#3BAA5C" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <g id="k11l1" style="transform-origin:150px 220px"><path d="M150 220 C110 216 80 190 74 150 C116 152 146 180 150 220Z" fill="#6CCB86" stroke="${INK}" stroke-width="5"/></g>
+ <g id="k11l2" style="transform-origin:150px 170px"><path d="M150 170 C190 166 220 140 226 100 C184 102 154 130 150 170Z" fill="#3BAA5C" stroke="${INK}" stroke-width="5"/></g>
+ <g id="k11l3" style="transform-origin:150px 80px"><path d="M150 84 C126 60 128 28 150 6 C172 28 174 60 150 84Z" fill="#6CCB86" stroke="${INK}" stroke-width="5"/></g></svg>`;
+$('s6phone').innerHTML=`<div class="abs" style="inset:0;border-radius:70px;background:${INK};padding:18px"><div style="width:100%;height:100%;border-radius:54px;background:#fff;position:relative;overflow:hidden">
+  <div style="height:150px;background:#F6FBF8;border-bottom:3px solid #E3EEE6;display:flex;align-items:center;gap:20px;padding:40px 30px 0">
+    <div style="width:86px;height:86px;border-radius:50%;background:#FDE6F0;border:3px solid #F49AC1;overflow:hidden">${avatar('happy')}</div>
+    <div><div style="font-weight:900;font-size:34px">Coach Lyn</div><div style="font-weight:800;font-size:24px;color:#3BAA5C">● online</div></div></div>
+  <div class="abs" id="s6b1" style="left:30px;top:180px;max-width:440px;background:#E4F5EA;border-radius:30px 30px 30px 8px;padding:20px 26px;font-weight:800;font-size:31px;line-height:1.25">Nak cuba rate pinggan awak? 📸</div>
+  <div class="abs" id="s6b2" style="right:30px;top:330px;background:#3BAA5C;color:#fff;border-radius:30px 30px 8px 30px;padding:20px 30px;font-weight:900;font-size:44px;letter-spacing:2px">SIHAT</div>
+  <div class="abs" id="s6heart" style="right:44px;top:410px;font-size:46px">💗</div>
+  <div class="abs" id="s6b3" style="left:30px;top:480px;max-width:460px;background:#E4F5EA;border-radius:30px 30px 30px 8px;padding:18px 24px;font-weight:800;font-size:28px;line-height:1.25">Jom! <span style="color:#7a8a80;font-size:22px">*pengalaman setiap orang berbeza</span></div>
+  <div class="abs" style="left:24px;right:24px;bottom:24px;height:90px;border-radius:48px;border:3px solid #C9EBD4;display:flex;align-items:center;padding:0 30px;font-weight:900;font-size:40px;letter-spacing:2px"><span id="s6type"></span><span id="s6car" style="color:#3BAA5C">|</span>
+  <div style="margin-left:auto;width:62px;height:62px;border-radius:50%;background:#3BAA5C;color:#fff;display:grid;place-items:center;font-size:32px" id="s6send">➤</div></div>
+</div></div>`;
+$('s6ava').innerHTML=avatar('happy');
+
+/* ---------- titles ---------- */
+const TITLES=[
+ [0,'1 Bintang vs <span class="k">4 Bintang?</span>','Apa bezanya?'],
+ [4,'Group Coaching <span class="k">GFN Plus</span>','AI Meal Rating'],
+ [9,'Dalam Beberapa <span class="k">Saat</span>','4 nombor penting'],
+ [14,'Bintang <span class="k">1–5</span> + Komen','Macam coach sendiri'],
+ [19,'Kenapa <span class="k">1 Bintang?</span>','Goreng + kuah pekat'],
+ [25,'Tukar Cara <span class="k">Masak</span>','Makanan biasa, cara berbeza'],
+ [31,'Karbo <span class="k">Dua Kali?</span>','Dah bakar, tapi…'],
+ [36,'Rahsia <span class="k">5 Bintang</span>','Resipi pinggan juara'],
+ [41,'Makanan <span class="k">Biasa</span> Kita','Ikan · ayam · tauhu · ulam'],
+ [45,'Kumpul <span class="k">Bintang</span> Setiap Hari','Motivasi harian peserta'],
+ [50,'',''],
+ [54,'Nak <span class="k">Cuba?</span>','DM saya, saya kongsi'],
+];
+$('titles').innerHTML=TITLES.map((x,i)=>`<div class="abs title" id="ti${i}">${x[1]}<span class="sub">${x[2]}</span></div>`).join('');
+
+/* ---------- captions (draft VO; re-timed to real VO later) ---------- */
+const CAPS=[
+ [0.2,2.2,'Pinggan ni dapat 1 bintang',['1']],
+ [2.2,4.0,'Pinggan ni 4 bintang|Apa bezanya?',['4','bezanya?']],
+ [4.2,6.4,'Dalam group coaching kami|GFN Plus',['Plus']],
+ [6.4,8.9,'setiap pinggan peserta|di-rate oleh AI',['AI']],
+ [9.1,10.9,'Snap gambar makanan',['Snap']],
+ [10.9,13.9,'Dalam beberapa saat keluar|kalori protein karbo dan lemak',['kalori','lemak']],
+ [14.1,16.4,'Lepas tu dapat bintang|1 hingga 5',['5']],
+ [16.4,18.9,'dengan komen|macam coach sendiri',['coach']],
+ [19.1,21.9,'Pinggan pertama ayam dan ikan|goreng kuah pekat',['goreng','pekat']],
+ [21.9,24.9,'Kalori dan lemak|tersembunyi tinggi',['tersembunyi']],
+ [25.1,28.0,'Pinggan kedua ayam grill|sambal rebus timun',['grill','rebus']],
+ [28.0,30.9,'Protein naik lemak turun|4 bintang',['naik','4']],
+ [31.1,33.4,'Kadang-kadang dah bakar|tapi karbo dua sumber',['dua']],
+ [33.4,35.9,'spaghetti dan kentang|Jadi 3 bintang',['3']],
+ [36.1,38.4,'Pinggan 5 bintang?|Protein cukup',['5','cukup']],
+ [38.4,40.9,'sayur warna-warni|cara masak bersih',['warna-warni','bersih']],
+ [41.1,43.0,'Ikan bakar ayam grill|tauhu ulam',['ulam']],
+ [43.0,44.9,'semua ni|makanan biasa kita',['biasa']],
+ [45.1,47.4,'Setiap hari peserta|kumpul bintang',['bintang']],
+ [47.4,49.9,'masuk Top 10 harian|dan bina streak 7 hari',['10','7']],
+ [50.1,51.6,'Bukan untuk menghukum',['menghukum']],
+ [51.6,53.0,'Setiap pinggan|satu pelajaran',['pelajaran']],
+ [53.0,53.9,'Esok cuba lagi',['lagi']],
+ [54.1,56.0,'Nak cuba rate|pinggan awak?',['rate']],
+ [56.0,57.9,'DM saya SIHAT ya',['SIHAT']],
+ [57.9,59.7,'Pengalaman setiap|orang berbeza',['berbeza']],
+];
+
+let capIdx=-1;
+function renderCaps(t){
+  const i=CAPS.findIndex(c=>t>=c[0]&&t<c[1]);
+  const box=$('capin');
+  if(i!==capIdx){capIdx=i;box.innerHTML='';if(i>=0){
+    const words=CAPS[i][2].split(/[ |]/);
+    box.innerHTML=words.map(w=>`<span class="${CAPS[i][3].includes(w)?'kw':''}">${w}</span>`).join('');}}
+  $('cap').style.opacity=i>=0?1:0;
+  if(i<0)return;
+  const [a,b,txt]=CAPS[i]; const words=txt.split(/[ |]/);
+  const lens=words.map(w=>w.length+3), tot=lens.reduce((x,y)=>x+y,0);
+  let acc=a; const spans=box.children;
+  const k=pop(t,a,a+.3);
+  box.style.transform=`translateY(${(1-k)*30}px) scale(${.92+.08*k})`;
+  words.forEach((w,j)=>{const d=(b-a)*lens[j]/tot;const on=t>=acc&&t<acc+d;spans[j].classList.toggle('on',on);
+    const kwb=spans[j].classList.contains('kw')?pop(t,acc,acc+.22):1;
+    spans[j].style.transform=`scale(${spans[j].classList.contains('kw')?(.7+.3*kwb):1})`;
+    spans[j].style.opacity=t>=acc-0.02?1:.45; acc+=d});
+}
+
+/* ---------- scene timing ---------- */
+const SC=[['sc1',0,4],['sc2',4,9],['sc3',9,14],['sc4',14,19],['sc5',19,25],['sc6',25,31],['sc7',31,36],['sc8',36,41],['sc9',41,45],['sc10',45,50],['sc11',50,54],['sc12',54,T]];
+
+function sceneEnv(t,a,b){ // returns local time & visibility transform
+  const lt=t-a; const inK=eOut(P(t,a,a+.45)); const outK=b>=T?0:eIO(P(t,b-.3,b));
+  return {lt,inK,outK,vis:t>=a-0.01&&t<b+0.01};
+}
+
+function render(t){
+  /* background drift */
+  tf('b1',{x:Math.sin(t*.4)*40,y:Math.cos(t*.3)*30});
+  tf('b2',{x:Math.cos(t*.35)*40,y:Math.sin(t*.5)*30});
+  tf('b3',{x:Math.sin(t*.6)*20,y:Math.cos(t*.45)*25,s:1+Math.sin(t*.8)*.05});
+  /* header */
+  const hk=pop(t,0,.5); $('pill').style.transform=`translateX(-50%) scale(${hk})`;
+  document.querySelector('#prog i').style.width=(100*t/T)+'%';
+  /* titles */
+  TITLES.forEach((x,i)=>{
+    const a=x[0], b=i<TITLES.length-1?TITLES[i+1][0]:T+1;
+    const el=$('ti'+i);
+    if(t<a-.01||t>b+.35){el.style.opacity=0;return}
+    const k=pop(t,a,a+.5), o=1-eIO(P(t,b-.05,b+.3));
+    el.style.opacity=Math.min(P(t,a,a+.2),o);
+    el.style.transform=`translateY(${(1-k)*50-(1-o)*40}px) scale(${.85+.15*k})`;
+    el.querySelectorAll('.k').forEach(s=>s.style.setProperty('--sw',eOut(P(t,a+.25,a+.6))));
+  });
+  /* scenes */
+  SC.forEach(([id,a,b])=>{
+    const el=$(id); const e=sceneEnv(t,a,b);
+    if(!e.vis){el.style.opacity=0;return}
+    el.style.opacity=Math.min(e.inK,1-e.outK);
+    el.style.transform=`translateY(${(1-e.inK)*60-e.outK*60}px)`;
+    window['u_'+id](e.lt,t);
+  });
+  renderCaps(t);
+}
+
+/* ---- scene updaters ---- */
+const count=(lt,a,b,to)=>Math.round(eOut(P(lt,a,b))*to);
+window.u_sc1=(lt,t)=>{
+  const a=pop(lt,.1,.5),b=pop(lt,2.2,.5);
+  tf('k1a',{x:(1-a)*-200,s:.85+.15*a,r:-3+(1-a)*-10,o:P(lt,.1,.3)});
+  tf('k1b',{x:(1-b)*200,s:.85+.15*b,r:3+(1-b)*10,o:P(lt,2.2,2.4)});
+  tf('k1vs',{s:pop(lt,2.9,.4)*(1+.05*Math.sin(t*6)),r:Math.sin(t*3)*6});
+  tf('k1c1',{s:pop(lt,1.0)}); tf('k1c2',{s:pop(lt,3.0)});
+};
+window.u_sc2=(lt,t)=>{
+  const p=pop(lt,0,.55); tf('k2ph',{y:(1-p)*300,s:.9+.1*p});
+  const fl=lt>1.6&&lt<2.1?1-P(lt,1.6,2.1):0; $('k2flash').style.opacity=fl;
+  tf('k2btn',{s:lt>1.4&&lt<1.7?.85:1});
+  const c=eOut(P(lt,2.0,2.6)); tf('k2card',{y:(1-c)*600,o:P(lt,2.0,2.2)});
+  tf('k2vf',{o:1-P(lt,1.6,1.8)}); tf('k2btn',{o:1-P(lt,1.9,2.1)});
+  tf('k2c1',{s:pop(lt,.8),y:Math.sin(t*2.5)*6}); tf('k2c2',{s:pop(lt,2.6),y:Math.sin(t*2.5+1)*6});
+};
+window.u_sc3=(lt,t)=>{
+  const st=[1.9,2.6,3.3,3.9], to=[620,34,75,28];
+  for(let i=0;i<4;i++){tf('st'+i,{s:pop(lt,.2+i*.15),r:(1-pop(lt,.2+i*.15))*(i%2?6:-6)});
+    $('sn'+i).textContent=count(lt,st[i],st[i]+.8,to[i]);
+    $('st'+i).style.boxShadow=lt>=st[i]&&lt<st[i]+.9?'0 0 0 14px rgba(59,170,92,.25)':'0 18px 40px -18px rgba(0,0,0,.35)';}
+  tf('st4',{o:P(lt,2.5,2.8)});
+};
+window.u_sc4=(lt,t)=>{
+  for(let i=0;i<5;i++){const k=pop(lt,.3+i*.32,.4); tf('k4s'+i,{s:k,r:(1-k)*-120,y:Math.sin(t*3+i)*5})}
+  tf('k4bub',{s:pop(lt,2.2),o:P(lt,2.2,2.4)});
+  const msg='"Cara masak dah betul, bakar bukan goreng. Syabas! 👏"';
+  $('k4txt').textContent=msg.slice(0,Math.floor(clamp((lt-2.5)/2.0)*msg.length));
+};
+window.u_sc5=(lt,t)=>{
+  const k=pop(lt,0,.5); tf('k5',{s:.9+.1*k,o:k}); $('k5').style.filter=`saturate(${1-.35*P(lt,1.5,2)})`;
+  const r=pop(lt,1.0,.45); tf('k5r',{s:r*(1+.04*Math.sin(t*6)),o:P(lt,1.0,1.1)});
+  tf('k5b1',{s:pop(lt,3.0)*(1+.04*Math.sin(t*7)),o:P(lt,3,3.1)}); tf('k5b2',{s:pop(lt,3.4)*(1+.04*Math.sin(t*7)),o:P(lt,3.4,3.5)});
+  tf('k5c1',{s:pop(lt,1.5)}); tf('k5c2',{s:pop(lt,2.3)});
+};
+window.u_sc6=(lt,t)=>{
+  const fl=eIO(P(lt,.6,1.3)); $('k6f').style.transform=`rotateY(${fl*180}deg) scale(${1+Math.sin(fl*Math.PI)*.06})`;
+  $('k6f').parentElement.style.opacity=pop(lt,0,.4);
+  [['k6c1',1.4],['k6c2',1.9],['k6c3',2.4]].forEach(([id,s])=>tf(id,{s:pop(lt,s)}));
+  tf('k6o1',{s:pop(lt,3.0)}); tf('k6o2',{s:pop(lt,3.3)});
+  const a=eOut(P(lt,3.3,4.3)), b=eOut(P(lt,3.6,4.6));
+  $('k6n1').textContent=Math.round(28-18*a); $('k6n1').style.color=a>.5?'#3BAA5C':'#E0679E';
+  $('k6n2').textContent=Math.round(34+11*b);
+};
+window.u_sc7=(lt,t)=>{
+  const k=pop(lt,0,.5); tf('k7',{s:.9+.1*k,o:k});
+  tf('k7r1',{s:pop(lt,2.3)*(1+.05*Math.sin(t*6)),o:P(lt,2.3,2.4)}); tf('k7r2',{s:pop(lt,2.7)*(1+.05*Math.sin(t*6)),o:P(lt,2.7,2.8)});
+  tf('k7plus',{s:pop(lt,2.5)}); tf('k7c1',{s:pop(lt,2.4)}); tf('k7c2',{s:pop(lt,2.8)});
+};
+window.u_sc8=(lt,t)=>{
+  const a=pop(lt,.1,.55),b=pop(lt,.35,.55);
+  tf('k8a',{x:(1-a)*-500,r:-4+(1-a)*-30,y:Math.sin(t*2)*6}); tf('k8b',{x:(1-b)*500,r:4+(1-b)*30,y:Math.sin(t*2+1)*6});
+  for(let i=0;i<36;i++){const ct=lt-.7; const el=$('cf'+i); if(ct<0){el.style.opacity=0;continue}
+    const ang=(i/36)*Math.PI*2+i*.3, v=600+(i*37%300);
+    const x=Math.cos(ang)*v*ct, y=Math.sin(ang)*v*ct*.8+700*ct*ct-200*ct;
+    el.style.opacity=1-P(ct,1.6,2.4); el.style.transform=`translate(${x}px,${y}px) rotate(${ct*500+i*40}deg)`;}
+  [['k8c1',1.0],['k8c2',2.4],['k8c3',3.6]].forEach(([id,s])=>{$(id).style.transform=`translateX(-50%) scale(${pop(lt,s)})`});
+};
+window.u_sc9=(lt,t)=>{
+  [['k9a',.1,-7],['k9b',1.1,6],['k9c',2.2,-2]].forEach(([id,s,r])=>{const k=pop(lt,s,.5);tf(id,{y:(1-eOut(P(lt,s,s+.4)))*-500,r:r+(1-k)*20,s:1.2-.2*k,o:P(lt,s,s+.15)})});
+};
+window.u_sc10=(lt,t)=>{
+  tf('k10img',{s:pop(lt,0),o:P(lt,0,.2)});
+  const to=[24,4,1], st=[.6,2.6,3.6];
+  for(let i=0;i<3;i++){tf('k10t'+i,{s:pop(lt,st[i]-.2),y:Math.sin(t*2.4+i)*5}); $('k10n'+i).textContent=count(lt,st[i],st[i]+(i?.3:1.2),to[i]);}
+  tf('k10fire',{s:1+.12*Math.sin(t*12)*P(lt,3.6,3.8)});
+};
+window.u_sc11=(lt,t)=>{
+  tf('k11a',{s:pop(lt,1.2),o:P(lt,1.2,1.4)}); tf('k11b',{s:pop(lt,1.7),o:P(lt,1.7,1.9)});
+  tf('k11c',{o:P(lt,2.9,3.2),y:(1-eOut(P(lt,2.9,3.3)))*30});
+  tf('k11p',{o:P(lt,2.9,3.1)}); document.getElementById('k11stem').style.strokeDashoffset=1-eOut(P(lt,3.0,3.8));
+  [['k11l1',3.3],['k11l2',3.6],['k11l3',3.9]].forEach(([id,s])=>{document.getElementById(id).style.transform=`scale(${pop(lt,s,.4)})`});
+};
+window.u_sc12=(lt,t)=>{
+  const pk=pop(lt,0,.55); tf('s6phone',{y:(1-pk)*200,s:.85+.15*pk,r:(1-pk)*6});
+  tf('s6b1',{s:pop(lt,.4),o:P(lt,.4,.6)});
+  const word='SIHAT'; const tk=Math.floor(clamp((lt-2.0)/0.16,0,5)); const sent=lt>2.9;
+  $('s6type').textContent=sent?'':word.slice(0,tk); $('s6car').style.opacity=sent?0:(Math.floor(t*3)%2);
+  tf('s6send',{s:sent?1-0.2*Math.sin(P(lt,2.8,3.1)*Math.PI):1});
+  tf('s6b2',{s:pop(lt,2.9),o:sent?1:0,y:(1-eOut(P(lt,2.9,3.2)))*80});
+  tf('s6heart',{s:pop(lt,3.4),o:P(lt,3.4,3.5)});
+  tf('s6b3',{s:pop(lt,3.9),o:P(lt,3.9,4.1)});
+  const ak=pop(lt,.7); tf('s6ava',{x:(1-ak)*-200,r:Math.sin(t*5)*6*(lt<3?1:.4)});
+  const nk=pop(lt,4.4); $('s6next').style.transform=`translateX(-50%) scale(${nk*(1+.04*Math.sin(t*5))})`; $('s6next').style.opacity=P(lt,4.4,4.6);
+};
+
+window.render=render;
+const q=new URLSearchParams(location.search);
+if(q.has('t'))render(parseFloat(q.get('t')));
+else if(!q.has('cap')){let s=performance.now();(function loop(){const t=((performance.now()-s)/1000)%T;render(t);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 """Original background music + SFX for Coach Lyn illustrated videos.
 Pure numpy synthesis (no samples) -> royalty-free, own music.
-Usage: python3 muzik.py out.wav [warp.json|-] [air|sarapan|snek|promo]   (warp: sync SFX to voice-over timing)
+Usage: python3 muzik.py out.wav [warp.json|-] [air|sarapan|snek|promo|rating]   (warp: sync SFX to voice-over timing)
 """
 import sys, wave
 import numpy as np
@@ -9,9 +9,9 @@ SR = 44100
 import json
 WARP = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
 VIDEO = sys.argv[3] if len(sys.argv) > 3 else 'air'
-BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9), 'snek': (6.0, 10.3), 'promo': (6.0, 8.45)}[VIDEO]   # drums drop out (animation time)
-BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5), 'snek': (14, 24, 38.5), 'promo': (8.5, 27, 38.5)}[VIDEO]
-DUR = WARP['out_dur'] if WARP else 45.0
+BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9), 'snek': (6.0, 10.3), 'promo': (6.0, 8.45), 'rating': (50.0, 53.0)}[VIDEO]   # drums drop out (animation time)
+BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5), 'snek': (14, 24, 38.5), 'promo': (8.5, 27, 38.5), 'rating': (14, 36, 54)}[VIDEO]
+DUR = WARP['out_dur'] if WARP else {'rating': 60.0}.get(VIDEO, 45.0)
 def W(a):
     """animation time -> output time"""
     if not WARP: return a
@@ -226,6 +226,28 @@ elif VIDEO == 'promo':
     for i in range(5): add(sfx, click(), 41.6+i*.18, .25)                      # typing SIHAT
     add(sfx, whoosh(.3), 42.6, .2); add(sfx, pop_s(1200), 43.3, .2)            # send + heart
     add(sfx, pop_s(880), 44.3, .18)                                            # final chip
+elif VIDEO == 'rating':
+    for t in (4, 9, 14, 19, 25, 31, 36, 41, 45, 54): add(sfx, pop_s(760), t, .22)  # titles
+    for t in (3.95, 8.95, 13.95, 18.95, 24.95, 30.95, 35.95, 40.95, 44.95, 49.95, 53.95): add(sfx, whoosh(), t-.15, .2)
+    add(sfx, whoosh(.4), 0.1, .2); add(sfx, ding(midi(72)), 1.0, .12)        # card 1, 1 star
+    add(sfx, whoosh(.4), 2.2, .2)
+    for i in range(4): add(sfx, ding(midi([76, 79, 83, 84][i])), 3.0+i*.12, .1)  # 4 stars
+    add(sfx, pop_s(900), 6.9, .3); add(sfx, noise_hit(.12, 2500, 30), 5.6, .35); add(sfx, pop_s(1100), 6.0, .2)  # shutter + card
+    for i, t in enumerate((10.9, 11.6, 12.3, 12.9)): add(sfx, pop_s(700+i*90), t, .18)  # stat tiles
+    for i in range(5): add(sfx, ding(midi([72, 74, 76, 79, 84][i])), 14.3+i*.32, .12)  # 5 stars
+    for k in range(18): add(sfx, click(), 16.5+k*.11, .12)                    # comment typing
+    add(sfx, pop_s(420), 20.0, .2); add(sfx, pop_s(380), 22.0, .2)            # rings uh-oh
+    add(sfx, whoosh(.6), 25.6, .25); add(sfx, ding(midi(86)), 26.4, .13)      # flip
+    for t in (26.4, 26.9, 27.4, 28.0, 28.3): add(sfx, pop_s(900), t, .15)
+    add(sfx, pop_s(450), 33.3, .2); add(sfx, pop_s(420), 33.7, .2)            # karbo rings
+    add(sfx, whoosh(.5), 36.1, .25); add(sfx, noise_hit(.4, 4000, 6), 36.7, .15)  # cards + confetti
+    for i, m in enumerate((72, 76, 79, 84, 88)): add(sfx, ding(midi(m)), 36.7+i*.08, .1)
+    for t in (37.0, 38.4, 39.6): add(sfx, pop_s(1000), t, .16)
+    for t in (41.1, 42.1, 43.2): add(sfx, whoosh(.3), t, .14); add(sfx, pop_s(600), t+.35, .16)  # polaroids
+    for t in (45.4, 47.4, 48.4): add(sfx, ding(midi(88)), t, .1)              # badges
+    add(sfx, ding(midi(84)), 51.2, .1); add(sfx, ding(midi(88)), 51.7, .1); add(sfx, pop_s(1100), 53.3, .14)  # lesson + leaf
+    for i in range(5): add(sfx, click(), 56.0+i*.16, .25)                      # typing SIHAT
+    add(sfx, whoosh(.3), 56.8, .2); add(sfx, pop_s(1200), 57.4, .2); add(sfx, pop_s(880), 58.4, .18)
 # ---------- mix ----------
 mix = np.stack(music)*.85 + np.stack(sfx)
 fade = np.ones(N); fl = int(SR*1.8); fade[-fl:] = np.linspace(1, 0, fl)**1.5
