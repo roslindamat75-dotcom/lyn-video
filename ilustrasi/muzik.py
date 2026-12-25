@@ -9,8 +9,8 @@ SR = 44100
 import json
 WARP = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
 VIDEO = sys.argv[3] if len(sys.argv) > 3 else 'air'
-BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9), 'snek': (6.0, 10.3), 'promo': (6.0, 8.45), 'rating': (50.0, 53.0)}[VIDEO]   # drums drop out (animation time)
-BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5), 'snek': (14, 24, 38.5), 'promo': (8.5, 27, 38.5), 'rating': (14, 36, 54)}[VIDEO]
+BREAK = {'air': (33, 37.4), 'sarapan': (12.1, 15.9), 'snek': (6.0, 10.3), 'promo': (6.0, 8.45), 'rating': (50.0, 53.0), 'jalan': (7.0, 9.1)}[VIDEO]   # drums drop out (animation time)
+BELLS = {'air': (15, 25, 37.5), 'sarapan': (16, 26, 38.5), 'snek': (14, 24, 38.5), 'promo': (8.5, 27, 38.5), 'rating': (14, 36, 54), 'jalan': (11, 29, 40)}[VIDEO]
 DUR = WARP['out_dur'] if WARP else {'rating': 60.0}.get(VIDEO, 45.0)
 def W(a):
     """animation time -> output time"""
@@ -226,6 +226,20 @@ elif VIDEO == 'promo':
     for i in range(5): add(sfx, click(), 41.6+i*.18, .25)                      # typing SIHAT
     add(sfx, whoosh(.3), 42.6, .2); add(sfx, pop_s(1200), 43.3, .2)            # send + heart
     add(sfx, pop_s(880), 44.3, .18)                                            # final chip
+elif VIDEO == 'jalan':
+    for t in (7, 11, 19, 29, 35, 40): add(sfx, pop_s(760), t, .25)            # titles
+    for t in (6.95, 10.95, 18.95, 28.95, 34.95, 39.95): add(sfx, whoosh(), t-.15, .22)  # scene changes
+    add(sfx, pop_s(1000), 3.6, .2); add(sfx, pop_s(820), 4.7, .16)             # ? + chip
+    add(sfx, whoosh(.5), 9.0, .22); add(sfx, ding(midi(88)), 9.8, .12)         # needle swing
+    add(sfx, whoosh(.4), 12.2, .16)                                            # speed up
+    add(sfx, ding(midi(84)), 14.85, .12); add(sfx, pop_s(520), 16.65, .16)     # boleh / tak boleh
+    for i in range(20): add(sfx, click(), 22.8+i*.29, .07+.07*(i % 4 == 3))    # interval blocks
+    for t in (22.8, 24.3, 26.0): add(sfx, pop_s(880), t, .16)                 # labels
+    for i in range(10): add(sfx, ding(midi([72, 74, 76, 77, 79, 81, 83, 84, 86, 88][i])), 31.4+i*.22, .07)  # ring
+    for t in (35.2, 35.9, 36.7): add(sfx, pop_s(760+(t-35)*200), t, .18)      # tiles
+    for i in range(5): add(sfx, click(), 42.0+i*.16, .25)                      # typing SIHAT
+    add(sfx, whoosh(.3), 42.9, .2); add(sfx, pop_s(1200), 43.4, .2)            # send + heart
+    add(sfx, pop_s(880), 44.2, .18)                                            # final chip
 elif VIDEO == 'rating':
     for t in (4, 9, 14, 19, 25, 31, 36, 41, 45, 54): add(sfx, pop_s(760), t, .22)  # titles
     for t in (3.95, 8.95, 13.95, 18.95, 24.95, 30.95, 35.95, 40.95, 44.95, 49.95, 53.95): add(sfx, whoosh(), t-.15, .2)
