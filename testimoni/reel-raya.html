@@ -104,8 +104,9 @@ $('stars').innerHTML=ST.map(s=>`<div class="star" style="left:${s.x}px;top:${s.y
 const stars=[...$('stars').children];
 
 /* masa */
-const T0=2.8, STEP=.36, SPOT0=T0+n*STEP+.6, SPSTEP=.33;
-const MSG=SPOT0+n*SPSTEP+.4, CTA=MSG+5.2, DUR=CTA+5.3;
+const T0=2.8, STEP=.30, SPOT0=T0+n*STEP+.6, SPSTEP=.33;
+/* diselaraskan dengan voice over K. Lyn */
+const MSG=13.95, CTA=19.85, DUR=25.2;
 function render(t){
   stars.forEach((e,i)=>e.style.opacity=.15+.3*(.5+.5*Math.sin(t*2+ST[i].ph)));
   $('moon').style.opacity=p(t,1.1,1.6); $('moon').style.transform=`rotate(${-8+4*Math.sin(t)}deg)`;
