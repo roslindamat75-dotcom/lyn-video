@@ -2,60 +2,78 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<title>Reel Raya · Sempat Lagi (template)</title>
+<title>Reel Raya · Sempat Lagi</title>
 <style>
-  @font-face{font-family:Poppins;src:url(fonts/Poppins-500.ttf);font-weight:500}
-  @font-face{font-family:Poppins;src:url(fonts/Poppins-700.ttf);font-weight:700}
-  @font-face{font-family:Poppins;src:url(fonts/Poppins-800.ttf);font-weight:800}
-  :root{--navy:#1B2350;--kuning:#F2C230;--putih:#F5F3EC;--kelabu:#AEB3CC}
+  @font-face{font-family:Nunito;src:url(fonts/Nunito-700.ttf);font-weight:700}
+  @font-face{font-family:Nunito;src:url(fonts/Nunito-800.ttf);font-weight:800}
+  @font-face{font-family:Nunito;src:url(fonts/Nunito-900.ttf);font-weight:900}
+  /* warna jenama Coach Lyn (ikut post IG lyn_amani) */
+  :root{--krim:#F7F6F1;--hijau:#1F3A2C;--hijau2:#4E9B5E;--hijaum:#E3EFE5;--pink:#D9608A;--pinkm:#F6D6E2;--kelabu:#66756B}
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:1080px;height:1920px;overflow:hidden}
-  body{font-family:Poppins,sans-serif;color:var(--putih)}
-  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
-    background:radial-gradient(circle at 50% 55%,#2A3570 0,var(--navy) 60%,#121838 100%)}
-  .abs{position:absolute}
-  .star{position:absolute;border-radius:50%;background:#C9D0F5}
-  .h{position:absolute;left:60px;font-weight:800;letter-spacing:-2px;line-height:1;white-space:nowrap}
-  #h1{top:300px;font-size:118px;color:var(--putih)}
-  #h2{top:440px;font-size:118px;color:var(--kuning)}
-  #sub{position:absolute;left:62px;top:600px;font-weight:700;font-size:44px;color:var(--kelabu)}
+  body{font-family:Nunito,sans-serif;color:var(--hijau)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:
+     radial-gradient(rgba(31,58,44,.10) 2px,transparent 2.5px) 0 0/34px 34px,var(--krim)}
+  .blob{position:absolute;border-radius:50%}
+  .star{position:absolute;border-radius:50%;background:#F2B8CB}
+  #badge{position:absolute;left:0;right:0;top:170px;text-align:center}
+  #badge span{display:inline-flex;align-items:center;gap:14px;background:#fff;border:3px solid #CFE3D3;border-radius:60px;
+     padding:14px 34px;font-weight:900;font-size:34px;letter-spacing:1px;color:var(--hijau)}
+  #badge i{width:40px;height:40px;border-radius:50%;background:var(--hijau2);color:#fff;font-style:normal;font-size:26px;
+     display:inline-flex;align-items:center;justify-content:center}
+  #badge em{font-style:normal;color:var(--pink)}
+  #handle{position:absolute;right:70px;top:100px;font-weight:800;font-size:30px;color:#8A968D}
+  #bar{position:absolute;left:90px;right:90px;top:275px;height:12px;border-radius:8px;background:#E2E5DE;overflow:hidden}
+  #bar i{display:block;height:100%;width:0;background:var(--hijau2);border-radius:8px}
+  .h{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-1px;line-height:1;white-space:nowrap}
+  #h1{top:330px;font-size:112px;color:var(--hijau)}
+  #h2{top:455px;font-size:112px;color:var(--pink)}
+  #h2 span{background:linear-gradient(transparent 62%,var(--pinkm) 62%,var(--pinkm) 92%,transparent 92%);padding:0 10px}
+  #sub,#kaunter{position:absolute;left:0;right:0;text-align:center;top:605px;font-weight:800;font-size:44px;color:var(--kelabu);white-space:nowrap}
+  #kaunter{opacity:0}
+  #kaunter b{color:var(--pink);font-size:58px;font-weight:900;margin:0 8px}
   .card{position:absolute;width:240px;height:240px;background:#fff;border-radius:22px;padding:10px;
-        box-shadow:0 14px 30px rgba(0,0,0,.35)}
+        box-shadow:0 12px 26px rgba(31,58,44,.14);border:2px solid #E6EFE7}
   .card img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
   .ph{width:100%;height:100%;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      gap:8px;color:#5A6390;font-weight:700;font-size:26px;
-      background:repeating-linear-gradient(45deg,#E8EBF7 0 18px,#F2F4FB 18px 36px)}
+      gap:8px;color:var(--hijau2);font-weight:800;font-size:26px;background:repeating-linear-gradient(45deg,#EEF5EF 0 18px,#F8FBF8 18px 36px)}
   .ph span{font-size:54px}
-  #cta{position:absolute;left:0;right:0;top:1000px;text-align:center}
-  #kaunter{position:absolute;left:62px;top:596px;font-weight:700;font-size:46px;color:var(--kelabu);opacity:0;white-space:nowrap}
-  #kaunter b{color:var(--kuning);font-size:58px}
-  #msg{position:absolute;left:0;right:0;top:820px;text-align:center}
-  .m{font-weight:800;letter-spacing:-1px;line-height:1.15;opacity:0;text-shadow:0 4px 24px rgba(10,14,40,.9)}
-  #cta span{display:inline-block;background:var(--kuning);color:var(--navy);font-weight:800;font-size:64px;
-            padding:24px 56px;border-radius:70px;box-shadow:0 14px 30px rgba(242,194,48,.35)}
-  #disc{position:absolute;left:0;right:0;top:1740px;text-align:center;font-weight:500;font-size:30px;color:var(--kelabu)}
-  #moon{position:absolute;right:70px;top:120px;font-size:90px}
-  #wm{position:absolute;left:62px;top:150px;font-weight:700;font-size:30px;color:var(--kuning);
-      border:2px solid var(--kuning);padding:8px 22px;border-radius:12px}
+  #msg{position:absolute;left:80px;right:80px;top:770px;text-align:center;background:#fff;border-radius:44px;padding:60px 30px 70px;
+       box-shadow:0 20px 50px rgba(31,58,44,.15);border:2px solid #E6EFE7;opacity:0;z-index:30}
+  .m{font-weight:900;letter-spacing:-.5px;line-height:1.18;opacity:0}
+  .pk{color:var(--pink);background:linear-gradient(transparent 62%,var(--pinkm) 62%,var(--pinkm) 92%,transparent 92%);padding:0 6px}
+  #cta{position:absolute;left:90px;right:90px;top:1000px;text-align:center;background:var(--hijau);border-radius:40px;padding:50px 30px 56px;
+       box-shadow:0 20px 50px rgba(31,58,44,.25);opacity:0;z-index:30}
+  #cta div{color:#fff;font-weight:900;font-size:58px;margin-bottom:30px}
+  #cta span{display:inline-block;background:var(--pink);color:#fff;font-weight:900;font-size:72px;padding:18px 54px;border-radius:24px}
+  #disc{position:absolute;left:0;right:0;top:1740px;text-align:center;font-weight:700;font-size:30px;color:#8A968D}
+  #moon{display:none}
+  #wm{display:none}
 </style>
 </head>
 <body>
 <div id="stage">
+  <div class="blob" style="width:620px;height:620px;right:-200px;top:380px;background:#E6F1E8;opacity:.8"></div>
+  <div class="blob" style="width:520px;height:520px;left:-260px;top:900px;background:#E6F1E8;opacity:.7"></div>
+  <div class="blob" style="width:560px;height:560px;right:-240px;top:1350px;background:#F7E4EC;opacity:.8"></div>
   <div id="stars"></div>
-  <div id="wm">Coach Lyn</div>
+  <div id="wm"></div>
+  <div id="handle">@coach_lyn75</div>
+  <div id="badge"><span><i>✓</i>COACH LYN <em>PROGRAM 21 HARI</em></span></div>
+  <div id="bar"><i></i></div>
   <div id="moon">🌙</div>
-  <div class="h" id="h1">RAYA BULAN 3.</div>
-  <div class="h" id="h2">SEMPAT LAGI.</div>
+  <div class="h" id="h1">Raya Bulan 3.</div>
+  <div class="h" id="h2"><span>Sempat Lagi.</span></div>
   <div id="sub"></div>
   <div id="kaunter">Penurunan: <b id="kg">3.55 kg</b></div>
   <div id="cards"></div>
   <div id="msg">
-    <div class="m" id="m1" style="font-size:150px;color:var(--kuning)">21 hari.</div>
-    <div class="m" id="m2" style="font-size:62px">Cukup untuk <span style="color:var(--kuning)">mula</span> berubah.</div>
-    <div class="m" id="m3" style="font-size:52px;color:var(--kelabu);margin-top:40px">Raya nanti, sarung baju baru</div>
-    <div class="m" id="m4" style="font-size:66px">dengan lebih <span style="color:var(--kuning)">yakin</span> ✨</div>
+    <div class="m" id="m1" style="font-size:150px;color:var(--hijau2)">21 hari.</div>
+    <div class="m" id="m2" style="font-size:62px">Cukup untuk <span class="pk">mula</span> berubah.</div>
+    <div class="m" id="m3" style="font-size:50px;color:var(--kelabu);margin-top:40px">Raya nanti, sarung baju baru</div>
+    <div class="m" id="m4" style="font-size:64px">dengan lebih <span class="pk">yakin</span> ✨</div>
   </div>
-  <div id="cta"><div style="font-weight:700;font-size:50px;margin-bottom:26px">Nak mula sebelum Raya? 🌙</div><span>DM saya 💬</span></div>
+  <div id="cta"><div>Nak mula sebelum Raya? 🌙</div><span>DM saya 💬</span></div>
   <div id="disc">*Hasil setiap orang berbeza.</div>
 </div>
 <script>
@@ -81,7 +99,7 @@ $('cards').innerHTML=TESTIMONI.map((src,i)=>`<div class="card" style="left:${POS
 const cards=[...document.querySelectorAll('.card')];
 
 let seed=11; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
-const ST=[...Array(60)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*5,ph:rnd()*6}));
+const ST=[...Array(26)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*5,ph:rnd()*6}));
 $('stars').innerHTML=ST.map(s=>`<div class="star" style="left:${s.x}px;top:${s.y}px;width:${s.r}px;height:${s.r}px"></div>`).join('');
 const stars=[...$('stars').children];
 
@@ -89,11 +107,11 @@ const stars=[...$('stars').children];
 const T0=2.8, STEP=.36, SPOT0=T0+n*STEP+.6, SPSTEP=.33;
 const MSG=SPOT0+n*SPSTEP+.4, CTA=MSG+5.2, DUR=CTA+5.3;
 function render(t){
-  stars.forEach((e,i)=>e.style.opacity=.25+.45*(.5+.5*Math.sin(t*2+ST[i].ph)));
-  $('moon').style.opacity=p(t,.2,1); $('moon').style.transform=`rotate(${-8+4*Math.sin(t)}deg)`;
-  $('wm').style.opacity=p(t,.2,.8);
+  stars.forEach((e,i)=>e.style.opacity=.15+.3*(.5+.5*Math.sin(t*2+ST[i].ph)));
+  $('moon').style.opacity=p(t,1.1,1.6); $('moon').style.transform=`rotate(${-8+4*Math.sin(t)}deg)`;
+  $('badge').style.opacity=p(t,0,.4); $('handle').style.opacity=p(t,0,.4);
   const k1=p(t,.2,.6); $('h1').style.opacity=k1; $('h1').style.transform=`translateY(${(1-eo(k1))*40}px)`;
-  const k2=p(t,.9,1.25); $('h2').style.opacity=k2; $('h2').style.transform=`scale(${1.35-.35*eo(k2)})`; $('h2').style.transformOrigin='0 50%';
+  const k2=p(t,.9,1.25); $('h2').style.opacity=k2; $('h2').style.transform=`scale(${1.35-.35*eo(k2)})`; $('h2').style.transformOrigin='50% 50%';
   const k3=p(t,1.8,2.3)*(1-p(t,T0-.3,T0)); $('sub').style.opacity=k3;
   const ENDIN=T0+(n-1)*STEP+.4, kk=p(t,T0-.2,T0+.1)*(1-p(t,MSG-.3,MSG));
   $('kaunter').style.opacity=kk;
@@ -101,14 +119,16 @@ function render(t){
   if(t<ENDIN+.3){ $('kaunter').innerHTML=`Penurunan: <b>${KG[Math.max(0,idx)].toFixed(KG[Math.max(0,idx)]%1?(String(KG[Math.max(0,idx)]).split('.')[1].length):0)} kg</b>`; }
   else { $('kaunter').innerHTML=`Dari <b>${KG[0]} kg</b> hingga <b>${KG[n-1]} kg</b> 🔥`; }
   const bump=Math.sin(p(t,T0+.35+idx*STEP,T0+.35+idx*STEP+.25)*Math.PI); $('kaunter').querySelector('b').style.display='inline-block'; $('kaunter').querySelector('b').style.transform=`scale(${1+.18*bump})`; $('sub').style.transform=`translateY(${(1-eo(k3))*20}px)`;
-  const dim=1-.9*p(t,MSG-.3,MSG+.3);
+  const dim=1-.8*p(t,MSG-.3,MSG+.3);
+  document.querySelector('#bar i').style.width=(100*t/DUR)+'%';
+  const km=p(t,MSG-.2,MSG+.35)*(1-p(t,CTA-.4,CTA)); $('msg').style.opacity=km; $('msg').style.transform=`translateY(${(1-eo(km))*40}px) scale(${.96+.04*km})`;
   cards.forEach((c,i)=>{const s=T0+i*STEP, k=p(t,s,s+.5), P=POS[i], s0=SPOT0+i*SPSTEP;
     const sp=p(t,s0,s0+.18)-p(t,s0+.35,s0+.6);
     c.style.opacity=cl(k*3)*dim;
     const big=i===n-1?1+.12*Math.sin(p(t,s+.3,s+.9)*Math.PI):1;
     c.style.transform=`translateY(${(1-eo(k))*500}px) rotate(${P.rot+(1-eo(k))*14}deg) scale(${(.7+.3*back(k))*(1+.16*sp)*big})`;
     c.style.zIndex=sp>0?20:1;
-    c.style.boxShadow=sp>0?`0 0 ${50*sp}px rgba(242,194,48,${.8*sp}),0 14px 30px rgba(0,0,0,.35)`:'0 14px 30px rgba(0,0,0,.35)';
+    c.style.boxShadow=sp>0?`0 0 0 ${8*sp}px rgba(217,96,138,${.9*sp}),0 0 ${40*sp}px rgba(217,96,138,${.5*sp})`:'0 12px 26px rgba(31,58,44,.14)';
     c.style.translate=`0 ${Math.sin(t*1.5+i)*4*p(t,s+.5,s+1)}px`;});
   [['m1',0,90],['m2',.8,40],['m3',1.8,30],['m4',2.5,40]].forEach(([id,d,dy])=>{const e=$(id),k=p(t,MSG+d,MSG+d+.45);
     e.style.opacity=k*(1-p(t,CTA-.4,CTA)); e.style.transform=`translateY(${(1-eo(k))*dy}px) scale(${id==='m1'?1.3-.3*eo(k):1})`;});

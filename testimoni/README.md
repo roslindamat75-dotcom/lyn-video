@@ -18,7 +18,7 @@ Tukar gambar dalam folder `gambar/`, kemudian render semula:
 - Render: `HTML=kisah-lyn.html OUT=kisah-senyap.mp4 node render.js` kemudian gabung `muzik.py 48.5 23.5,42.2`
 
 ## Raya Sempat Lagi
-- `raya-sempat-lagi.mp4` — 16 testimoni, 23.6 saat, TANPA muzik (tambah sound "Dolce Nonna" dalam IG)
+- `raya-sempat-lagi.mp4` — 16 testimoni disusun 3.55 kg → 20 kg, gaya jenama Coach Lyn, 25 saat, dengan muzik + bunyi kesan (`sfx.py`)
 - Storyboard: `storyboard-raya.png` · rujukan: `gambar/rujukan-raya.png`
 - Letak gambar testimoni dalam `gambar/raya/` (t1.jpg … t7.jpg), ubah senarai `TESTIMONI` dalam `reel-raya.html`
 - Render: `HTML=reel-raya.html OUT=raya-senyap.mp4 node render.js`
