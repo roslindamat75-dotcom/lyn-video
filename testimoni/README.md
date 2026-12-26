@@ -21,3 +21,4 @@ Tukar gambar dalam folder `gambar/`, kemudian render semula:
 - Storyboard: `storyboard-raya.png` · rujukan: `gambar/rujukan-raya.png`
 - Letak gambar testimoni dalam `gambar/raya/` (t1.jpg … t7.jpg), ubah senarai `TESTIMONI` dalam `reel-raya.html`
 - Render: `HTML=reel-raya.html OUT=raya-senyap.mp4 node render.js`
+- Sound: "Dolce Nonna" (Italian Music) — tambah dalam app IG Reels, macam video Coach Nick (rujukan: `gambar/rujukan-sound-dolce-nonna.png`). Hantar video tanpa muzik.
