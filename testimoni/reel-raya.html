@@ -26,10 +26,12 @@
       gap:8px;color:#5A6390;font-weight:700;font-size:26px;
       background:repeating-linear-gradient(45deg,#E8EBF7 0 18px,#F2F4FB 18px 36px)}
   .ph span{font-size:54px}
-  #cta{position:absolute;left:0;right:0;top:1400px;text-align:center}
+  #cta{position:absolute;left:0;right:0;top:1000px;text-align:center}
+  #msg{position:absolute;left:0;right:0;top:820px;text-align:center}
+  .m{font-weight:800;letter-spacing:-1px;line-height:1.15;opacity:0;text-shadow:0 4px 24px rgba(10,14,40,.9)}
   #cta span{display:inline-block;background:var(--kuning);color:var(--navy);font-weight:800;font-size:64px;
             padding:24px 56px;border-radius:70px;box-shadow:0 14px 30px rgba(242,194,48,.35)}
-  #disc{position:absolute;left:0;right:0;top:1680px;text-align:center;font-weight:500;font-size:30px;color:var(--kelabu)}
+  #disc{position:absolute;left:0;right:0;top:1740px;text-align:center;font-weight:500;font-size:30px;color:var(--kelabu)}
   #moon{position:absolute;right:70px;top:120px;font-size:90px}
   #wm{position:absolute;left:62px;top:150px;font-weight:700;font-size:30px;color:var(--kuning);
       border:2px solid var(--kuning);padding:8px 22px;border-radius:12px}
@@ -44,28 +46,32 @@
   <div class="h" id="h2">SEMPAT LAGI.</div>
   <div id="sub"></div>
   <div id="cards"></div>
+  <div id="msg">
+    <div class="m" id="m1" style="font-size:150px;color:var(--kuning)">21 hari.</div>
+    <div class="m" id="m2" style="font-size:62px">Cukup untuk <span style="color:var(--kuning)">mula</span> berubah.</div>
+    <div class="m" id="m3" style="font-size:52px;color:var(--kelabu);margin-top:40px">Raya nanti, sarung baju baru</div>
+    <div class="m" id="m4" style="font-size:66px">dengan lebih <span style="color:var(--kuning)">yakin</span> ✨</div>
+  </div>
   <div id="cta"><div style="font-weight:700;font-size:50px;margin-bottom:26px">Nak mula sebelum Raya? 🌙</div><span>DM saya 💬</span></div>
   <div id="disc">*Hasil setiap orang berbeza.</div>
 </div>
 <script>
 /* SOUND: "Dolce Nonna" (Italian Music) - tambah dalam app IG, render tanpa muzik.
-   ======== ISI DI SINI bila testimoni sampai ========
-   Letak gambar dalam gambar/raya/ (t1.jpg, t2.jpg ...). Gambar tiada = kotak contoh. */
-const TESTIMONI = ["t1","t2","t3","t4","t5","t6","t7"].map(n=>`gambar/raya/${n}.jpg`);
+   Gambar testimoni: gambar/raya/t1.jpg ... (jumlah ikut senarai di bawah) */
+const TESTIMONI = [...Array(16)].map((_,i)=>`gambar/raya/t${i+1}.jpg`);
 const SUB = `${TESTIMONI.length} wanita · 21 hari · makan betul`;
 
-const DUR = 20;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), p=(t,a,b)=>cl((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,3), back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const $=id=>document.getElementById(id);
 $('sub').textContent=SUB;
 
-/* susun kad: baris atas 4, baris bawah selebihnya (ikut gaya rujukan) */
-const n=TESTIMONI.length, atas=Math.min(4,n), bawah=n-atas, W=240, GAP=14;
-const POS=TESTIMONI.map((_,i)=>{const row=i<atas?0:1, k=row?i-atas:i, cnt=row?bawah:atas;
-  const x0=(1080-(cnt*W+(cnt-1)*GAP))/2; return {x:x0+k*(W+GAP), y:row?1110:840, rot:[-2,1.5,-1,2,1,-1.5,2][i%7]};});
+/* susun kad dalam grid 4 lajur */
+const n=TESTIMONI.length, COLS=4, ROWS=Math.ceil(n/COLS), GAP=14, W=228, Y0=730;
+const POS=TESTIMONI.map((_,i)=>{const r=Math.floor(i/COLS), k=i%COLS, cnt=Math.min(COLS,n-r*COLS);
+  const x0=(1080-(cnt*W+(cnt-1)*GAP))/2; return {x:x0+k*(W+GAP), y:Y0+r*(W+GAP), rot:[-2,1.5,-1,2,1,-1.5,2][i%7]};});
 const PH=i=>`<div class="ph"><span>📷</span>Testimoni ${i}</div>`;
-$('cards').innerHTML=TESTIMONI.map((src,i)=>`<div class="card" style="left:${POS[i].x}px;top:${POS[i].y}px">
+$('cards').innerHTML=TESTIMONI.map((src,i)=>`<div class="card" style="left:${POS[i].x}px;top:${POS[i].y}px;width:${W}px;height:${W}px">
   <img src="${src}" onerror="this.outerHTML=PH(${i+1})"></div>`).join('');
 const cards=[...document.querySelectorAll('.card')];
 
@@ -74,7 +80,9 @@ const ST=[...Array(60)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*5,ph:rnd()
 $('stars').innerHTML=ST.map(s=>`<div class="star" style="left:${s.x}px;top:${s.y}px;width:${s.r}px;height:${s.r}px"></div>`).join('');
 const stars=[...$('stars').children];
 
-const T0=3.0, STEP=.45, SPOT0=T0+n*STEP+.8;   // masa kad masuk & sorotan
+/* masa */
+const T0=2.8, STEP=.25, SPOT0=T0+n*STEP+.6, SPSTEP=.33;
+const MSG=SPOT0+n*SPSTEP+.4, CTA=MSG+5.2, DUR=CTA+5.3;
 function render(t){
   stars.forEach((e,i)=>e.style.opacity=.25+.45*(.5+.5*Math.sin(t*2+ST[i].ph)));
   $('moon').style.opacity=p(t,.2,1); $('moon').style.transform=`rotate(${-8+4*Math.sin(t)}deg)`;
@@ -82,15 +90,18 @@ function render(t){
   const k1=p(t,.2,.6); $('h1').style.opacity=k1; $('h1').style.transform=`translateY(${(1-eo(k1))*40}px)`;
   const k2=p(t,.9,1.25); $('h2').style.opacity=k2; $('h2').style.transform=`scale(${1.35-.35*eo(k2)})`; $('h2').style.transformOrigin='0 50%';
   const k3=p(t,1.8,2.3); $('sub').style.opacity=k3; $('sub').style.transform=`translateY(${(1-eo(k3))*20}px)`;
-  cards.forEach((c,i)=>{const s=T0+i*STEP, k=p(t,s,s+.5), P=POS[i];
-    const sp=p(t,SPOT0+i,SPOT0+i+.35)-p(t,SPOT0+i+.7,SPOT0+i+1); // sorotan satu-satu
-    c.style.opacity=cl(k*3);
-    c.style.transform=`translateY(${(1-eo(k))*500}px) rotate(${P.rot+(1-eo(k))*14}deg) scale(${(.7+.3*back(k))*(1+.14*sp)})`;
+  const dim=1-.9*p(t,MSG-.3,MSG+.3);
+  cards.forEach((c,i)=>{const s=T0+i*STEP, k=p(t,s,s+.5), P=POS[i], s0=SPOT0+i*SPSTEP;
+    const sp=p(t,s0,s0+.18)-p(t,s0+.35,s0+.6);
+    c.style.opacity=cl(k*3)*dim;
+    c.style.transform=`translateY(${(1-eo(k))*500}px) rotate(${P.rot+(1-eo(k))*14}deg) scale(${(.7+.3*back(k))*(1+.16*sp)})`;
     c.style.zIndex=sp>0?20:1;
     c.style.boxShadow=sp>0?`0 0 ${50*sp}px rgba(242,194,48,${.8*sp}),0 14px 30px rgba(0,0,0,.35)`:'0 14px 30px rgba(0,0,0,.35)';
-    const fl=Math.sin(t*1.5+i)*4*p(t,s+.5,s+1); c.style.translate=`0 ${fl}px`;});
-  const kc=p(t,DUR-5,DUR-4.5); $('cta').style.opacity=kc;
-  $('cta').style.transform=`scale(${(.8+.2*back(kc))*(t>DUR-4.4?1+.04*Math.sin((t-DUR+4.4)*5):1)})`;
+    c.style.translate=`0 ${Math.sin(t*1.5+i)*4*p(t,s+.5,s+1)}px`;});
+  [['m1',0,90],['m2',.8,40],['m3',1.8,30],['m4',2.5,40]].forEach(([id,d,dy])=>{const e=$(id),k=p(t,MSG+d,MSG+d+.45);
+    e.style.opacity=k*(1-p(t,CTA-.4,CTA)); e.style.transform=`translateY(${(1-eo(k))*dy}px) scale(${id==='m1'?1.3-.3*eo(k):1})`;});
+  const kc=p(t,CTA,CTA+.5); $('cta').style.opacity=kc;
+  $('cta').style.transform=`scale(${(.8+.2*back(kc))*(t>CTA+.6?1+.04*Math.sin((t-CTA-.6)*5):1)})`;
   $('disc').style.opacity=p(t,T0+n*STEP,T0+n*STEP+.5);
 }
 window.render=render; window.DURASI=DUR;
