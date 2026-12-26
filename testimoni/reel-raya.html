@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Reel Raya · Sempat Lagi (template)</title>
+<style>
+  @font-face{font-family:Poppins;src:url(fonts/Poppins-500.ttf);font-weight:500}
+  @font-face{font-family:Poppins;src:url(fonts/Poppins-700.ttf);font-weight:700}
+  @font-face{font-family:Poppins;src:url(fonts/Poppins-800.ttf);font-weight:800}
+  :root{--navy:#1B2350;--kuning:#F2C230;--putih:#F5F3EC;--kelabu:#AEB3CC}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:Poppins,sans-serif;color:var(--putih)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(circle at 50% 55%,#2A3570 0,var(--navy) 60%,#121838 100%)}
+  .abs{position:absolute}
+  .star{position:absolute;border-radius:50%;background:#C9D0F5}
+  .h{position:absolute;left:60px;font-weight:800;letter-spacing:-2px;line-height:1;white-space:nowrap}
+  #h1{top:300px;font-size:118px;color:var(--putih)}
+  #h2{top:440px;font-size:118px;color:var(--kuning)}
+  #sub{position:absolute;left:62px;top:600px;font-weight:700;font-size:44px;color:var(--kelabu)}
+  .card{position:absolute;width:240px;height:240px;background:#fff;border-radius:22px;padding:10px;
+        box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .card img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+  .ph{width:100%;height:100%;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:8px;color:#5A6390;font-weight:700;font-size:26px;
+      background:repeating-linear-gradient(45deg,#E8EBF7 0 18px,#F2F4FB 18px 36px)}
+  .ph span{font-size:54px}
+  #cta{position:absolute;left:0;right:0;top:1400px;text-align:center}
+  #cta span{display:inline-block;background:var(--kuning);color:var(--navy);font-weight:800;font-size:64px;
+            padding:24px 56px;border-radius:70px;box-shadow:0 14px 30px rgba(242,194,48,.35)}
+  #disc{position:absolute;left:0;right:0;top:1680px;text-align:center;font-weight:500;font-size:30px;color:var(--kelabu)}
+  #moon{position:absolute;right:70px;top:120px;font-size:90px}
+  #wm{position:absolute;left:62px;top:150px;font-weight:700;font-size:30px;color:var(--kuning);
+      border:2px solid var(--kuning);padding:8px 22px;border-radius:12px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="stars"></div>
+  <div id="wm">Coach Lyn</div>
+  <div id="moon">🌙</div>
+  <div class="h" id="h1">RAYA BULAN 3.</div>
+  <div class="h" id="h2">SEMPAT LAGI.</div>
+  <div id="sub"></div>
+  <div id="cards"></div>
+  <div id="cta"><div style="font-weight:700;font-size:50px;margin-bottom:26px">Nak mula sebelum Raya? 🌙</div><span>DM saya 💬</span></div>
+  <div id="disc">*Hasil setiap orang berbeza.</div>
+</div>
+<script>
+/* ======== ISI DI SINI bila testimoni sampai ========
+   Letak gambar dalam gambar/raya/ (t1.jpg, t2.jpg ...). Gambar tiada = kotak contoh. */
+const TESTIMONI = ["t1","t2","t3","t4","t5","t6","t7"].map(n=>`gambar/raya/${n}.jpg`);
+const SUB = `${TESTIMONI.length} wanita · 21 hari · makan betul`;
+
+const DUR = 20;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+$('sub').textContent=SUB;
+
+/* susun kad: baris atas 4, baris bawah selebihnya (ikut gaya rujukan) */
+const n=TESTIMONI.length, atas=Math.min(4,n), bawah=n-atas, W=240, GAP=14;
+const POS=TESTIMONI.map((_,i)=>{const row=i<atas?0:1, k=row?i-atas:i, cnt=row?bawah:atas;
+  const x0=(1080-(cnt*W+(cnt-1)*GAP))/2; return {x:x0+k*(W+GAP), y:row?1110:840, rot:[-2,1.5,-1,2,1,-1.5,2][i%7]};});
+const PH=i=>`<div class="ph"><span>📷</span>Testimoni ${i}</div>`;
+$('cards').innerHTML=TESTIMONI.map((src,i)=>`<div class="card" style="left:${POS[i].x}px;top:${POS[i].y}px">
+  <img src="${src}" onerror="this.outerHTML=PH(${i+1})"></div>`).join('');
+const cards=[...document.querySelectorAll('.card')];
+
+let seed=11; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+const ST=[...Array(60)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*5,ph:rnd()*6}));
+$('stars').innerHTML=ST.map(s=>`<div class="star" style="left:${s.x}px;top:${s.y}px;width:${s.r}px;height:${s.r}px"></div>`).join('');
+const stars=[...$('stars').children];
+
+const T0=3.0, STEP=.45, SPOT0=T0+n*STEP+.8;   // masa kad masuk & sorotan
+function render(t){
+  stars.forEach((e,i)=>e.style.opacity=.25+.45*(.5+.5*Math.sin(t*2+ST[i].ph)));
+  $('moon').style.opacity=p(t,.2,1); $('moon').style.transform=`rotate(${-8+4*Math.sin(t)}deg)`;
+  $('wm').style.opacity=p(t,.2,.8);
+  const k1=p(t,.2,.6); $('h1').style.opacity=k1; $('h1').style.transform=`translateY(${(1-eo(k1))*40}px)`;
+  const k2=p(t,.9,1.25); $('h2').style.opacity=k2; $('h2').style.transform=`scale(${1.35-.35*eo(k2)})`; $('h2').style.transformOrigin='0 50%';
+  const k3=p(t,1.8,2.3); $('sub').style.opacity=k3; $('sub').style.transform=`translateY(${(1-eo(k3))*20}px)`;
+  cards.forEach((c,i)=>{const s=T0+i*STEP, k=p(t,s,s+.5), P=POS[i];
+    const sp=p(t,SPOT0+i,SPOT0+i+.35)-p(t,SPOT0+i+.7,SPOT0+i+1); // sorotan satu-satu
+    c.style.opacity=cl(k*3);
+    c.style.transform=`translateY(${(1-eo(k))*500}px) rotate(${P.rot+(1-eo(k))*14}deg) scale(${(.7+.3*back(k))*(1+.14*sp)})`;
+    c.style.zIndex=sp>0?20:1;
+    c.style.boxShadow=sp>0?`0 0 ${50*sp}px rgba(242,194,48,${.8*sp}),0 14px 30px rgba(0,0,0,.35)`:'0 14px 30px rgba(0,0,0,.35)';
+    const fl=Math.sin(t*1.5+i)*4*p(t,s+.5,s+1); c.style.translate=`0 ${fl}px`;});
+  const kc=p(t,DUR-5,DUR-4.5); $('cta').style.opacity=kc;
+  $('cta').style.transform=`scale(${(.8+.2*back(kc))*(t>DUR-4.4?1+.04*Math.sin((t-DUR+4.4)*5):1)})`;
+  $('disc').style.opacity=p(t,T0+n*STEP,T0+n*STEP+.5);
+}
+window.render=render; window.DURASI=DUR;
+if(!window.__RENDER__){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop);})();}
+</script>
+</body>
+</html>
