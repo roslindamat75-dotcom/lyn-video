@@ -27,6 +27,8 @@
       background:repeating-linear-gradient(45deg,#E8EBF7 0 18px,#F2F4FB 18px 36px)}
   .ph span{font-size:54px}
   #cta{position:absolute;left:0;right:0;top:1000px;text-align:center}
+  #kaunter{position:absolute;left:62px;top:596px;font-weight:700;font-size:46px;color:var(--kelabu);opacity:0;white-space:nowrap}
+  #kaunter b{color:var(--kuning);font-size:58px}
   #msg{position:absolute;left:0;right:0;top:820px;text-align:center}
   .m{font-weight:800;letter-spacing:-1px;line-height:1.15;opacity:0;text-shadow:0 4px 24px rgba(10,14,40,.9)}
   #cta span{display:inline-block;background:var(--kuning);color:var(--navy);font-weight:800;font-size:64px;
@@ -45,6 +47,7 @@
   <div class="h" id="h1">RAYA BULAN 3.</div>
   <div class="h" id="h2">SEMPAT LAGI.</div>
   <div id="sub"></div>
+  <div id="kaunter">Penurunan: <b id="kg">3.55 kg</b></div>
   <div id="cards"></div>
   <div id="msg">
     <div class="m" id="m1" style="font-size:150px;color:var(--kuning)">21 hari.</div>
@@ -58,7 +61,9 @@
 <script>
 /* SOUND: "Dolce Nonna" (Italian Music) - tambah dalam app IG, render tanpa muzik.
    Gambar testimoni: gambar/raya/t1.jpg ... (jumlah ikut senarai di bawah) */
-const TESTIMONI = [...Array(16)].map((_,i)=>`gambar/raya/t${i+1}.jpg`);
+/* disusun ikut penurunan: sedikit -> banyak */
+const KG=[3.55,5.6,5.9,5.9,5.9,6.2,7.0,7.0,7.1,7.1,8,10.6,11.7,12,14.3,20];
+const TESTIMONI = KG.map((_,i)=>`gambar/raya/r${String(i+1).padStart(2,'0')}.jpg`);
 const SUB = `${TESTIMONI.length} wanita · 21 hari · makan betul`;
 
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), p=(t,a,b)=>cl((t-a)/(b-a));
@@ -81,7 +86,7 @@ $('stars').innerHTML=ST.map(s=>`<div class="star" style="left:${s.x}px;top:${s.y
 const stars=[...$('stars').children];
 
 /* masa */
-const T0=2.8, STEP=.25, SPOT0=T0+n*STEP+.6, SPSTEP=.33;
+const T0=2.8, STEP=.36, SPOT0=T0+n*STEP+.6, SPSTEP=.33;
 const MSG=SPOT0+n*SPSTEP+.4, CTA=MSG+5.2, DUR=CTA+5.3;
 function render(t){
   stars.forEach((e,i)=>e.style.opacity=.25+.45*(.5+.5*Math.sin(t*2+ST[i].ph)));
@@ -89,12 +94,19 @@ function render(t){
   $('wm').style.opacity=p(t,.2,.8);
   const k1=p(t,.2,.6); $('h1').style.opacity=k1; $('h1').style.transform=`translateY(${(1-eo(k1))*40}px)`;
   const k2=p(t,.9,1.25); $('h2').style.opacity=k2; $('h2').style.transform=`scale(${1.35-.35*eo(k2)})`; $('h2').style.transformOrigin='0 50%';
-  const k3=p(t,1.8,2.3); $('sub').style.opacity=k3; $('sub').style.transform=`translateY(${(1-eo(k3))*20}px)`;
+  const k3=p(t,1.8,2.3)*(1-p(t,T0-.3,T0)); $('sub').style.opacity=k3;
+  const ENDIN=T0+(n-1)*STEP+.4, kk=p(t,T0-.2,T0+.1)*(1-p(t,MSG-.3,MSG));
+  $('kaunter').style.opacity=kk;
+  const idx=Math.max(0,Math.min(n-1,Math.floor((t-T0-.35)/STEP)+ (t>=T0+.35?1:0)-1));
+  if(t<ENDIN+.3){ $('kaunter').innerHTML=`Penurunan: <b>${KG[Math.max(0,idx)].toFixed(KG[Math.max(0,idx)]%1?(String(KG[Math.max(0,idx)]).split('.')[1].length):0)} kg</b>`; }
+  else { $('kaunter').innerHTML=`Dari <b>${KG[0]} kg</b> hingga <b>${KG[n-1]} kg</b> 🔥`; }
+  const bump=Math.sin(p(t,T0+.35+idx*STEP,T0+.35+idx*STEP+.25)*Math.PI); $('kaunter').querySelector('b').style.display='inline-block'; $('kaunter').querySelector('b').style.transform=`scale(${1+.18*bump})`; $('sub').style.transform=`translateY(${(1-eo(k3))*20}px)`;
   const dim=1-.9*p(t,MSG-.3,MSG+.3);
   cards.forEach((c,i)=>{const s=T0+i*STEP, k=p(t,s,s+.5), P=POS[i], s0=SPOT0+i*SPSTEP;
     const sp=p(t,s0,s0+.18)-p(t,s0+.35,s0+.6);
     c.style.opacity=cl(k*3)*dim;
-    c.style.transform=`translateY(${(1-eo(k))*500}px) rotate(${P.rot+(1-eo(k))*14}deg) scale(${(.7+.3*back(k))*(1+.16*sp)})`;
+    const big=i===n-1?1+.12*Math.sin(p(t,s+.3,s+.9)*Math.PI):1;
+    c.style.transform=`translateY(${(1-eo(k))*500}px) rotate(${P.rot+(1-eo(k))*14}deg) scale(${(.7+.3*back(k))*(1+.16*sp)*big})`;
     c.style.zIndex=sp>0?20:1;
     c.style.boxShadow=sp>0?`0 0 ${50*sp}px rgba(242,194,48,${.8*sp}),0 14px 30px rgba(0,0,0,.35)`:'0 14px 30px rgba(0,0,0,.35)';
     c.style.translate=`0 ${Math.sin(t*1.5+i)*4*p(t,s+.5,s+1)}px`;});
@@ -105,6 +117,8 @@ function render(t){
   $('disc').style.opacity=p(t,T0+n*STEP,T0+n*STEP+.5);
 }
 window.render=render; window.DURASI=DUR;
+/* masa bunyi untuk sfx.py */
+window.EVENTS={pop:KG.map((_,i)=>T0+i*STEP+.35), ding:KG.map((_,i)=>SPOT0+i*SPSTEP+.1), riser:T0+(n-1)*STEP+.35, whoosh:[1.0,MSG], chime:[MSG+.05,CTA+.1], dur:DUR};
 if(!window.__RENDER__){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop);})();}
 </script>
 </body>
